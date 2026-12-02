@@ -1,0 +1,19 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing <PROJECT_ROOT>/runs/t1-esbmc-iris_10x2-r005-greedy/abstractions/esbmc/iris_10x2/main_2_05.c
+Converting
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol signgam declared at file /usr/include/math.h line 854 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 13 column 1
+Generating GOTO Program
+GOTO program creation time: 0.277s
+GOTO program processing time: 0.010s
+Starting Bounded Model Checking
+Symex completed in: 0.379s (2037 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.009s (removed 834 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (1203 assignments)
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.025s
+Solving with solver Boolector 3.2.4

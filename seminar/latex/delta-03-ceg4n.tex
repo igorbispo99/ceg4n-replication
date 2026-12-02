@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,Scale=0.88,Ligatures=NoCommon]
+\usepackage[brazil]{babel}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{graphicx,booktabs,array,caption,listings,setspace,multirow,titlesec,fancyhdr,xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Igor Bispo},pdftitle={Reprodução da Tabela I do CEG4N (Iris)}}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setstretch{1.25}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Reprodução da Tabela I do CEG4N}
+\fancyhead[R]{\small Delta 03}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=0.04\linewidth,skip=6pt}
+\captionsetup[table]{position=top}
+\lstset{basicstyle=\ttfamily\small,frame=tb,framerule=0.4pt,rulecolor=\color{black!40},aboveskip=8pt,belowskip=8pt,xleftmargin=0.5em,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\shot}[4][\linewidth]{\begin{figure}[H]\centering\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=#1]{#2}}\caption{#3}\label{#4}\end{figure}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\Large\bfseries Reprodução da Tabela I do CEG4N\\[2pt] no benchmark Iris}\\[10pt]
+{\large Igor Bispo}\\[4pt]
+{\small Programa de Pós-Graduação em Engenharia Elétrica, Universidade Federal do Amazonas\\
+PGENE601 / PPGINF554, Verificação e Síntese Automática de Sistemas\\[2pt]
+Relatório parcial 3, 25 de outubro de 2026}
+\end{center}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}
+\begin{center}\small\bfseries Resumo\end{center}
+\vspace{-6pt}
+{\small\setstretch{1.1}\noindent
+Executei a grade completa da Tabela I do artigo do CEG4N, com três redes treinadas no conjunto Iris, dois verificadores e três raios de entrada, num total de 18 execuções. A busca de bits seguiu a formulação descrita no artigo, com soma ponderada dos bits por camada e 1000 gerações, e não a configuração simplificada do relatório anterior. Com o solver padrão do ESBMC 8.5.0, a verificação esgotou a memória da máquina; com a codificação em ponto fixo usada pelos autores e o solver Boolector, todas as execuções terminaram. O estado final coincidiu com o artigo em 16 das 18 linhas e os bits finais em 12. O refinamento por contraexemplos foi exercitado, com 24 contraexemplos aceitos, todos confirmados por reexecução independente. Uma suíte de 41 testes automatizados acompanha o trabalho.\par}
+\noindent\rule{\linewidth}{0.4pt}
+
+\section{Objetivo}
+O relatório anterior colocou a via ESBMC do artefato em funcionamento na rede \code{iris_3x2}, sem que nenhum contraexemplo fosse encontrado. Neste relatório, o objetivo é reproduzir a Tabela I do artigo~\cite{ceg4n}. Para as redes \code{iris_4x2}, \code{iris_10x2} e \code{iris_15x2}, essa tabela informa o número de iterações, os bits finais por camada e o estado final de cada execução, que pode ser sucesso (S), estouro do tempo limite (TO), falha de quantização (QF) ou falha do verificador (VF).
+
+Cada rede é um perceptron com 4 entradas, duas camadas ocultas de 4, 10 ou 15 neurônios e 3 saídas, o que resulta em três camadas quantizáveis. A propriedade verificada é a preservação da classe de maior saída (top-1) em caixas de raio $r \in \{0{,}01;\ 0{,}03;\ 0{,}05\}$ em torno de três amostras fornecidas pelo artefato, uma de cada classe.
+
+\section{Configuração experimental}
+No relatório anterior usei o objetivo \code{single} do código, em que uma única largura de bits é repetida em todas as camadas e o NSGA-II executa 20 gerações. O artigo descreve outra formulação (Eq.~14), que minimiza a soma dos bits ponderada pelo tamanho de cada camada ao longo de 1000 gerações. No código, essa formulação corresponde ao objetivo \code{weighted}, adotado aqui. Bits distintos por camada, como os $[12,10,10]$ da Tabela I, só aparecem nessa formulação.
+
+As demais escolhas seguem o código dos autores: NSGA-II com população unitária, bits entre 2 e 32, estratégia \code{DONT} e semente 7777. O limite de tempo por propriedade também é o do código, 20 minutos, igual ao citado no artigo. Acrescentei um limite externo de 8 horas por execução, que nunca foi atingido. As execuções de cada verificador foram sequenciais e limitadas a 3~GiB de memória, de modo que um eventual estouro encerrasse apenas o verificador. Na via ESBMC, o CEG4N exporta as duas redes em ONNX e as converte para C com o onnx2c; o programa C resultante, com a asserção de que as duas previsões coincidem, é verificado pelo ESBMC. A Tabela~\ref{tab:amb} resume o ambiente.
+
+\begin{table}[H]
+\centering\small
+\caption{Ambiente de execução.}\label{tab:amb}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Sistema & Fedora Linux 44, x86-64, 7,4~GiB de RAM, 12 threads\\
+Python & CPython 3.9.25, PyTorch 1.11.0 (CPU), ONNX Runtime 1.12.1\\
+Verificadores & ESBMC 8.5.0 com Boolector 3.2.4; NNEquiv do próprio artefato\\
+Conversor & onnx2c, commit \code{271d0e5}\\
+Artefato & Zenodo 7126601, versão 2~\cite{zenodo}, sem modificações\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Adaptações ao ESBMC 8.5.0}
+
+\subsection{Memória e escolha do solver}
+A primeira execução com ESBMC (\code{iris_4x2}, $r=0{,}01$) foi interrompida por falta de memória no solver Bitwuzla, que é o padrão do ESBMC 8.5.0 e chegou a 5,4~GiB numa única propriedade, mesmo com a máquina ociosa. Para escolher uma alternativa, verifiquei essa mesma propriedade com cada solver disponível e com as duas codificações numéricas do ESBMC, sob um limite de 3,5~GiB e 10 minutos. Os resultados estão na Tabela~\ref{tab:sweep} e, como registrados no terminal, na Figura~\ref{fig:sweep}.
+
+\begin{table}[H]
+\centering\small
+\caption{Verificação da propriedade 1.01 de \code{iris_4x2} com bits $[3,3,3]$, por solver e codificação. Yices e MathSAT não estão incluídos no binário do ESBMC usado.}\label{tab:sweep}
+\begin{tabular}{@{}llcrr@{}}
+\toprule
+Solver & Codificação & Resultado & Tempo (s) & Memória máxima (MiB)\\
+\midrule
+Boolector & ponto fixo & sucesso & 6,5 & 163\\
+Z3 & ponto fixo & sucesso & 18,5 & 188\\
+Bitwuzla & ponto fixo & sem memória & 33,7 & ---\\
+CVC5 & ponto fixo & sem memória & 34,6 & ---\\
+\midrule
+Boolector & ponto flutuante & sucesso & 312,7 & 539\\
+CVC5 & ponto flutuante & sucesso & 55,7 & 957\\
+Bitwuzla & ponto flutuante & sem memória & 37,0 & ---\\
+Z3 & ponto flutuante & sem memória & 17,1 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\shot[0.86\linewidth]{figuras/fig-d03-sweep.png}{Registro da comparação de solvers exibido no terminal. O código 137 indica encerramento pelo limite de memória e o código 134, solver ausente do binário.}{fig:sweep}
+
+Escolhi o Boolector com a codificação em ponto fixo (\code{--fixedbv}). Além de ser a opção mais leve, é a mais próxima do artigo, pois \code{--fixedbv} faz parte do comando original dos autores e versões antigas do ESBMC usavam o Boolector como padrão. Como a combinação de \code{--fixedbv} com \code{--interval-analysis} encerra o ESBMC 8.5.0 com um erro interno (\code{irep2_cast_error}), removi a análise de intervalos, que é uma otimização. Também acrescentei ao comando o redirecionamento \code{2>&1}, porque o ESBMC 8.5.0 escreve o relatório, inclusive o veredito, na saída de erro, e o CEG4N trata qualquer conteúdo nesse canal como falha. Além do solver, essas são as únicas diferenças em relação ao comando do artigo, que aparece no Apêndice~\ref{ap:cmd} junto com o comando efetivamente usado.
+
+\subsection{Leitura de contraexemplos em ponto fixo}
+Em ponto fixo, o ESBMC 8.5.0 escreve cada entrada do contraexemplo no formato abaixo e repete a linha uma vez por byte do valor, ou seja, quatro vezes.
+\begin{lstlisting}
+input[(signed long int)i] = (float)((unsigned int)0.70416259765625f)
+\end{lstlisting}
+O código dos autores espera o número logo após o sinal de igual e falhou nas três primeiras execuções que encontraram contraexemplos, com a mensagem \code{could not convert string to float}. Substituí em memória o método de leitura por outro que extrai o último número de cada linha e, em ponto fixo, mantém uma linha de cada bloco de quatro, depois de conferir que as quatro são iguais. Em saídas no formato de ponto flutuante, o resultado coincide com o do código original, o que é verificado por teste (Seção~\ref{sec:testes}). As execuções interrompidas por esse erro e pela falta de memória foram refeitas com os ajustes e não entram na comparação. O código dos dois ajustes está no Apêndice~\ref{ap:cmd}.
+
+\section{Resultados}
+
+\subsection{Comparação com o artigo}
+A Tabela~\ref{tab:res} compara as 18 execuções com a Tabela I do artigo, e a Figura~\ref{fig:summary} mostra a mesma comparação produzida no terminal a partir dos arquivos de estatística gravados pelo CEG4N. O estado final coincidiu em 16 linhas e os bits finais em 12.
+
+\begin{table}[H]
+\centering\small
+\caption{Tabela I do artigo e execuções deste relatório. It.\ indica o número de iterações, CE o número de contraexemplos aceitos e S* um sucesso declarado após o descarte de um contraexemplo na última iteração (Seção~\ref{sec:descarte}).}\label{tab:res}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llc rlc rlcrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Artigo} & \multicolumn{5}{c}{Este relatório}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-11}
+Rede & Verificador & $r$ & It. & Bits & Estado & It. & Bits & Estado & CE & Tempo (s)\\
+\midrule
+\multirow{6}{*}{\code{iris_4x2}} & ESBMC & 0,01 & 1 & 3,3,3 & S & 1 & 3,3,3 & S & 0 & 38,8\\
+ & & 0,03 & 1 & 3,3,3 & S & 1 & 3,3,3 & S & 0 & 57,9\\
+ & & 0,05 & 11 & 12,10,10 & S & 10 & 11,14,14 & S* & 9 & 704,9\\
+ & NNEquiv & 0,01 & 1 & 3,3,3 & S & 1 & 3,3,3 & S & 0 & 5,7\\
+ & & 0,03 & 1 & 3,3,3 & \textbf{VF} & 1 & 3,3,3 & \textbf{S} & 0 & 5,8\\
+ & & 0,05 & 3 & 4,2,3 & S & 1 & 3,3,3 & S & 0 & 6,5\\
+\midrule
+\multirow{6}{*}{\code{iris_10x2}} & ESBMC & 0,01 & 2 & 3,3,2 & S & 2 & 4,2,4 & S & 1 & 278,1\\
+ & & 0,03 & 3 & 4,2,4 & S & 2 & 4,2,4 & S & 1 & 500,8\\
+ & & 0,05 & 7 & 8,7,9 & \textbf{S} & 7 & 12,12,12 & \textbf{TO} & 6 & 3632,3\\
+ & NNEquiv & 0,01 & 2 & 2,3,4 & S & 2 & 4,2,4 & S & 1 & 9,9\\
+ & & 0,03 & 3 & 2,3,4 & S & 2 & 4,2,4 & S & 1 & 8,9\\
+ & & 0,05 & 2 & 3,2,4 & S & 1 & 3,2,4 & S* & 0 & 6,4\\
+\midrule
+\multirow{6}{*}{\code{iris_15x2}} & ESBMC & 0,01 & 1 & 2,2,3 & S & 1 & 2,2,3 & S & 0 & 276,8\\
+ & & 0,03 & 1 & 2,2,3 & S & 1 & 2,2,3 & S & 0 & 449,1\\
+ & & 0,05 & 8 & --- & QF & 6 & --- & QF & 5 & 2743,8\\
+ & NNEquiv & 0,01 & 1 & 2,2,3 & S & 1 & 2,2,3 & S & 0 & 8,5\\
+ & & 0,03 & 1 & 2,2,3 & S & 1 & 2,2,3 & S & 0 & 5,8\\
+ & & 0,05 & 1 & 2,2,3 & S & 1 & 2,2,3 & S* & 0 & 7,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\shot[0.92\linewidth]{figuras/fig-d03-summary.png}{Comparação com a Tabela I produzida no terminal por um programa que lê as estatísticas gravadas pelo CEG4N ao fim de cada execução.}{fig:summary}
+
+Há duas divergências de estado. Em \code{iris_10x2} com ESBMC e $r=0{,}05$, o artigo termina com sucesso em $[8,7,9]$ após 7 iterações. Na minha execução, o ESBMC ainda encontrou um contraexemplo válido para esses bits, e a busca seguiu para $[8,9,10]$ e depois para $[12,12,12]$, quando a verificação da propriedade 2.05 excedeu os 20 minutos. Em \code{iris_4x2} com NNEquiv e $r=0{,}03$, o artigo relata falha do verificador, enquanto aqui a execução terminou com sucesso nos mesmos bits $[3,3,3]$.
+
+O CEG4N também registra a acurácia nas 30 amostras de teste de Iris, como medida auxiliar. Nas execuções com sucesso, a rede quantizada acertou entre uma amostra a menos e duas a mais que a original; em \code{iris_10x2} com $[4,2,4]$, por exemplo, a acurácia passou de 90,0\% para 86,7\%. Essa medida não tem relação com a garantia formal, que vale apenas dentro das caixas verificadas.
+
+\subsection{Ciclo de refinamento}
+Ao contrário do relatório anterior, o ciclo de refinamento foi percorrido. O CEG4N aceitou 24 contraexemplos, 22 vindos do ESBMC e 2 do NNEquiv. A trajetória mais longa foi a de \code{iris_4x2} com ESBMC e $r=0{,}05$, que passou por $[3,3,3]$, $[3,3,4]$, $[3,4,4]$, $[4,4,5]$, $[7,3,4]$, $[6,7,7]$, $[7,7,6]$, $[11,13,12]$ e $[10,10,13]$ antes de terminar em $[11,14,14]$. Em \code{iris_15x2} com $r=0{,}05$, depois de cinco contraexemplos, o NSGA-II não encontrou bits que satisfizessem todos os contraexemplos acumulados, e a execução terminou em falha de quantização, como no artigo.
+
+A Figura~\ref{fig:run} mostra a saída de \code{iris_10x2} com $r=0{,}01$. O ESBMC encontra um contraexemplo para os bits $[3,2,4]$, o CEG4N o confirma, e a busca seguinte chega a $[4,2,4]$, que o ESBMC prova para as três propriedades. Repeti essa configuração duas vezes (284,8~s e 279,4~s, contra 278,1~s na grade) e, com a semente fixa, obtive os mesmos bits e o mesmo contraexemplo.
+
+\begin{figure}[H]
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+Bits found: [3, 2, 4]
+Verifying property: 1.01
+Verifying property: 2.01
+[Valid counterexample]: Label: [[-4.3647, 3.2700, 1.4223]], Sanity Check: (1, 2)
+Valid counterexamples: 1
+Bits found: [4, 2, 4]
+Verifying property: 1.01
+Verifying property: 2.01
+Verifying property: 3.01
+Valid counterexamples: 0
+Quantization bits sequence: [4, 2, 4]
+Unnable to find any new counter-examples.
+\end{lstlisting}
+\caption{Linhas selecionadas da saída de \code{iris_10x2} com ESBMC e $r=0{,}01$, com os valores do rótulo arredondados. As linhas omitidas indicam apenas os arquivos C gerados para cada propriedade.}\label{fig:run}
+\end{figure}
+
+\subsection{Sucesso após descarte de contraexemplo}\label{sec:descarte}
+Quando o verificador devolve um contraexemplo, o CEG4N o executa nas redes original e quantizada, em ponto flutuante. Se as duas previsões coincidem, o contraexemplo é considerado espúrio e descartado, e a verificação passa à propriedade seguinte. Se ao fim da iteração não houver contraexemplo válido, o código declara sucesso. Em três execuções isso aconteceu na última iteração, de modo que uma das propriedades não foi provada para os bits finais; essas execuções estão marcadas como S* na Tabela~\ref{tab:res}. O artigo menciona o descarte de contraexemplos espúrios, mas não informa se alguma linha da Tabela I terminou dessa forma.
+
+\section{Testes automatizados}\label{sec:testes}
+O arquivo de testes do artefato não contém nenhum teste. Escrevi uma suíte em pytest com 41 testes, resumida na Tabela~\ref{tab:testes} e executada em cerca de 3~s (Figura~\ref{fig:tests}). Os testes de leitura usam saídas reais do ESBMC 8.5.0, guardadas como arquivos de referência.
+
+\begin{table}[H]
+\centering\small
+\caption{Suíte de testes.}\label{tab:testes}
+\begin{tabular}{@{}>{\raggedright}p{0.2\linewidth}c>{\raggedright\arraybackslash}p{0.65\linewidth}@{}}
+\toprule
+Grupo & Testes & Conteúdo\\
+\midrule
+Ajustes ao ESBMC & 10 & comando do ESBMC; leitura de vereditos e de contraexemplos nas duas codificações; falha do leitor original em ponto fixo\\
+Classificação & 6 & mapeamento para S, TO, QF e VF e contagem de iterações\\
+Limite de tempo & 1 & registro de execução interrompida pelo limite externo\\
+Reexecução & 24 & reexecução de cada contraexemplo aceito\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\shot[0.92\linewidth]{figuras/fig-d03-tests.png}{Execução da suíte de testes no terminal. A rolagem oculta a linha de comando; os 24 primeiros testes são as reexecuções de contraexemplos, identificadas por execução e iteração.}{fig:tests}
+
+A reexecução não depende do verificador. A rede original é avaliada pelo ONNX Runtime a partir do arquivo do artefato, a rede quantizada é reconstruída a partir dos bits registrados no histórico, e o teste confere que o ponto está numa caixa de entrada do raio usado e que as duas redes preveem classes diferentes. Os 24 contraexemplos passaram.
+
+O teste revelou um efeito da codificação em ponto fixo. Um dos contraexemplos de \code{iris_10x2} está $1{,}4\cdot 10^{-6}$ acima do limite superior da caixa numa coordenada. Em ponto fixo, o ESBMC representa os valores com 16 bits fracionários, isto é, em passos de $2^{-16} \approx 1{,}5\cdot 10^{-5}$, e o valor devolvido, $0{,}74444580078125 = 48788/65536$, respeita a caixa nessa representação, mas não em ponto flutuante. O teste admite um passo de ponto fixo somente nas execuções com essa codificação.
+
+Esse contraexemplo é justamente o que separa minha execução da do artigo em \code{iris_10x2} com $r=0{,}05$, nos bits $[8,7,9]$. Para verificar se a divergência se deve apenas ao arredondamento, projetei o ponto de volta na caixa, fixando a primeira coordenada no limite superior $0{,}74444443$. A rede original continua prevendo a classe 1 e a quantizada a classe 2, com saídas $2{,}9410$ e $2{,}9413$. Assim, com as redes e o quantizador do artefato, os bits $[8,7,9]$ não preservam a classe top-1 em toda a caixa da propriedade 2.05, ainda que por uma margem muito pequena.
+
+\section{Discussão e limitações}
+A reprodução é próxima, mas não exata. Usei uma versão mais nova do ESBMC, outro solver e o comando sem análise de intervalos, e o artigo não informa a versão do ESBMC nem o hardware empregado. O NSGA-II é estocástico e usei uma única semente, o que é suficiente para explicar diferenças de bits entre execuções com o mesmo estado final.
+
+A divergência em \code{iris_10x2} com $r=0{,}05$ é a mais relevante, porque existe um contraexemplo dentro da caixa para os bits finais do artigo, com diferença de $3\cdot 10^{-4}$ entre as saídas. Não tenho explicação para ela; pode vir da versão do ESBMC, da análise de intervalos que removi ou de diferenças entre as redes do depósito de 2022 e as usadas na versão publicada do artigo. Os tempos medidos vêm de uma máquina de uso geral e não podem ser comparados aos do artigo, que não os informa por execução.
+
+Durante a leitura do código, encontrei ainda uma inconsistência que não afeta a Tabela I. Na equivalência $\epsilon$, usada no ACAS Xu, o método \code{_is_valid} não retorna o resultado da comparação, de modo que todo contraexemplo seria tratado como espúrio.
+
+\section{Próximos passos}
+No próximo relatório pretendo implementar a primeira extensão prevista na especificação do projeto, uma busca gulosa alternativa ao NSGA-II que parte de 2 bits por camada e aumenta os bits a cada contraexemplo. Ela será comparada com a busca original nas mesmas redes, propriedades e limites. Se houver tempo, repetirei a Tabela I com outras sementes e executarei a Tabela II, do conjunto Seeds, com a mesma infraestrutura.
+
+\appendix
+\section{Comando do ESBMC e ajustes de compatibilidade}\label{ap:cmd}
+O comando do ESBMC definido no artefato e o comando efetivamente executado nas 18 execuções com ESBMC são, respectivamente,
+\begin{lstlisting}
+esbmc main.c --quiet --force-malloc-success --no-bounds-check
+      --no-div-by-zero-check --no-pointer-check --interval-analysis --fixedbv
+esbmc main.c --quiet --force-malloc-success --no-bounds-check
+      --no-div-by-zero-check --no-pointer-check --fixedbv --boolector 2>&1
+\end{lstlisting}
+Os ajustes são aplicados em memória, no mesmo processo Python e antes da chamada à API do CEG4N, sem alterar os arquivos do artefato. O primeiro substitui o gabarito do comando; o segundo substitui o método que lê os contraexemplos na saída do ESBMC.
+\begin{lstlisting}[language=Python]
+import re
+import numpy as np
+import ceg4n.verifier.esbmc as esbmc_mod
+
+esbmc_mod.CMD_TEMPLATE = (esbmc_mod.CMD_TEMPLATE
+    .replace(' --interval-analysis', '') + ' --boolector 2>&1')
+
+NUM = re.compile(r'-?\d+(?:\.\d*)?(?:e[-+]?\d+)?f')
+
+def process_output(self, lines):
+    values = []
+    for line in lines:
+        if ('(input + (signed long int)i' not in line
+                and 'input[(signed long int)i]' not in line):
+            continue
+        values.append(float(NUM.findall(line.split('=', 1)[1])[-1][:-1]))
+    # em ponto fixo, cada valor aparece em quatro linhas iguais
+    assert len(values) % 4 == 0 and all(
+        v == values[i - i % 4] for i, v in enumerate(values))
+    return np.array(values[::4])
+
+esbmc_mod.ESBMCChecker._process_output = process_output
+\end{lstlisting}
+
+\section{Chamada à API do CEG4N}
+A interface de linha de comando do artefato fixa o objetivo \code{gpfq}. As execuções usaram a API do CEG4N com o objetivo \code{weighted}; para cada rede, verificador e raio da Tabela~\ref{tab:res}, a chamada foi a seguinte, com os valores correspondentes.
+\begin{lstlisting}[language=Python]
+from ceg4n.constants import set_seed
+from ceg4n.ceg4n import EquivalenceType, ExperimentInstance, run
+from ceg4n.optimizer import OptimizationType
+from ceg4n.verifier.base import VerifierType
+
+set_seed(7777)
+config = ExperimentInstance(
+    optimizer=OptimizationType("NSGAII"), verifier=VerifierType("ESBMC"),
+    equivalence=EquivalenceType("TOP"), benchmark="iris_10x2",
+    strategy="DONT", objective="weighted", size=0.05)
+run(config)
+\end{lstlisting}
+Os caminhos de saída do artefato, definidos em \code{ceg4n.constants}, foram redirecionados para um diretório por execução antes da importação de \code{ceg4n.ceg4n}, para que execuções diferentes não sobrescrevessem os arquivos umas das outras. O número de iterações, os bits finais e o estado de cada linha da Tabela~\ref{tab:res} foram lidos dos arquivos de estatística e de histórico que o próprio CEG4N grava ao fim de cada iteração.
+
+\begin{thebibliography}{9}\small
+\bibitem{ceg4n} J.\ B.\ P.\ Matos Jr., I.\ Bessa, E.\ Manino, X.\ Song, L.\ C.\ Cordeiro. Counterexample Guided Neural Network Quantization Refinement. \emph{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}, 43(4):1121--1134, 2024. doi:10.1109/TCAD.2023.3335313.
+\bibitem{zenodo} Artefato do CEG4N. Zenodo, registro 7126601, versão 2. \url{https://zenodo.org/records/7126601}
+\end{thebibliography}
+\end{document}

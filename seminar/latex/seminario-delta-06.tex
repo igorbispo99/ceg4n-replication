@@ -1,0 +1,322 @@
+% Apresentação breve do delta 06 (mesmo estilo dos decks anteriores). Compilar com XeLaTeX:
+%   bash scripts/build_latex.sh seminario-delta-06.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.84]}{\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathfont{texgyreheros-regular.otf}[range={up/{latin,Latin,num}}]
+\setmathfont{texgyreheros-italic.otf}[range=it/{latin,Latin}]
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{}
+\usepackage{tikz,booktabs,array}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% ---------- Paleta IEEE (a mesma dos decks anteriores) ----------
+\definecolor{ieee}{HTML}{00629B}
+\definecolor{navy}{HTML}{002855}
+\definecolor{lightb}{HTML}{DBE9F2}
+\definecolor{accent}{HTML}{E87722}
+\definecolor{accentd}{HTML}{A14F0D}
+\definecolor{gray1}{HTML}{5A5A5A}
+\definecolor{gray2}{HTML}{BFC5CA}
+\definecolor{gray3}{HTML}{F2F4F5}
+\definecolor{okg}{HTML}{2E7D32}
+
+\setbeamercolor{normal text}{fg=black!88}
+\setbeamercolor{structure}{fg=ieee}
+\setbeamercolor{alerted text}{fg=accentd}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{itemize items}{\raisebox{0.15ex}{\color{ieee}\scriptsize$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{ieee}\scriptsize--}
+\setlength{\leftmargini}{1.1em}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=3000 \emergencystretch=2em
+
+\newcommand{\slidetag}{DELTA 06}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ieee] (current page.north west) rectangle ([yshift=-11.5mm]current page.north east);
+    \fill[navy] ([yshift=-11.5mm]current page.north west) rectangle ([yshift=-12.3mm]current page.north east);
+    \node[anchor=west,text=white,font=\bfseries\large] at ([xshift=7mm,yshift=-5.9mm]current page.north west) {\insertframetitle};
+    \node[anchor=east,text=white!85!ieee,font=\scriptsize\bfseries] at ([xshift=-7mm,yshift=-5.9mm]current page.north east) {\slidetag};
+  \end{tikzpicture}%
+  \vspace*{10mm}}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[ieee,line width=0.5pt] ([xshift=7mm,yshift=6.5mm]current page.south west) -- ([xshift=-7mm,yshift=6.5mm]current page.south east);
+    \node[anchor=west,font=\tiny,text=gray1] at ([xshift=7mm,yshift=3.6mm]current page.south west)
+      {I.~Bispo \textperiodcentered{} CEG4N: várias testemunhas por propriedade \textperiodcentered{} PGENE601/PPGINF554, UFAM};
+    \node[anchor=east,font=\tiny\bfseries,text=ieee] at ([xshift=-7mm,yshift=3.6mm]current page.south east) {\insertframenumber/\inserttotalframenumber};
+  \end{tikzpicture}}
+
+\newcommand{\bits}[1]{$[#1]$}
+\newcommand{\callout}[2][ieee]{%
+  \begin{tikzpicture}
+    \node[draw=#1,line width=0.6pt,fill=#1!8,text width=\dimexpr\linewidth-6mm\relax,inner sep=2.8mm,font=\small,align=center] {#2};
+  \end{tikzpicture}}
+
+\begin{document}
+
+% ================= 1. Título =================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ieee] (current page.north west) rectangle ([yshift=-8mm]current page.north east);
+  \node[anchor=west,text=white,font=\scriptsize\bfseries] at ([xshift=9mm,yshift=-4mm]current page.north west)
+    {PGENE601 / PPGINF554 \textperiodcentered{} Verificação e Síntese Automática de Sistemas Ciber-Físicos e Embarcados};
+  \fill[navy] ([yshift=8mm]current page.south west) rectangle (current page.south east);
+  \node[anchor=west,text=white,font=\tiny] at ([xshift=9mm,yshift=4mm]current page.south west)
+    {Programa de Pós-Graduação em Engenharia Elétrica \textperiodcentered{} Universidade Federal do Amazonas};
+  \node[anchor=east,text=white,font=\tiny] at ([xshift=-9mm,yshift=4mm]current page.south east) {15 de novembro de 2026};
+  \node[anchor=north west,font=\small\bfseries,text=ieee] (k) at ([xshift=9mm,yshift=-22mm]current page.north west)
+    {Quantização de redes neurais guiada por contraexemplos};
+  \node[anchor=north west,text width=140mm,font=\bfseries\LARGE,text=navy,align=left,inner sep=0pt] (t) at ([yshift=-3mm]k.south west)
+    {CEG4N: contraexemplos espúrios e\\[1mm]várias testemunhas por propriedade};
+  \draw[ieee,line width=1.2pt] ([yshift=-4mm]t.south west) -- ++(24mm,0) coordinate (l);
+  \node[anchor=north west,font=\normalsize,text=gray1,inner sep=0pt] (s) at ([yshift=-3mm]t.south west |- l)
+    {Delta 06 \textperiodcentered{} Igor Bispo};
+\end{tikzpicture}
+\end{frame}}
+
+% ================= 2. O que foi pedido =================
+\begin{frame}{Pedidos da aula de 10/11}
+\centering
+\vspace{3mm}
+\begin{tikzpicture}[
+  card/.style={draw=gray2,fill=gray3,line width=0.4pt,text width=62mm,minimum height=27mm,align=left,anchor=north,inner sep=2.8mm,font=\small},
+  head/.style={fill=ieee,text=white,font=\small\bfseries,minimum width=67.6mm,minimum height=7mm,anchor=south,inner sep=0pt}]
+  \node[card] (c1) at (0,0) {Relatar aos desenvolvedores do ESBMC o \texttt{irep2\_cast\_error} com que o comando do artefato aborta desde a 8.5, para que possa ser corrigido.};
+  \node[head] at (c1.north) {1 \;Relatar o defeito};
+  \node[card] (c2) at (72mm,0) {Quando a 1.ª testemunha de uma caixa é espúria, \textbf{continuar procurando} um contraexemplo genuíno na mesma caixa, em vez de contá-la como provada (S*).};
+  \node[head] at (c2.north) {2 \;Várias testemunhas no CEG4N};
+\end{tikzpicture}
+
+\vspace{7mm}
+\begin{tikzpicture}[font=\small,
+  n/.style={draw=ieee,fill=lightb!60,line width=0.5pt,minimum width=40mm,minimum height=11mm,align=center,inner sep=1mm}]
+  \node[n] (a) {\textbf{issue \#10774}\\{\scriptsize esbmc/esbmc, 15/11}};
+  \node[n,right=5mm of a] (b) {\textbf{ciclo no CEG4N}\\{\scriptsize exclusão + busca em float32}};
+  \node[n,right=5mm of b] (c) {\textbf{20 ciclos + 9 execuções}\\{\scriptsize ESBMC 6.10 e 8.6.0}};
+\end{tikzpicture}
+\end{frame}
+
+% ================= 3. Issue =================
+\begin{frame}[fragile]{O defeito relatado: esbmc/esbmc\#10774}
+\vspace{1mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.44\textwidth}
+\small
+\textbf{\color{navy}Reprodução mínima}
+\vspace{1mm}
+
+{\scriptsize\ttfamily
+\#include <math.h>\\
+int main() \{ return 0; \}}
+
+\vspace{2mm}
+{\scriptsize\ttfamily \$ esbmc main.c --interval-analysis --fixedbv\\
+ERROR: uncaught exception irep2\_cast\_error:\\
+\ to\_floatbv\_type() called on type ... fixedbv}
+
+\vspace{2mm}
+{\color{gray1}\scriptsize 8.5.0 e 8.6.0; cada opção sozinha funciona. O programa do CEG4N verifica da 6.10 à 8.4.}
+\end{column}
+\begin{column}{0.53\textwidth}
+\small
+\textbf{\color{navy}Causa}
+\begin{itemize}\small
+\item \texttt{remainder()}/\texttt{fmod()} da libm viram o nó \texttt{ieee\_rem2t}, cuja simplificação \textbf{supõe ponto flutuante}.
+\item \texttt{--interval-analysis} simplifica todas as funções, inclusive os modelos da libm \textbf{nunca chamados}: basta incluir o cabeçalho.
+\item Uma chamada real de \texttt{fmod} com \texttt{--fixedbv} aborta mesmo sem \texttt{--interval-analysis}.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{4mm}
+\callout{\emph{Issue} aberta com reprodução, \emph{backtrace}, causa no código e intervalo da regressão. Status em 15/11: \textbf{aberta, sem resposta}.\\
+{\footnotesize Até a correção, usamos \texttt{--fixedbv --boolector} sem \texttt{--interval-analysis} (mesmos vereditos, relatório 5).}}
+\end{frame}
+
+% ================= 4. O ciclo =================
+\begin{frame}{O ciclo: várias testemunhas por propriedade}
+\centering
+\vspace{-1mm}
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]},
+  b/.style={draw=ieee,fill=lightb!60,line width=0.5pt,minimum height=10mm,align=center,inner sep=1.5mm,text width=27mm},
+  d/.style={draw=accentd,fill=accent!12,line width=0.5pt,minimum height=10mm,align=center,inner sep=1.5mm,text width=24mm},
+  g/.style={draw=okg,fill=okg!10,line width=0.5pt,minimum height=10mm,align=center,inner sep=1.5mm,text width=27mm}]
+  \node[b] (v) {ESBMC na caixa\\{\scriptsize menos as bolas excluídas}};
+  \node[b,right=8mm of v] (r) {reavaliação\\em float32};
+  \node[g,right=8mm of r] (ok) {\textbf{genuíno}\\{\scriptsize vai p/ a busca de bits}};
+  \node[d,below=9mm of r] (s) {\textbf{espúrio}\\{\scriptsize (o artefato: ``provada'')}};
+  \node[g,right=8mm of s] (bf) {busca em float32\\{\scriptsize na bola, $<$0,1~s}};
+  \node[b,left=8mm of s] (ex) {exclui a bola\\{\scriptsize \texttt{\_\_ESBMC\_assume}}};
+  \draw[->] (v) -- node[above,font=\scriptsize]{ponto} (r);
+  \draw[->] (r) -- (ok);
+  \draw[->] (r) -- (s);
+  \draw[->,dashed] (s) -- node[above,font=\scriptsize]{modo b} (bf);
+  \draw[->,dashed] (bf) -- node[right,font=\scriptsize]{achou} (ok);
+  \draw[->] (s) -- (ex);
+  \draw[->] (ex) -- node[left,font=\scriptsize,align=right]{até\\$K=8$} (v);
+\end{tikzpicture}
+
+\vspace{3mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.50\textwidth}
+\begin{itemize}\small
+\item Bola $L_\infty$ de raio $d=2^{-10}$ em torno de cada testemunha espúria.
+\item Por que a busca: o ponto espúrio fica a $\sim$erro do ponto fixo das fronteiras em float32.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}\small
+\item Resultado: contraexemplo, verificada, \textbf{verificada fora das exclusões} ou \textbf{inconclusiva} (não mais ``provada'').
+\item $K=1$ reproduz o artefato. 14 testes novos.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================= 5. Caixas de fronteira =================
+\begin{frame}{Nas caixas com testemunha espúria}
+\centering
+\vspace{-1mm}
+{\small Propriedade 2.05 de \texttt{iris\_4x2}, $r=0{,}05$, bits fixos onde os deltas 03/05 viram pontos espúrios}
+
+\vspace{2mm}
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l l c c c c@{}}
+\toprule
+& & \multicolumn{2}{c}{até 8 testemunhas} & \multicolumn{2}{c}{8 testemunhas + busca}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Bits & ESBMC & Resultado & Cham.\ / tempo & Resultado & Cham.\ / tempo\\
+\midrule
+\bits{11,14,14} & 8.6.0 & genuíno & 7 / 2314~s & genuíno & 1 / 402~s\\
+\bits{11,14,14} & 6.10  & genuíno & 4 / 1468~s & genuíno & 1 / 265~s\\
+\bits{12,10,10} & 8.6.0 & genuíno & 4 / 1490~s & genuíno & 1 / 188~s\\
+\bits{12,10,10} & 6.10  & \textcolor{accentd}{\textbf{inconclusiva}} & 8 / 2846~s & genuíno & 1 / 347~s\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+{\scriptsize\color{gray1}Nos quatro casos a 1.ª testemunha é espúria: o artefato contaria a propriedade como provada (S*).}
+
+\vspace{4mm}
+\callout[okg]{Sem busca: \textbf{3 de 4} viram contraexemplo genuíno (20 de 23 testemunhas espúrias).\\
+Com busca: \textbf{4 de 4} na 1.ª chamada; ESBMC total de 8118~s para 1202~s.}
+\end{frame}
+
+% ================= 6. Por que a busca funciona =================
+\begin{frame}{Por que excluir não basta e a busca funciona}
+\vspace{1mm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\small
+\textbf{\color{navy}Exclusão}
+\begin{itemize}\small
+\item Cada nova testemunha cai \textbf{longe} das anteriores: $8\cdot10^{-3}$ a $8\cdot10^{-2}$ (8 a 85$\times$ o raio).
+\item O solver não caminha a partir do ponto excluído: devolve outro ponto da fronteira, \textbf{espúrio pela mesma razão}.
+\item Cada chamada: 3 a 10~min.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\small
+\textbf{\color{navy}Busca em float32}
+\begin{itemize}\small
+\item Ponto genuíno a $5\cdot10^{-4}$--$10^{-3}$ da testemunha espúria.
+\item Margens dos pontos achados: $4\cdot10^{-6}$ a $2\cdot10^{-4}$ (mesma ordem das testemunhas).
+\item Um genuíno do próprio ESBMC tem margem $2{,}6\cdot10^{-6}$: \textbf{nenhum limiar de margem} separa genuínos de espúrios.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{5mm}
+\callout{A testemunha espúria está entre as fronteiras das redes \textbf{em ponto fixo}; as fronteiras \textbf{em float32} passam a menos de $10^{-3}$ dela. A busca aproveita essa informação; a exclusão garante que o ciclo continua quando ela não acha nada.}
+\end{frame}
+
+% ================= 7. CEG4N completo =================
+\begin{frame}{Execuções completas do CEG4N ($r=0{,}05$)}
+\centering
+\vspace{1mm}
+{\small Semente 7777, objetivo \texttt{weighted}, 20~min por chamada; modos 1, 8 e 8 + busca}
+
+\vspace{2mm}
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l l c c c c c@{}}
+\toprule
+Rede & ESBMC & Estado & It. & Cham. & Testemunhas (gen./esp.) & Tempo (min)\\
+\midrule
+\texttt{iris\_4x2} & 8.6.0 & QF & 6 & 10 & 5 / 0 & 15--16\\
+ & 6.10 & QF & 6 & 10 & 5 / 0 & 22--23\\
+\texttt{iris\_10x2} & 8.6.0 & TO em $[8,7,9]$ & 5 & 10 & 4 / 0 & 86--87\\
+ & 6.10 & TO em $[8,7,9]$ & 7 & 14 & 6 / 0 & 71\\
+\texttt{iris\_15x2} & 8.6.0 & QF & 14 & 26 & 13 / 0 & 253--255\\
+ & 6.10 & TO em $[13,7,10]$ & 7 & 14 & 6 / 0 & 100--101\\
+\bottomrule
+\end{tabular}}\\[1mm]
+{\scriptsize\color{gray1}Os três modos dão a mesma linha. TO: primeira chamada da 2.05 atingiu os 20~min.}
+
+\vspace{3mm}
+\callout{Nenhuma testemunha espúria em 117: o ciclo \textbf{não foi acionado}, e os três modos seguiram a mesma trajetória, com o mesmo custo. Numa execução completa, chegar a uma caixa com ponto espúrio depende do NSGA-II; por isso o ciclo foi avaliado nas caixas de fronteira.}
+\end{frame}
+
+% ================= 8. Conclusões =================
+\begin{frame}{Conclusões e próximos passos}
+\vspace{2mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\textbf{\color{navy}Conclusões}
+\begin{itemize}\small
+\item \texttt{irep2\_cast\_error} relatado com causa e reprodução (\#10774).
+\item O ciclo no CEG4N troca o S* por \textbf{contraexemplo genuíno} ou por \textbf{inconclusiva}, nunca por ``provada''.
+\item Só excluir é caro (3 de 4, até 47~min); com a busca na vizinhança, \textbf{4 de 4 na 1.ª chamada}.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{\color{navy}Próximos passos}
+\begin{itemize}\small
+\item Acompanhar a \#10774 e repetir o comando original na versão corrigida.
+\item Busca como padrão; medir em execuções que passem por bits com pontos espúrios.
+\item Aproveitar a saída parcial de chamadas interrompidas (\texttt{iris\_10x2}).
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{6mm}
+\centering
+{\scriptsize\color{gray1}Relatório completo, tabelas e evidências: \texttt{output/pdf/delta-06-ceg4n.pdf} e \texttt{evidence/delta06/}.}
+\end{frame}
+
+% ================= 9. Extra: 6.10 x 8.6.0 =================
+\begin{frame}{Extra: ESBMC 6.10 e 8.6.0 nesta máquina}
+\centering
+\vspace{1mm}
+{\small Os 36 programas do delta 05, com até 14 chamadas simultâneas}
+
+\vspace{2mm}
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+Configuração & S & F (genuínos) & TO & Soma (min)$^{*}$ & Memória (MiB)\\
+\midrule
+6.10, comando do artefato & 30 & 2 (0) & 4 & 155,5 & 537\\
+6.10, \texttt{--fixedbv --boolector} & 30 & 3 (1) & 3 & 157,0 & 576\\
+8.6.0, \texttt{--fixedbv --boolector} & 28 & 3 (1) & 5 & \textbf{144,0} & 548\\
+\bottomrule
+\end{tabular}}\\[1mm]
+{\scriptsize\color{gray1}$^{*}$Nas 30 chamadas terminadas pelas três configurações.}
+
+\vspace{2mm}
+{\small Num núcleo fixo, uma chamada por vez (21 provas, raios 0,01 e 0,03): 6.10 \textbf{2444~s} (artefato) e \textbf{2441~s} (\texttt{--fixedbv}), 8.6.0 \textbf{2183~s} ($-$11\%, razão por chamada 0,65--1,60).}
+\vspace{3mm}
+\callout{Mesma conclusão do delta 05: com opções equivalentes, \textbf{mesmos vereditos} (os TO a mais dependem da carga; chamadas $\sim$2$\times$ mais lentas que no delta 05). Os pontos espúrios de \texttt{iris\_4x2} aparecem nas duas versões.}
+\end{frame}
+
+\end{document}

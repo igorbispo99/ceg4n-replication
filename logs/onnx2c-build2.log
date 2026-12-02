@@ -1,0 +1,48 @@
+[  0%] Generating onnx.pb.cc, onnx.pb.h
+[  0%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/optimization_passes/fold_casts.cpp.o
+[  0%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/optimization_passes/unionize_tensors.cpp.o
+[  0%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/convtranspose.cc.o
+[  0%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/graph_print.cc.o
+[  0%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/node.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/graph.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/util.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/tensor.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/constantofshape.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/onnx.pb.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/cast.cc.o
+CMake Deprecation Warning at benchmark/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Failed to find LLVM FileCheck
+-- git version: v0.0.0 normalized to 0.0.0
+-- Version: 1.7.0
+-- Performing Test HAVE_STD_REGEX -- success
+-- Performing Test HAVE_GNU_POSIX_REGEX -- failed to compile
+-- Performing Test HAVE_POSIX_REGEX -- success
+-- Performing Test HAVE_STEADY_CLOCK -- success
+-- Configuring done (0.3s)
+-- Generating done (1.1s)
+-- Build files have been written to: <PROJECT_ROOT>/.tools/src/onnx2c/build
+[100%] Built target clear_cache
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/expand.cc.o
+[100%] Building C object cmake_timestamp/CMakeFiles/timestamp.dir/timestamp.c.o
+[100%] Built target timestamp
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/gru.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/instancenorm.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/lstm.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/pad.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/reduce.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/scatternd.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c_lib.dir/src/nodes/treeensembleclassifier.cc.o
+[100%] Linking CXX static library libonnx2c_lib.a
+[100%] Built target onnx2c_lib
+[100%] Building CXX object CMakeFiles/onnx2c.dir/src/main.cc.o
+[100%] Building CXX object CMakeFiles/onnx2c.dir/src/options.cc.o
+[100%] Linking CXX executable onnx2c
+[100%] Built target onnx2c

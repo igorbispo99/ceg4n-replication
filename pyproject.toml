@@ -1,0 +1,12 @@
+# Tooling configuration only. The project is a collection of scripts, not an installable package.
+[tool.ruff]
+line-length = 140
+extend-exclude = ["vendor", "evidence", "runs", ".venv", ".tools"]
+
+[tool.ruff.lint]
+# Gate: syntax errors and real pyflakes problems. Stylistic rules are deliberately off:
+# the research scripts predate this release and are kept as executed (see CONTRIBUTING.md).
+select = ["E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

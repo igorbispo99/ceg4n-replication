@@ -1,0 +1,47 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_10x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.01 --objective weighted --esbmc-encoding floatbv --search nsgaii --seed 6
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_10x2', strategy='DONT', objective='weighted', size=0.01)
+Busca nsgaii: [3, 2, 4] em 4.178 s, 3 pontos
+
+Bits found: [3, 2, 4]
+
+[iris_10x2]:
+Verifying property: 1.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 2 | Total: 2 | Total Zonos Considered: 2 | Expected 2 (100.0%)
+[iris_10x2]:
+Verifying property: 2.01
+
+[NEQUIV] 2
+
+[-4.6663468   3.18489796  1.78156957]
+[-5.26359799  3.1224248   3.22122131]
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 3 | Total: 3 | Total Zonos Considered: 3 | Expected 1 (300.0%)
+[Valid counterexample]: Label: [[-4.364691257476807, 3.269987106323242, 1.4223060607910156]], Sanity Check: (1, 2)
+
+
+[iris_10x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [3, 3, 2] em 4.106 s, 4 pontos
+
+Bits found: [3, 3, 2]
+
+[iris_10x2]:
+Verifying property: 1.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 3 | Total: 3 | Total Zonos Considered: 3 | Expected 1 (300.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 5 | Total: 5 | Total Zonos Considered: 5 | Expected 1 (500.0%)
+[iris_10x2]:
+Verifying property: 2.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 6 | Total: 6 | Total Zonos Considered: 6 | Expected 1 (600.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 6 | Total: 6 | Total Zonos Considered: 6 | Expected 1 (600.0%)
+[iris_10x2]:
+Verifying property: 3.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 6 | Total: 6 | Total Zonos Considered: 6 | Expected 1 (600.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 8 | Total: 8 | Total Zonos Considered: 8 | Expected 1 (800.0%)
+[iris_10x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [3, 3, 2]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_10x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.01", "--objective", "weighted", "--esbmc-encoding", "floatbv", "--search", "nsgaii", "--seed", "6"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "nsgaii", "seed": 6, "benchmark": "iris_10x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.01, "property_id": null, "esbmc_encoding": "floatbv", "esbmc_solver": "bitwuzla (padrão)", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:23:56.889747+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 9.753, "ended_utc": "2026-11-02T22:24:06.643279+00:00"}

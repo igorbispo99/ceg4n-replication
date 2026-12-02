@@ -1,0 +1,104 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_15x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding fixedbv --esbmc-solver boolector
+Ajuste de compatibilidade ESBMC 8.5.0: template = @esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector 2>&1
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_15x2', strategy='DONT', objective='weighted', size=0.05)
+
+Bits found: [2, 2, 3]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+
+Bits found: [4, 3, 2]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+
+Bits found: [4, 3, 5]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+
+Bits found: [7, 5, 5]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+
+Bits found: [7, 6, 5]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+
+[iris_15x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+No bits where found.
+
+Stopping
+
+Quantization bits sequence: []
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_15x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "fixedbv", "--esbmc-solver", "boolector"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "seed": 7777, "benchmark": "iris_15x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "fixedbv", "esbmc_solver": "boolector", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-10-25T21:47:00.623937+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 2743.808, "ended_utc": "2026-10-25T22:32:44.432333+00:00"}

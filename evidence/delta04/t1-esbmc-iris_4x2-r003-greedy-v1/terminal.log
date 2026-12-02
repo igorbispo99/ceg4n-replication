@@ -1,0 +1,48 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.03 --objective weighted --esbmc-encoding fixedbv --search greedy --seed 7777 --esbmc-solver boolector
+Ajuste de compatibilidade ESBMC 8.5.0: template = @esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector 2>&1
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.03)
+Busca greedy: [4, 2, 3] em 0.023 s, 3 pontos, 10 avaliações
+
+Bits found: [4, 2, 3]
+
+[iris_4x2]:
+Verifying property: 1.03
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r003-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.03
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r003-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [4, 3, 3] em 0.011 s, 4 pontos, 4 avaliações
+
+Bits found: [4, 3, 3]
+
+[iris_4x2]:
+Verifying property: 1.03
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r003-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.03
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r003-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 3.03
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r003-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [4, 3, 3]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_4x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.03", "--objective", "weighted", "--esbmc-encoding", "fixedbv", "--search", "greedy", "--seed", "7777", "--esbmc-solver", "boolector"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "greedy", "seed": 7777, "benchmark": "iris_4x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.03, "property_id": null, "esbmc_encoding": "fixedbv", "esbmc_solver": "boolector", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:17:46.959847+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 94.16, "ended_utc": "2026-11-02T22:19:21.112657+00:00"}

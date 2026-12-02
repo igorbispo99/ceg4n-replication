@@ -1,0 +1,14 @@
+{
+    "iteration": 0,
+    "benchmark": "iris_15x2",
+    "bits_sequence": [
+        2,
+        2,
+        3
+    ],
+    "valid_counter_examples": [],
+    "invalid_counter_examples": [],
+    "failure": 0,
+    "start_date": "26-10-25, 21:34:55",
+    "end_date": "26-10-25, 21:39:31"
+}

@@ -1,0 +1,50 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing a1.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.534s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (16 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 11 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (5 assignments)
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'x != 5 at file a1.c line 5 column 3 function main' with solver Z3 v4.13.3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.000s
+✗ FAILED: 'x != 5 at file a1.c line 5 column 3 function main'
+
+[Counterexample]
+
+
+[Counterexamples - 1 witnesses]
+
+  ┌─ Witness 1 of 1 ─────────────────────────────
+  │  Inputs : [0] = 5
+  │  Trace  :
+  │    
+  │    State 1 file a1.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      x = 5 (00000000 00000000 00000000 00000101)
+  │    
+  │    State 3 file a1.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file a1.c line 5 column 3 function main
+  │      x != 5
+  │      x != 5
+  │    
+  └──────────────────────────────────────────────
+
+Summary: 1 distinct input tuples violate this property (enumeration stopped: UNSAT after 1 witnesses)
+
+Properties: 1 verified, ✗ 1 failed
+Solver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property
+
+VERIFICATION FAILED
+ESBMC version 8.4.0 64-bit x86_64 linux
+rc=1

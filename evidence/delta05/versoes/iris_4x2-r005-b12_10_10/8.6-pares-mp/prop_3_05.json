@@ -1,0 +1,13 @@
+{
+ "case": "iris_4x2-r005-b12_10_10",
+ "config": "8.6-pares-mp",
+ "version": "8.6",
+ "harness": "pares_3_05.c",
+ "command": "<PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc pares_3_05.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv --boolector --multi-property -I<PROJECT_ROOT>/runs/d05-versoes/harness/iris_4x2-r005-b12_10_10",
+ "returncode": 0,
+ "timed_out": false,
+ "wall_s": 64.236,
+ "time_s": 64.18,
+ "max_rss_kb": 234004,
+ "cpu": null
+}

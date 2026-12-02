@@ -1,0 +1,279 @@
+% Apresentação breve do delta 05 (mesmo estilo do deck dos deltas 01 a 04). Compilar com XeLaTeX:
+%   bash scripts/build_latex.sh seminario-delta-05.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.84]}{\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathfont{texgyreheros-regular.otf}[range={up/{latin,Latin,num}}]
+\setmathfont{texgyreheros-italic.otf}[range=it/{latin,Latin}]
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{}
+\usepackage{tikz,booktabs,array}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% ---------- Paleta IEEE (a mesma do deck dos deltas 01-04) ----------
+\definecolor{ieee}{HTML}{00629B}
+\definecolor{navy}{HTML}{002855}
+\definecolor{lightb}{HTML}{DBE9F2}
+\definecolor{accent}{HTML}{E87722}
+\definecolor{accentd}{HTML}{A14F0D}
+\definecolor{gray1}{HTML}{5A5A5A}
+\definecolor{gray2}{HTML}{BFC5CA}
+\definecolor{gray3}{HTML}{F2F4F5}
+\definecolor{okg}{HTML}{2E7D32}
+
+\setbeamercolor{normal text}{fg=black!88}
+\setbeamercolor{structure}{fg=ieee}
+\setbeamercolor{alerted text}{fg=accentd}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{itemize items}{\raisebox{0.15ex}{\color{ieee}\scriptsize$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{ieee}\scriptsize--}
+\setlength{\leftmargini}{1.1em}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=3000 \emergencystretch=2em
+
+\newcommand{\slidetag}{DELTA 05}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ieee] (current page.north west) rectangle ([yshift=-11.5mm]current page.north east);
+    \fill[navy] ([yshift=-11.5mm]current page.north west) rectangle ([yshift=-12.3mm]current page.north east);
+    \node[anchor=west,text=white,font=\bfseries\large] at ([xshift=7mm,yshift=-5.9mm]current page.north west) {\insertframetitle};
+    \node[anchor=east,text=white!85!ieee,font=\scriptsize\bfseries] at ([xshift=-7mm,yshift=-5.9mm]current page.north east) {\slidetag};
+  \end{tikzpicture}%
+  \vspace*{10mm}}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[ieee,line width=0.5pt] ([xshift=7mm,yshift=6.5mm]current page.south west) -- ([xshift=-7mm,yshift=6.5mm]current page.south east);
+    \node[anchor=west,font=\tiny,text=gray1] at ([xshift=7mm,yshift=3.6mm]current page.south west)
+      {I.~Bispo \textperiodcentered{} CEG4N: versões do ESBMC e múltiplas propriedades \textperiodcentered{} PGENE601/PPGINF554, UFAM};
+    \node[anchor=east,font=\tiny\bfseries,text=ieee] at ([xshift=-7mm,yshift=3.6mm]current page.south east) {\insertframenumber/\inserttotalframenumber};
+  \end{tikzpicture}}
+
+\newcommand{\bits}[1]{$[#1]$}
+\newcommand{\callout}[2][ieee]{%
+  \begin{tikzpicture}
+    \node[draw=#1,line width=0.6pt,fill=#1!8,text width=\dimexpr\linewidth-6mm\relax,inner sep=2.8mm,font=\small,align=center] {#2};
+  \end{tikzpicture}}
+
+\begin{document}
+
+% ================= 1. Título =================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ieee] (current page.north west) rectangle ([yshift=-8mm]current page.north east);
+  \node[anchor=west,text=white,font=\scriptsize\bfseries] at ([xshift=9mm,yshift=-4mm]current page.north west)
+    {PGENE601 / PPGINF554 \textperiodcentered{} Verificação e Síntese Automática de Sistemas Ciber-Físicos e Embarcados};
+  \fill[navy] ([yshift=8mm]current page.south west) rectangle (current page.south east);
+  \node[anchor=west,text=white,font=\tiny] at ([xshift=9mm,yshift=4mm]current page.south west)
+    {Programa de Pós-Graduação em Engenharia Elétrica \textperiodcentered{} Universidade Federal do Amazonas};
+  \node[anchor=east,text=white,font=\tiny] at ([xshift=-9mm,yshift=4mm]current page.south east) {8 de novembro de 2026};
+  \node[anchor=north west,font=\small\bfseries,text=ieee] (k) at ([xshift=9mm,yshift=-22mm]current page.north west)
+    {Quantização de redes neurais guiada por contraexemplos};
+  \node[anchor=north west,text width=140mm,font=\bfseries\LARGE,text=navy,align=left,inner sep=0pt] (t) at ([yshift=-3mm]k.south west)
+    {CEG4N: versões do ESBMC\\[1mm]e verificação de múltiplas propriedades};
+  \draw[ieee,line width=1.2pt] ([yshift=-4mm]t.south west) -- ++(24mm,0) coordinate (l);
+  \node[anchor=north west,font=\normalsize,text=gray1,inner sep=0pt] (s) at ([yshift=-3mm]t.south west |- l)
+    {Delta 05 \textperiodcentered{} Igor Bispo};
+\end{tikzpicture}
+\end{frame}}
+
+% ================= 2. O que foi pedido =================
+\begin{frame}{Recomendações da aula de 03/11}
+\centering
+\vspace{3mm}
+\begin{tikzpicture}[
+  card/.style={draw=gray2,fill=gray3,line width=0.4pt,text width=62mm,minimum height=27mm,align=left,anchor=north,inner sep=2.8mm,font=\small},
+  head/.style={fill=ieee,text=white,font=\small\bfseries,minimum width=67.6mm,minimum height=7mm,anchor=south,inner sep=0pt}]
+  \node[card] (c1) at (0,0) {Comparar o ESBMC 8.6 com a versão usada no artigo: o verificador melhorou?\\[2mm]
+    {\color{gray1}\scriptsize O artigo não informa a versão; pelas datas do artefato (set./2022), as candidatas são a 6.10 e a 7.0.}};
+  \node[head] at (c1.north) {1 \;Versões do ESBMC};
+  \node[card] (c2) at (72mm,0) {Usar \texttt{--multi-property}: verificar todas as asserções numa chamada, em vez de parar no primeiro contraexemplo, que pode ser espúrio.};
+  \node[head] at (c2.north) {2 \;\texttt{--multi-property}};
+\end{tikzpicture}
+
+\vspace{7mm}
+\begin{tikzpicture}[font=\small,
+  n/.style={draw=ieee,fill=lightb!60,line width=0.5pt,minimum width=40mm,minimum height=11mm,align=center,inner sep=1mm}]
+  \node[n] (a) {\textbf{36 programas C}\\{\scriptsize as 27 caixas da Tabela~I}};
+  \node[n,right=5mm of a] (b) {\textbf{9 configurações}\\{\scriptsize 6.10, 7.0, 8.5.0, 8.6.0}};
+  \node[n,right=5mm of b] (c) {\textbf{324 chamadas}\\{\scriptsize + 3 execuções do CEG4N}};
+\end{tikzpicture}
+
+\vspace{4mm}
+{\scriptsize\color{gray1}Cada contraexemplo do ESBMC é reavaliado nas redes original e quantizada em float32, como faz o CEG4N.}
+\end{frame}
+
+% ================= 3. O comando do artefato =================
+\begin{frame}{O comando do artefato ao longo das versões}
+\centering
+\vspace{2mm}
+{\small\color{gray1}\texttt{esbmc ... --interval-analysis --fixedbv} \ (sem escolher solver), na propriedade mais curta}
+
+\vspace{4mm}
+\begin{tikzpicture}[
+  v/.style={minimum width=14.5mm,minimum height=9mm,font=\small\bfseries,text=white,inner sep=0},
+  lab/.style={font=\scriptsize,align=center,text width=40mm}]
+  \foreach \x/\n [count=\i] in {0/6.10,1/7.0,2/7.4,3/7.11,4/8.0} \node[v,fill=okg] at (\x*15.5mm,0) {\n};
+  \foreach \x/\n in {5/8.3,6/8.4} \node[v,fill=accent] at (\x*15.5mm,0) {\n};
+  \foreach \x/\n in {7/8.5,8/8.6} \node[v,fill=accentd] at (\x*15.5mm,0) {\n};
+  \node[lab] at (2*15.5mm,-10mm) {\textbf{funciona}\\solver padrão: Boolector};
+  \node[lab] at (5.5*15.5mm,-10mm) {\textbf{esgota a memória}\\padrão passa a ser o Bitwuzla\\(ok com \texttt{--boolector})};
+  \node[lab] at (7.5*15.5mm,-10mm) {\textbf{aborta}\\\texttt{irep2\_cast\_error}};
+  \draw[gray2] (-7mm,-5.2mm) -- (131mm,-5.2mm);
+  \node[font=\tiny,text=gray1,anchor=north] at (0,-16.5mm) {06/2022};
+  \node[font=\tiny,text=gray1,anchor=north] at (8*15.5mm,-16.5mm) {10/2026};
+\end{tikzpicture}
+
+\vspace{6mm}
+\callout{\texttt{--multi-property} \textbf{não existe na 6.10 nem na 7.0}: aparece na 7.4 (out./2023).\\
+Com o Bitwuzla, a chamada passou de 4~GiB em $\sim$1~min; com o Boolector, termina em 7--14~s.}
+\end{frame}
+
+% ================= 4. Versões com opções equivalentes =================
+\begin{frame}{Com as mesmas opções, as versões concordam}
+\centering
+\vspace{1mm}
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l c r c r@{}}
+\toprule
+ESBMC & Propriedades provadas & Tempo total (s)$^{*}$ & Razão p/ 8.5.0 (mediana) & Memória (MiB)$^{*}$\\
+\midrule
+6.10 (2022)  & 31 / 31 & 1738 & 1,00 & 388\\
+7.0 (2022)   & 31 / 31 & 1949 & 1,04 & 385\\
+8.5.0 (2026) & 31 / 31 & 1610 & 1,00 & 426\\
+8.6.0 (2026) & 31 / 31 & \textbf{1554} & 0,94 & 449\\
+\bottomrule
+\end{tabular}}\\[1mm]
+{\scriptsize\color{gray1}$^{*}$Raios 0,01 e 0,03 (21 chamadas), uma por vez num núcleo fixo. Chamadas isoladas da 8.6.0 variam de 0,58 a 1,51 vez a 8.5.0.}
+
+\vspace{4mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{itemize}\small
+\item 8.6.0 \textbf{11\% mais rápida} que a 6.10 no total; vereditos iguais.
+\item Diferenças só na propriedade 2.05 ($r=0{,}05$), a caixa que contém a fronteira de decisão.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}\small
+\item Na 2.05, as diferenças \textbf{não seguem a ordem das versões}: a 8.5/8.6 refuta os bits do artigo para \texttt{iris\_10x2} (a 7.0 dá ponto espúrio), mas a 8.5 não decide \texttt{iris\_15x2} em 20~min.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================= 5. --multi-property =================
+\begin{frame}{\texttt{--multi-property} no CEG4N}
+\centering
+\vspace{-1mm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.40\textwidth}
+\small
+O programa do CEG4N tem \textbf{uma asserção} por propriedade (top-1 igual): a opção não muda nada.
+
+\vspace{2mm}
+Reescrevi como \textbf{uma asserção por par} de classes $(c\to d)$, e adaptei a leitura da saída e o ciclo:
+\vspace{1mm}
+
+{\scriptsize\ttfamily
+assert(!(orig==0 \&\& quant==1));\\
+\ \ \ \ ...\ \ (6 pares)\\
+assert(!(orig==2 \&\& quant==1));}
+
+\vspace{2mm}
+{\color{gray1}\scriptsize Cada chamada fica \textbf{$\sim$3$\times$ mais lenta}.}
+\end{column}
+\begin{column}{0.57\textwidth}
+\centering
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l c c@{}}
+\toprule
+$r=0{,}05$ & 8.5.0, 1 asserção & 8.6.0, pares + MP\\
+\midrule
+\texttt{iris\_4x2}  & \textcolor{accentd}{\textbf{S*}} \bits{11,14,14} & QF\\
+\texttt{iris\_10x2} & TO \bits{12,12,12} & TO \bits{4,2,4}\\
+\texttt{iris\_15x2} & QF & TO \bits{4,3,2}\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+{\scriptsize\color{gray1}S*: sucesso falso, declarado após descartar um ponto espúrio.}
+\end{column}
+\end{columns}
+
+\vspace{5mm}
+\callout[accent]{O sucesso falso de \texttt{iris\_4x2} sumiu, mas por uma falha da busca (QF). Nos dois TO, o ESBMC \textbf{já tinha achado um contraexemplo genuíno}; o CEG4N o descartou com a chamada interrompida.}
+\end{frame}
+
+% ================= 6. Espúrios =================
+\begin{frame}{Por que os contraexemplos saem espúrios}
+\centering
+\vspace{1mm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.44\textwidth}
+\small
+Com \texttt{--fixedbv}, o ESBMC calcula as redes em \textbf{ponto fixo} (16 bits fracionários). O CEG4N reavalia o ponto em \textbf{float32}.
+
+\vspace{3mm}
+\begin{itemize}\small
+\item Erro do ponto fixo nas saídas: até $6{,}5\cdot10^{-4}$.
+\item Os 18 pontos espúrios estão a menos de $3{,}3\cdot10^{-4}$ da fronteira.
+\item Vale para \textbf{todas as versões}, com e sem \texttt{--multi-property}.
+\end{itemize}
+\end{column}
+\begin{column}{0.53\textwidth}
+\centering
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Rede original & Saída 1 & Saída 2 & Classe\\
+\midrule
+ESBMC (ponto fixo) & 3,82990 & 3,82986 & \textbf{1}\\
+ONNX Runtime (float32) & 3,82997 & 3,83024 & \textbf{2}\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+{\scriptsize\color{gray1}Contraexemplo da 8.6.0 em \texttt{iris\_4x2}, \bits{12,10,10}, propriedade 2.05.}
+\end{column}
+\end{columns}
+
+\vspace{1mm}
+\callout{O ESBMC verifica uma versão em ponto fixo das redes. Perto da fronteira, ela discorda da rede em float32 e o ponto é descartado. \texttt{--floatbv} não terminou em 30~min.\\[0.5mm]
+{\footnotesize\texttt{--all-witnesses} (mais pontos da mesma propriedade), na 2.05 de \texttt{iris\_4x2}, \bits{12,10,10}, 8.6.0 + Boolector, até 8 pontos: achou o 1º em 101~s e abortou com erro do Boolector, sem traço. Com o Bitwuzla a memória esgota; não testado.}}
+\end{frame}
+
+% ================= 7. Conclusões =================
+\begin{frame}{Conclusões e próximos passos}
+\vspace{2mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\textbf{\color{navy}Conclusões}
+\begin{itemize}\small
+\item Do ESBMC de 2022 ao de 2026: \textbf{mesmos vereditos}, $\sim$10\% mais rápido, um pouco mais de memória.
+\item O que mudou foi o comando: solver padrão (8.3) e \texttt{irep2\_cast\_error} (8.5).
+\item \texttt{--multi-property} só tem efeito com uma asserção por par, e não resolve os espúrios: a causa é \textbf{ponto fixo $\times$ float32}.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{\color{navy}Próximos passos}
+\begin{itemize}\small
+\item Tratar como \textbf{inconclusivo} um ponto mais perto da fronteira que o erro do ponto fixo, e verificar de novo sem a vizinhança dele.
+\item Aproveitar a saída parcial de chamadas interrompidas; testar \texttt{--multi-fail-fast 1}.
+\item Medir \texttt{--floatbv} nas propriedades curtas.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{6mm}
+\centering
+{\scriptsize\color{gray1}Relatório completo, tabelas e evidências: \texttt{output/pdf/delta-05-ceg4n.pdf} e \texttt{evidence/delta05/}.}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,13 @@
+{
+ "versao": "7.11",
+ "opcoes": "artefato+boolector",
+ "resultado": "SUCESSO",
+ "solver": "Boolector 3.2.4",
+ "padrao": false,
+ "tempo_s": 10.69,
+ "mem_mib": 196,
+ "codigo": 0,
+ "parede_s": 10.7,
+ "versao_impressa": "7.11.0 64-bit x86_64 linux",
+ "comando": "<PROJECT_ROOT>/.tools/esbmc-7.11/bin/esbmc main_1_01.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --interval-analysis --fixedbv --boolector -I<PROJECT_ROOT>/runs/d05-versoes/harness/iris_4x2-r001-b3_3_3"
+}

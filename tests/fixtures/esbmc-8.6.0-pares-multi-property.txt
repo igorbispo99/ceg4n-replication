@@ -1,0 +1,61 @@
+# ESBMC 8.6.0 --fixedbv --boolector --multi-property, harness por pares, iris_4x2 [11,14,14], propriedade 2.05 (linhas selecionadas)
+Solving claim 'Networks not equivalent. (0->1) at file pairs_2_05.c line 104 column 5 function check_top' with solver Boolector 3.2.4
+Solving claim 'Networks not equivalent. (0->2) at file pairs_2_05.c line 105 column 5 function check_top' with solver Boolector 3.2.4
+Solving claim 'Networks not equivalent. (1->0) at file pairs_2_05.c line 106 column 5 function check_top' with solver Boolector 3.2.4
+Solving claim 'Networks not equivalent. (1->2) at file pairs_2_05.c line 107 column 5 function check_top' with solver Boolector 3.2.4
+[Counterexample]
+  input = { 0f, 0f, 0f, 0f }
+  input[(signed long int)i] = (float)((unsigned int)0.7329254150390625f)
+  input[(signed long int)i] = (float)((unsigned int)0.7329254150390625f)
+  input[(signed long int)i] = (float)((unsigned int)0.7329254150390625f)
+  input[(signed long int)i] = (float)((unsigned int)0.7329254150390625f)
+  input[(signed long int)i] = (float)((unsigned int)0.3446807861328125f)
+  input[(signed long int)i] = (float)((unsigned int)0.3446807861328125f)
+  input[(signed long int)i] = (float)((unsigned int)0.3446807861328125f)
+  input[(signed long int)i] = (float)((unsigned int)0.3446807861328125f)
+  input[(signed long int)i] = (float)((unsigned int)0.6876068115234375f)
+  input[(signed long int)i] = (float)((unsigned int)0.6876068115234375f)
+  input[(signed long int)i] = (float)((unsigned int)0.6876068115234375f)
+  input[(signed long int)i] = (float)((unsigned int)0.6876068115234375f)
+  input[(signed long int)i] = (float)((unsigned int)0.58489990234375f)
+  input[(signed long int)i] = (float)((unsigned int)0.58489990234375f)
+  input[(signed long int)i] = (float)((unsigned int)0.58489990234375f)
+  input[(signed long int)i] = (float)((unsigned int)0.58489990234375f)
+Violated property:
+  file pairs_2_05.c line 107 column 5 function check_top
+  Networks not equivalent. (1->2)
+  !(original_prediction == 1 && quantized_prediction == 2)
+Solving claim 'Networks not equivalent. (2->0) at file pairs_2_05.c line 108 column 5 function check_top' with solver Boolector 3.2.4
+Solving claim 'Networks not equivalent. (2->1) at file pairs_2_05.c line 109 column 5 function check_top' with solver Boolector 3.2.4
+[Counterexample]
+  input = { 0f, 0f, 0f, 0f }
+  input[(signed long int)i] = (float)((unsigned int)0.7352142333984375f)
+  input[(signed long int)i] = (float)((unsigned int)0.7352142333984375f)
+  input[(signed long int)i] = (float)((unsigned int)0.7352142333984375f)
+  input[(signed long int)i] = (float)((unsigned int)0.7352142333984375f)
+  input[(signed long int)i] = (float)((unsigned int)0.3320159912109375f)
+  input[(signed long int)i] = (float)((unsigned int)0.3320159912109375f)
+  input[(signed long int)i] = (float)((unsigned int)0.3320159912109375f)
+  input[(signed long int)i] = (float)((unsigned int)0.3320159912109375f)
+  input[(signed long int)i] = (float)((unsigned int)0.6855926513671875f)
+  input[(signed long int)i] = (float)((unsigned int)0.6855926513671875f)
+  input[(signed long int)i] = (float)((unsigned int)0.6855926513671875f)
+  input[(signed long int)i] = (float)((unsigned int)0.6855926513671875f)
+  input[(signed long int)i] = (float)((unsigned int)0.5807037353515625f)
+  input[(signed long int)i] = (float)((unsigned int)0.5807037353515625f)
+  input[(signed long int)i] = (float)((unsigned int)0.5807037353515625f)
+  input[(signed long int)i] = (float)((unsigned int)0.5807037353515625f)
+Violated property:
+  file pairs_2_05.c line 109 column 5 function check_top
+  Networks not equivalent. (2->1)
+  !(original_prediction == 2 && quantized_prediction == 1)
+** Results:
+  PASSED       [check_top.assertion.1]  line 104  Networks not equivalent. (0->1)
+  PASSED       [check_top.assertion.2]  line 105  Networks not equivalent. (0->2)
+  PASSED       [check_top.assertion.3]  line 106  Networks not equivalent. (1->0)
+  FAILED       [check_top.assertion.4]  line 107  Networks not equivalent. (1->2)
+  PASSED       [check_top.assertion.5]  line 108  Networks not equivalent. (2->0)
+  FAILED       [check_top.assertion.6]  line 109  Networks not equivalent. (2->1)
+** 2 of 6 properties failed, 4 passed
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux

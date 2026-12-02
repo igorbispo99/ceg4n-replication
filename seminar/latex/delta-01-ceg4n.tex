@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{libertinus}
+\usepackage[a4paper,top=19mm,bottom=19mm,left=21mm,right=21mm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,listings,fancyhdr,hyperref,enumitem,caption,titlesec}
+\definecolor{ink}{HTML}{172B3A}
+\definecolor{muted}{HTML}{52616B}
+\definecolor{codebg}{HTML}{F3F5F7}
+\definecolor{rulegray}{HTML}{D8DFE5}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Igor Bispo},pdftitle={CEG4N Primeiro delta de execucao}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{muted}PGENE601 / PPGINF554}
+\fancyhead[R]{\sffamily\scriptsize\color{muted}CEG4N \quad DELTA 01}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}Igor Bispo \quad 18 de outubro de 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+\lstdefinestyle{terminal}{basicstyle=\ttfamily\small,backgroundcolor=\color{codebg},frame=single,rulecolor=\color{rulegray},framerule=0.3pt,framesep=7pt,xleftmargin=8pt,xrightmargin=8pt,aboveskip=6pt,belowskip=8pt,breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=2}
+\lstset{style=terminal}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\smalllabel}[1]{{\sffamily\small\bfseries\color{ink}#1}}
+\begin{document}
+\thispagestyle{fancy}
+{\sffamily\small\color{muted}VERIFICAÇÃO E SÍNTESE AUTOMÁTICA DE SISTEMAS}\par
+\vspace{3pt}
+{\Huge\bfseries\color{ink}CEG4N}\par
+\vspace{1pt}
+{\Large Primeiro delta de execução}\par
+{\sffamily\small Igor Bispo \enspace | \enspace Seminário PGENE601 / PPGINF554}
+\vspace{7pt}
+
+O ambiente isolado está preparado e o CEG4N concluiu um \emph{smoke test} com NNEquiv em uma propriedade de Iris: \textbf{3,427 s, saída 0 e bits [2, 2, 2]}. A tentativa com três propriedades terminou com erro GLPK. A via ESBMC ainda depende de \code{onnx2c}. O resultado comprova uma execução limitada do fluxo; não reproduz os experimentos do artigo.
+
+\section{Ambiente e código}
+A proposta local adota Matos Jr. et al., \emph{Counterexample Guided Neural Network Quantization Refinement}, IEEE TCAD 43(4), 1121--1134, 2024, DOI \href{https://doi.org/10.1109/TCAD.2023.3335313}{10.1109/TCAD.2023.3335313}. A seção V-B4 do próprio artigo remete ao \href{https://zenodo.org/records/7126601}{Zenodo 7126601}. Foi utilizado o ZIP v2 de 29/09/2022. O depósito antecede a publicação TCAD; não foi presumida correspondência com todas as extensões de 2024.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{44mm}p{116mm}@{}}
+\toprule
+\textbf{Componente} & \textbf{Versão ou decisão observada}\\
+\midrule
+Sistema & Fedora Linux 44, x86\_64, 7,4 GiB de RAM\\
+Python & CPython 3.9.25 em \code{.venv}; global 3.14.8 preservado\\
+Dependências principais & PyTorch 1.11.0+cpu; torchvision 0.12.0+cpu; NumPy 1.23.2\\
+Formatos e inferência & ONNX 1.12.0; ONNX Runtime 1.12.1\\
+Verificação & NNEquiv/nnenum incluídos no ZIP; ESBMC 8.5.0 instalado\\
+Isolamento & uv 0.13.1; ambiente, interpretador e cache locais ao projeto\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+O MD5 conferiu com o Zenodo. Não há commit Git no pacote: \textbf{[preencher]}. A identidade utilizada é o SHA256 do ZIP:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+5ae00031f93139285578c9f227fa637036068ac161a3aa5007933baba2749306
+\end{lstlisting}
+
+O ZIP omite arquivos Docker e scripts citados no README. A instalação direta segue as versões dos autores, com dependências transitivas fixadas em \code{evidence/requirements-freeze.txt}. PyTorch e ONNX Runtime exigiram retirar a flag de pilha executável dos seus ELF \emph{dentro do ambiente virtual}; hashes antes e depois estão registrados. Nenhuma política do sistema foi desabilitada.
+
+\section{Configuração do teste}
+Foi escolhido \code{iris_3x2}, o menor modelo Iris fornecido (853 bytes), conforme o escopo da proposta. O teste mínimo seleciona a propriedade \code{1.01}: uma região de raio 0.01 ao redor da amostra fornecida, com preservação top-1. As tentativas completas usam também \code{2.01} e \code{3.01}.
+
+O harness chama a API nativa com objetivo \code{single}, estratégia \code{DONT}, NSGAII e semente 7777. Nesse modo, o código usa população 1, 20 avaliações e a mesma precisão nas três camadas quantizáveis. A CLI original fixa o objetivo \code{gpfq}; sua tentativa foi registrada separadamente. Não houve alteração dos fontes dos autores.
+
+\newpage
+\section{Comando e execução concluída}
+A execução abaixo ocorreu em 18/10/2026, às 16h54 (America/Manaus). O parâmetro \code{--live} transmite a saída real do processo e preserva o log integral. Os comandos partem da raiz do projeto; cada execução exige uma label inédita.
+
+\smalllabel{Comando executado}
+\begin{lstlisting}
+.venv/bin/python scripts/run_smoke.py --live \
+  --verifier NNEQUIV --property-id 1.01 \
+  --label visual-nnequiv-1-v2 --timeout 180
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=\linewidth]{figuras/ceg4n-nnequiv.jpg}
+\captionof{figure}{Captura real do terminal web local (ttyd, em 127.0.0.1), durante uma nova execução do CEG4N. O shell lançou o processo; a imagem mostra os bits encontrados, a propriedade verificada e o encerramento. Não é uma imagem reconstruída a partir de logs.}
+\end{center}
+
+\smalllabel{Trecho da saída observada}
+\begin{lstlisting}
+Bits found: [2, 2, 2]
+Verifying property: 1.01
+Valid counterexamples: 0
+Quantization bits sequence: [2, 2, 2]
+STATUS: concluida | EXIT: 0 | DURACAO: 3.427 s
+\end{lstlisting}
+
+O histórico registra uma iteração (índice 0), \code{failure=0} e nenhum contraexemplo. Foram executados busca, quantização, exportação ONNX, verificação e encerramento. \textbf{Não houve uma rodada adicional de refinamento por contraexemplo.} O resultado se restringe à região selecionada e à semântica do NNEquiv.
+
+\smalllabel{Saídas preservadas}
+
+\code{evidence/visual-nnequiv-1-v2/} contém \code{terminal.log}, \code{result.json}, os modelos ONNX original e quantizado, o histórico e as estatísticas produzidos pelo framework. Como medida auxiliar, o código registrou acurácia de 93,33\% na rede original e 63,33\% na quantizada no conjunto de teste Iris. Essa medida amostral é separada da verificação da região \code{1.01}.
+
+\newpage
+\section{Falhas e limites observados}
+\smalllabel{Tentativa com as três propriedades}
+\begin{lstlisting}
+.venv/bin/python scripts/run_smoke.py --live \
+  --verifier NNEQUIV \
+  --label visual-nnequiv-3-v2 --timeout 180
+\end{lstlisting}
+
+A busca encontrou \code{[5, 5, 5]} e a execução alcançou \code{3.01}. O GLPK encontrou um problema sem linhas e retornou erro 5. O processo terminou em \textbf{1,871 s, saída 1}: uma falha de execução, não o esgotamento do limite externo de 180 s. O trecho abaixo foi transcrito do log; as omissões não alteram a mensagem de erro.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+glp_exact: problem has no rows/columns
+RuntimeError: glp_simplex returned nonzero status (5):
+The search was prematurely terminated due to the solver failure.
+STATUS: falha | EXIT: 1 | DURACAO: 1.871 s
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=\linewidth]{figuras/ceg4n-glpk.jpg}
+\captionof{figure}{Recorte de uma captura real do mesmo terminal, mostrando o erro final, a duração e a saída 1. A captura integral e o log completo foram mantidos em \code{evidence/}.}
+\end{center}
+
+Selecionar somente \code{1.01} reduz o domínio verificado e muda as restrições iniciais da busca. Por isso, os bits do teste mínimo não são diretamente comparáveis aos da tentativa completa; o sucesso não é estendido às outras regiões.
+
+\smalllabel{Tentativa com ESBMC}
+\begin{lstlisting}
+.venv/bin/python scripts/run_smoke.py \
+  --verifier ESBMC --label nova-esbmc --timeout 180
+\end{lstlisting}
+O comando acima permite repetir a configuração. A tentativa anterior, preservada em \code{evidence/smoke-api-esbmc/}, durou 9,099 s e terminou com saída 1 ao chamar o conversor:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+FileNotFoundError: [Errno 2] No such file or directory: 'onnx2c'
+\end{lstlisting}
+Não houve resultado formal do ESBMC. A CLI original, em outra tentativa, foi interrompida pelo limite externo: 180,912 s, código 124. Os tempos são registros desta máquina, sem interpretação como benchmark.
+
+\section{Reprodução e próximo delta}
+Para reinstalar o ambiente, com uv 0.13.1 disponível:
+\begin{lstlisting}
+bash scripts/bootstrap.sh
+\end{lstlisting}
+As instruções completas estão em \code{docs/pt/reproducao.md}. Os logs, configurações, fontes das capturas e checksums estão no repositório do projeto (ver README). Os PDFs originais foram preservados.
+
+O próximo delta deverá obter e fixar \code{onnx2c}, validar sua integração com ESBMC 8.5.0 e investigar a falha GLPK antes de ampliar o domínio ou medir o refinamento por contraexemplos. Não houve submissão ao Google Sala de Aula.
+\end{document}

@@ -1,0 +1,33 @@
+{
+  "command": [
+    "<PROJECT_ROOT>/.venv/bin/python",
+    "-u",
+    "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py",
+    "--benchmark",
+    "iris_3x2",
+    "--optimizer",
+    "NSGAII",
+    "--verifier",
+    "NNEQUIV",
+    "--equivalence",
+    "TOP",
+    "--size",
+    "0.01"
+  ],
+  "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n",
+  "entry": "api",
+  "objective": "single",
+  "seed": 7777,
+  "benchmark": "iris_3x2",
+  "verifier": "NNEQUIV",
+  "equivalence": "TOP",
+  "size": 0.01,
+  "properties": 3,
+  "external_timeout_seconds": 180,
+  "started_utc": "2026-10-18T20:48:43.649619+00:00",
+  "status": "falha",
+  "exit_code": 1,
+  "process_return_code": 1,
+  "duration_seconds": 7.443,
+  "ended_utc": "2026-10-18T20:48:51.093570+00:00"
+}

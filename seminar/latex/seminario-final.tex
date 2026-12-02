@@ -1,0 +1,699 @@
+% Seminário final do CEG4N (01/12/2026): tema Berkeley do Beamer com a paleta do brasão da UFAM.
+% 12 min de exposição + 3 de perguntas: 10 quadros principais e 3 de reserva após \appendix.
+% Compilar com XeLaTeX / Tectonic:
+%   TECTONIC_BIN=$PWD/.tools/bin/tectonic-mac bash scripts/build_latex.sh seminario-final.tex
+\documentclass[11pt,aspectratio=169]{beamer}
+% A largura da lateral vai como opção do tema: o Berkeley calcula o cabeçalho ao carregar.
+\usetheme[width=2.15cm]{Berkeley}
+\usepackage{fontspec}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{}
+\usepackage{amsmath,amssymb,booktabs,array,tikz,algpseudocode,colortbl}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\setbeamertemplate{navigation symbols}{}
+
+% ---------------- paleta institucional refinada (brasão da UFAM) ----------------
+\definecolor{ufamverde}{RGB}{0,92,48}       % verde institucional profundo
+\definecolor{ufamfolha}{RGB}{42,135,58}     % verde destaque positivo
+\definecolor{ufamouro}{RGB}{218,170,22}     % dourado estrela
+\definecolor{ufamslate}{RGB}{44,62,80}      % grafite sóbrio para blocos secundários
+\definecolor{ufamvinho}{RGB}{145,32,48}     % vinho reservado a alertas pontuais
+\definecolor{ufamcinza}{RGB}{95,106,116}    % texto secundário / notas
+\definecolor{ufamfundo}{RGB}{244,247,245}   % fundo suave para cartões
+
+\setbeamercolor{structure}{fg=ufamverde}
+\setbeamercolor{normal text}{fg=black!88}
+\setbeamercolor{title}{fg=white,bg=ufamverde}
+\setbeamercolor{subtitle}{fg=ufamouro!90!white}
+\setbeamercolor{frametitle}{fg=ufamverde,bg=ufamfundo}
+\setbeamercolor{sidebar}{bg=ufamverde}
+\setbeamercolor{logo}{bg=ufamverde}
+
+% Coluna verde contínua no fundo, de cima a baixo: sem emenda entre logo, lateral e rodapé.
+\setbeamertemplate{background canvas}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ufamverde] (current page.north west) rectangle ([xshift=2.15cm]current page.south west);
+    \fill[ufamouro] ([xshift=2.15cm]current page.north west) rectangle ([xshift=2.21cm]current page.south west);
+  \end{tikzpicture}}
+
+\setbeamercolor{palette sidebar primary}{fg=white}
+\setbeamercolor{palette sidebar secondary}{fg=ufamouro}
+\setbeamercolor{palette sidebar tertiary}{fg=white}
+\setbeamercolor{palette sidebar quaternary}{fg=white}
+\setbeamercolor{section in sidebar}{fg=ufamouro}
+\setbeamercolor{section in sidebar shaded}{fg=white!68!ufamverde}
+\setbeamercolor{palette primary}{fg=white,bg=ufamverde}
+\setbeamercolor{palette secondary}{fg=white,bg=ufamverde!85!black}
+\setbeamercolor{palette tertiary}{fg=white,bg=ufamverde!75!black}
+\setbeamercolor{palette quaternary}{fg=white,bg=ufamverde!65!black}
+
+% Bullets e blocos sóbrios (nível doutorado: sem poluição cromática)
+\setbeamercolor{item}{fg=ufamverde}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\color{ufamverde}\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{ufamslate}\scriptsize--}
+\setbeamercolor{enumerate item}{fg=ufamverde}
+\setbeamercolor{block title}{fg=white,bg=ufamverde}
+\setbeamercolor{block body}{bg=ufamfundo}
+\setbeamercolor{block title example}{fg=white,bg=ufamslate}
+\setbeamercolor{block body example}{bg=ufamslate!6}
+\setbeamercolor{block title alerted}{fg=white,bg=ufamvinho}
+\setbeamercolor{block body alerted}{bg=ufamvinho!6}
+\setbeamercolor{alerted text}{fg=ufamvinho}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+
+% Rodapé limpo e discreto
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \hbox to 2.21cm{\vrule width 0pt height 2.4ex depth 1ex\hfil}%
+  \begin{beamercolorbox}[wd=\dimexpr\paperwidth-2.21cm\relax,ht=2.4ex,dp=1ex,leftskip=4mm,rightskip=4mm]{page number in head/foot}%
+    {\tiny\color{ufamcinza}Igor Bispo \textperiodcentered{} PGENE601 / PPGINF554 \textperiodcentered{} UFAM}%
+    \hfill%
+    {\scriptsize\color{ufamverde}\textbf{\insertframenumber}\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}}}
+
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=3000 \emergencystretch=2em
+\logo{\includegraphics[width=1.42cm]{figuras/ufam-brasao.png}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\hl}[1]{\textcolor{ufamvinho}{\textbf{#1}}}
+\newcommand{\good}[1]{\textcolor{ufamfolha!90!black}{\textbf{#1}}}
+\newcommand{\accenttxt}[1]{\textcolor{ufamverde}{\textbf{#1}}}
+\newcommand{\nota}[1]{{\scriptsize\color{ufamcinza}#1}}
+\newcommand{\code}[1]{{\normalfont\ttfamily\detokenize{#1}}}
+
+\title[CEG4N]{Quantização de redes neurais guiada por contraexemplos (CEG4N)}
+\subtitle{Reprodução, busca alternativa e extensão do ciclo para testemunhas espúrias}
+\author{Igor Bispo}
+\institute{PGENE601 / PPGINF554 -- Verificação e Síntese Automática de Sistemas\\Universidade Federal do Amazonas}
+\date{1.º de dezembro de 2026}
+\hypersetup{pdftitle={CEG4N: reprodução, busca alternativa e extensão do ciclo},pdfauthor={Igor Bispo}}
+
+\tikzset{
+  bx/.style={draw=#1,fill=#1!7,line width=0.65pt,rounded corners=2pt,align=center,inner sep=1.6mm,font=\scriptsize},
+  bx/.default=ufamverde,
+  ar/.style={->,>={Stealth[length=1.6mm]},line width=0.65pt,draw=ufamslate},
+  lb/.style={font=\tiny,inner sep=0.7mm,text=ufamslate},
+  kpi/.style={draw=ufamverde!30,fill=ufamfundo,rounded corners=2pt,minimum height=10.5mm,align=center,inner sep=1.2mm},
+  stepbox/.style={draw=ufamverde!45,fill=ufamfundo,rounded corners=2pt,text width=2.35cm,minimum height=10.5mm,align=center,font=\tiny,inner sep=1.0mm}
+}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1: CAPA LIMPA (sem barra vazia de título no topo)
+% =====================================================================
+{\setbeamertemplate{logo}{}\setbeamertemplate{footline}{}\setbeamertemplate{headline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  % Faixa lateral institucional contínua
+  \fill[ufamverde] (current page.north west) rectangle ([xshift=2.15cm]current page.south west);
+  \fill[ufamouro] ([xshift=2.15cm]current page.north west) rectangle ([xshift=2.21cm]current page.south west);
+  % Brasão centralizado na lateral esquerda
+  \node[anchor=north] at ([xshift=1.075cm,yshift=-7mm]current page.north west)
+    {\includegraphics[width=1.48cm]{figuras/ufam-brasao.png}};
+  \node[anchor=south,text=white!85!ufamverde,font=\tiny,align=center] at ([xshift=1.075cm,yshift=6mm]current page.south west)
+    {UFAM\\PPGEE / PPGI\\2026/2};
+
+  % Área principal da capa
+  \node[anchor=north west,font=\scriptsize\bfseries,text=ufamverde] (kicker)
+    at ([xshift=3.1cm,yshift=-16mm]current page.north west)
+    {SEMINÁRIO FINAL \textperiodcentered{} PGENE601 / PPGINF554};
+
+  \node[anchor=north west,text width=11.5cm,font=\Large\bfseries,text=ufamslate,align=left,inner sep=0pt] (title)
+    at ([yshift=-3.5mm]kicker.south west)
+    {Quantização de redes neurais guiada\\por contraexemplos (CEG4N)};
+
+  \draw[ufamouro,line width=1.6pt] ([yshift=-4.5mm]title.south west) -- ++(3.2cm,0) coordinate (ruleend);
+
+  \node[anchor=north west,text width=11.5cm,font=\normalsize,text=ufamverde,align=left,inner sep=0pt] (sub)
+    at ([yshift=-4mm]title.south west |- ruleend)
+    {Reprodução, busca alternativa e extensão do ciclo para testemunhas espúrias};
+
+  \node[anchor=north west,font=\normalsize\bfseries,text=black!85,align=left,inner sep=0pt] (auth)
+    at ([yshift=-12mm]sub.south west)
+    {Igor Bispo};
+
+  \node[anchor=north west,font=\footnotesize,text=ufamcinza,align=left,inner sep=0pt] (inst)
+    at ([yshift=-2.5mm]auth.south west)
+    {Verificação e Síntese Automática de Sistemas Ciber-Físicos e Embarcados\\
+     Universidade Federal do Amazonas \textperiodcentered{} 1.º de dezembro de 2026};
+
+  \node[anchor=south west,font=\tiny,text=ufamcinza,align=left,inner sep=0pt]
+    at ([xshift=3.1cm,yshift=7mm]current page.south west)
+    {Artigo base: Matos Jr.\ et al., \emph{Counterexample Guided Neural Network Quantization Refinement}, IEEE TCAD 43(4), 2024.};
+\end{tikzpicture}
+\end{frame}}
+
+% =====================================================================
+% SLIDE 2: CONTEXTO, PROPOSTA E EVOLUÇÃO NOS DELTAS
+% =====================================================================
+\section{Contexto}
+\begin{frame}{Contexto, objetivo e evolução do projeto}
+\small
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+\textbf{Contexto.} Quantizar economiza memória, mas pode mudar a decisão da rede.
+
+\vspace{2mm}
+\textbf{Problema.} Escolher os bits por camada preservando a classe \emph{top-1} em toda a caixa $B$:
+\[\forall x \in B:\ \operatorname{top1} f(x) = \operatorname{top1} \hat f_{\mathrm{bits}}(x)\]
+\textbf{CEG4N.} Uma busca propõe os bits, um verificador procura contraexemplos, e eles realimentam a busca.
+
+\vspace{2mm}
+\textbf{Objetivo.} Reproduzir a Tabela~I (Iris) e explorar extensões do método.
+
+\vspace{5mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[stepbox] (s1) at (0,0) {\textbf{\color{ufamverde}$\Delta$01--03}\\Reprodução};
+  \node[stepbox,right=4mm of s1] (s2) {\textbf{\color{ufamverde}$\Delta$04}\\Busca gulosa};
+  \node[stepbox,right=4mm of s2] (s3) {\textbf{\color{ufamverde}$\Delta$05}\\Versões do ESBMC};
+  \node[stepbox,draw=ufamouro!90!black,fill=ufamouro!12,right=4mm of s3] (s4) {\textbf{\color{ufamslate}$\Delta$06--08}\\Ciclo estendido};
+  \draw[ar,ufamverde,line width=0.8pt] (s1) -- (s2);
+  \draw[ar,ufamverde,line width=0.8pt] (s2) -- (s3);
+  \draw[ar,ufamverde,line width=0.8pt] (s3) -- (s4);
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3: TRABALHOS RELACIONADOS
+% =====================================================================
+\section{Relacionados}
+\begin{frame}{Trabalhos relacionados}
+\centering\tiny
+\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.25cm}L{3.55cm}L{1.6cm}L{1.75cm}L{2.0cm}@{}}
+\toprule
+Trabalho & O que propõe & Propriedade & Verificação & Testemunha não confirmada\\
+\midrule
+Jacob et al.\ (2018) & quantizar no treino; inferência só com inteiros & acurácia (medida) & -- & --\\
+Giacobbe et al.\ (2020) & provar robustez da rede quantizada, bit a bit & robustez & SMT bit a bit & não se aplica\\
+Henzinger et al.\ (2021) & tornar escalável essa prova bit a bit & robustez & SMT bit a bit & não se aplica\\
+QNNVerifier (2021) & verificar a implementação em ponto fixo & robustez / segurança & ESBMC & não tratada\\
+NNEquiv (2021) & provar que duas redes são equivalentes & equiv.\ top-1 & zonotopos + LP & não tratada\\
+CEG4N (2024) & escolher os bits após o treino, por contraexemplos & equiv.\ top-1 & ESBMC / NNEquiv & descarta e segue\\
+\rowcolor{ufamouro!18} \textbf{Extensão ao CEG4N} & mesmo objetivo, sem descartar a testemunha & equiv.\ top-1 & ESBMC 8.7 & \good{busca f32 + exclusão}\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.2mm}
+\raggedright
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{block}{Robustez: uma rede $g$, perto de um ponto $x_0$}
+\scriptsize $\forall x' \in B(x_0,\varepsilon):\ \operatorname{top1} g(x') = \operatorname{top1} g(x_0)$\\[0.4mm]
+\nota{A classe não muda numa vizinhança de $x_0$.}
+\end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{exampleblock}{Equivalência top-1: duas redes, na caixa $B$}
+\scriptsize $\forall x \in B:\ \operatorname{top1} f(x) = \operatorname{top1} \hat f(x)$\\[0.4mm]
+\nota{Original e quantizada escolhem a mesma classe.}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4: CONFIGURAÇÃO EXPERIMENTAL E REPRODUÇÃO (DELTAS 01-03)
+% =====================================================================
+\section{Reprodução}
+\begin{frame}{Reprodução e busca gulosa ($\Delta$01--04)}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Reprodução da Tabela~I}\\
+\nota{Execução $=$ rede $\times$ raio $\times$ verificador: $3\times3\times2=18$.\\
+Cada uma verifica 3 caixas, uma por classe (27 caixas).}\\[1mm]
+\centering
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Execuções & Veredito igual & Bits iguais\\
+\midrule
+ESBMC & 9 & 8 & 6\\
+NNEquiv & 9 & 8 & 6\\
+\midrule
+\textbf{Total} & \textbf{18} & \good{16} & \good{12}\\
+\bottomrule
+\end{tabular}\\[1mm]
+\raggedright\nota{Diferem: TO onde o artigo tem S (ESBMC) e S onde tem VF (NNEquiv). 24/24 contraexemplos aceitos reconfirmados; 378 testes nossos.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Busca gulosa $\times$ NSGA-II, ciclo completo}\\
+\nota{Parte de 2 bits e sobe uma camada por vez até satisfazer os contraexemplos conhecidos.}\\[1mm]
+\centering
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Memória final da gulosa & Execuções\\
+\midrule
+menor que a do NSGA-II & \good{2}\\
+igual & 7\\
+maior & \hl{7}\\
+sem comparação (TO/QF) & 2\\
+\bottomrule
+\end{tabular}\\[1.5mm]
+\raggedright
+\begin{block}{Lição}
+\scriptsize Mais bits não significam, necessariamente, menos contraexemplos: subir bits pode criar um novo (regressão; Giacobbe et al., 2020).
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5: PRIMEIRA EXPANSÃO — BUSCA GULOSA x NSGA-II (DELTA 04)
+% =====================================================================
+\section{Fronteira}
+% =====================================================================
+% SLIDE 6: FENÔMENO DE FRONTEIRA E SEMÂNTICA NUMÉRICA (DELTAS 04-05)
+% =====================================================================
+\begin{frame}{A caixa 2.05 e as testemunhas espúrias}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.53\textwidth}
+\centering
+\includegraphics[width=0.98\linewidth]{figuras/fronteira-205.pdf}\\[0.8mm]
+\begin{tikzpicture}[font=\tiny]
+  \draw[ufamslate,line width=1.1pt] (0,0) -- (4mm,0);
+  \node[anchor=west,text=ufamslate] at (4.5mm,0) {rede original};
+  \draw[orange!85!black,line width=1pt,dash pattern=on 2.2pt off 1.1pt] (24mm,0) -- (28mm,0);
+  \node[anchor=west,text=ufamslate] at (28.5mm,0) {quantizada (deslocada)};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.45\textwidth}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1.3ex}
+\item Das 27 caixas, só a \textbf{2.05} (classe 2, $r{=}0{,}05$) de cada rede cruza a fronteira de decisão.
+\item \textbf{Testemunha espúria:} diverge em ponto fixo (ESBMC), mas não em float32.
+\item \hl{7 de 280} testemunhas foram espúrias, todas na 2.05.
+\end{itemize}
+\vspace{2mm}
+\begin{exampleblock}{Sucesso falso (\textbf{S*})}
+\scriptsize A espúria é descartada e a caixa é dada como provada, embora tenha contraexemplo real.
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7: ONDE APARECEM AS TESTEMUNHAS ESPÚRIAS (DELTA 08)
+% =====================================================================
+% =====================================================================
+% SLIDE 8: MÉTODO — DIAGRAMA DE BLOCOS DA EXTENSÃO (DELTA 06)
+% =====================================================================
+\section{Método}
+\begin{frame}{Método: extensão do ciclo de refinamento do CEG4N ($\Delta$06)}
+\centering
+\resizebox{0.93\textwidth}{!}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % Linha principal (CEG4N)
+  \node[bx,minimum width=23mm,minimum height=9.5mm] (b) at (0,0) {\textbf{Busca de bits}\\NSGA-II ou gulosa};
+  \node[bx,minimum width=16mm,minimum height=9.5mm] (q) at (26,0) {\textbf{Quantiza}\\$\hat f_{\mathrm{bits}}$};
+  \node[bx,minimum width=25mm,minimum height=9.5mm] (e) at (54,0) {\textbf{ESBMC na caixa $B$}\\(\code{--fixedbv})};
+  \node[bx,minimum width=24mm,minimum height=9.5mm] (r) at (92,0) {\textbf{Replay de $x$}\\em float32};
+
+  % Saídas superiores
+  \node[bx=ufamfolha,minimum width=28mm,minimum height=8mm] (ok) at (54,16.5) {\textbf{PROVADA}\\próxima caixa};
+  \node[bx=ufamfolha,minimum width=24mm,minimum height=8mm] (ce) at (92,16.5) {\textbf{CONTRAEXEMPLO}\\confirmado};
+
+  % Caixa da extensão proposta (em destaque dourado suave, bem espaçadas)
+  \node[bx=ufamslate,fill=ufamouro!18,line width=0.85pt,text width=40mm,minimum height=10mm] (loc) at (92,-20)
+    {\textbf{1. Busca local em float32}\\em $B(x,\rho)\cap B$: 4096 pontos uniformes + bissecção};
+  \node[bx=ufamslate,fill=ufamouro!18,line width=0.85pt,text width=39mm,minimum height=10mm] (exc) at (30,-20)
+    {\textbf{2. Exclusão iterativa} (até $K$)\\\code{__ESBMC_assume}$\bigl(x' \notin B(x,\rho)\bigr)$};
+
+  % Agrupamento visual da extensão
+  \begin{scope}[on background layer]
+    \node[draw=ufamouro!90!black,dashed,rounded corners=3pt,fill=ufamouro!5,
+          fit=(loc)(exc),inner sep=2.2mm,label={[font=\tiny\bfseries,text=ufamslate]below:Extensão proposta ao ciclo (aplicada em memória, sem modificar o artefato)}] {};
+  \end{scope}
+
+  % Setas do fluxo principal
+  \draw[ar] (b) -- (q);
+  \draw[ar] (q) -- (e);
+  \draw[ar] (e) -- node[lb,above]{FAILED: \emph{x}} (r);
+  \draw[ar] (e) -- (ok);
+  \draw[ar] (r) -- (ce);
+  \draw[ar] (ce.north) -- ++(0,4) -| node[lb,above,pos=0.25]{realimenta a busca} (b.north);
+
+  % Setas da extensão
+  \draw[ar,ufamvinho] (r.south) -- node[lb,right,text=ufamvinho]{espúria} (loc.north);
+  \draw[ar,ufamfolha!90!black] (loc.east) -- ++(3.5,0) |- node[lb,right,pos=0.25,text=ufamfolha!90!black]{achou \emph{y}} (ce.east);
+  \draw[ar,ufamslate] (loc.west) -- node[lb,above]{não achou} (exc.east);
+  \draw[ar,ufamslate] (exc.north) -- ++(0,4.5) -| node[lb,left,pos=0.75]{repete se \emph{k} $<$ \emph{K}} ([xshift=-4mm]e.south);
+  % Saídas que encerram a caixa sem contraexemplo nem prova
+  \node[lb,anchor=north,text=ufamvinho,align=center] at (exc.south) {\emph{k} $=$ \emph{K}: \textsc{inconclusiva}};
+  \draw[ar,ufamvinho] ([xshift=3mm]e.south) -- ++(0,-4.2) node[lb,anchor=west,text=ufamvinho] {tempo esgotado: \textsc{limite}};
+\end{tikzpicture}}
+
+\vspace{0.5mm}
+\raggedright\tiny
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\color{ufamverde}\bfseries}l L{11.4cm}@{}}
+$x,\ \rho$ & $x$: testemunha que não se confirmou;\ $B(x,\rho)=\{x' : \lVert x'-x\rVert_\infty\le\rho\}$, $\rho=2^{-10}$ ($<1\%$ da largura da caixa).\\
+$\cap\,B$ & só pontos da caixa contam como contraexemplo, e a testemunha costuma estar na borda.\\
+busca & 4096 pontos uniformes; se nenhum diverge, bissecção entre $x$ e pontos de outra classe.\\
+exclusão & \code{__ESBMC_assume(!(}$\bigwedge_i |x'_i-x_i|\le\rho$\code{))}: o ESBMC deixa de considerar essa bola.\\
+\end{tabular}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9: PSEUDOCÓDIGO, COMPLEXIDADE E CORRETUDE
+% =====================================================================
+\begin{frame}{Pseudocódigo: verificação de uma caixa}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.59\textwidth}
+\scriptsize
+\begin{algorithmic}[1]
+\Function{VerificaCaixa}{$B,\ f,\ \hat f,\ K,\ \rho,\ \mathit{busca}$}
+  \State $E \gets \emptyset$ \Comment{pontos excluídos}
+  \For{$k = 1,\dots,K$}
+    \State $(\mathit{res}, x) \gets \Call{ESBMC}{B \setminus \textstyle\bigcup_{e\in E} B(e,\rho)}$
+    \State \textbf{if} $\mathit{res}=$ \textsc{limite} \textbf{return} $\langle$\textsc{limite}$,\,E\rangle$
+    \State \textbf{if} $\mathit{res}=$ \textsc{sucesso} \textbf{return} $\langle$\textsc{provada}$,\,E\rangle$
+    \State \textbf{if} \Call{Diverge}{$x$}\ \textbf{return} $\langle$\textsc{contraexemplo}$,\,\{x\}\rangle$
+    \State \textbf{if} $\mathit{busca}$ \textbf{and} \Call{BuscaLocal}{$x,B,\rho$} devolve $y$
+    \State \hspace{\algorithmicindent}\textbf{return} $\langle$\textsc{contraexemplo}$,\,\{y\}\rangle$
+    \State $E \gets E \cup \{x\}$ \Comment{exclui $B(x,\rho)$}
+  \EndFor
+  \State \Return $\langle$\textsc{inconclusiva}$,\,E\rangle$
+\EndFunction
+\end{algorithmic}
+
+\vspace{0.5mm}
+\nota{$B$: caixa (meio-lado $r$); $f$, $\hat f$: redes; $K$: máx.\ de chamadas; $\rho \ll r$: raio da bola em torno de $x$; $\mathit{busca}$: liga a busca local.
+$\mathit{res}$: \textsc{sucesso}, \textsc{limite} (tempo ou falha) ou testemunha $x$. \textsc{Diverge}($x$): $\operatorname{top1} f(x)\neq\operatorname{top1}\hat f(x)$ em float32.}
+\end{column}
+\begin{column}{0.39\textwidth}
+\scriptsize
+\textbf{Retorno:} $\langle$veredito, conjunto de pontos$\rangle$\\
+\nota{Quem recebe é o laço do CEG4N, caixa por caixa.}
+
+\vspace{2mm}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.3cm}L{2.55cm}@{}}
+\toprule
+Veredito & O que o CEG4N faz\\
+\midrule
+\textsc{contraexemplo} & guarda o ponto e busca novos bits\\
+\textsc{provada}, $E=\emptyset$ & caixa inteira provada; próxima caixa\\
+\textsc{provada}, $E\neq\emptyset$ & próxima caixa; marca ``fora das exclusões''\\
+\textsc{inconclusiva} & próxima caixa; sem prova\\
+\textsc{limite} & encerra a execução\\
+\bottomrule
+\end{tabular}\\[1mm]
+\nota{Modos $(K,\ \mathit{busca})$: \code{w1} $=(1$, não$)$; \code{w8} $=(8$, não$)$; \code{w8b} $=(8$, sim$)$.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10: COMPLEXIDADE E CORRETUDE
+% =====================================================================
+\begin{frame}{Complexidade e corretude}
+\footnotesize
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Tempo de uma caixa ($k\le K$ iterações)}
+\scriptsize
+Cada iteração: 1 chamada ao ESBMC $+$ no máximo 1 busca.
+\[\begin{aligned}T_{\text{caixa}}&=\textstyle\sum_{i=1}^{k}\bigl(T_{\text{SMT}}(i)+T_{\text{busca}}\bigr)\\[-0.5mm]&\le K\,T_{\max}+O(K\,N\,W)\end{aligned}\]
+\vspace{-3mm}
+\begin{itemize}\setlength{\itemsep}{0.2ex}
+\item $T_{\text{SMT}}$: SAT bit a bit, exponencial no pior caso; teto $T_{\max}=20$~min.
+\item $T_{\text{busca}}=O(N\,W)$: $N$ avaliações, $O(W)$ cada.
+\item Medido: 190--400~s por chamada; $<0{,}1$~s por busca.
+\end{itemize}
+\end{block}
+\nota{$W$: pesos; $N=4096$; $K=8$. Espaço $O(K\,n)$: $2n$ comparações por exclusão.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{Corretude}
+\begin{itemize}\setlength{\itemsep}{0.9ex}
+\item \textbf{Validez:} todo contraexemplo é confirmado em float32.
+\item \textbf{Alcance da prova:} vale em ponto fixo; exclusões ficam registradas.
+\item \textbf{Terminação:} no máximo $K$ chamadas, cada uma com limite.
+\end{itemize}
+\end{exampleblock}
+\nota{$K=1$ sem \textsc{BuscaLocal} reproduz o fluxo padrão.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10: AVALIAÇÃO DO CICLO — CAIXAS DE FRONTEIRA vs EXECUÇÕES COMPLETAS
+% =====================================================================
+\section{Avaliação}
+\begin{frame}{Avaliação da extensão}
+\footnotesize
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\textbf{Uma caixa, bits fixos} \nota{(\code{iris_4x2}, 2.05)}\\
+\nota{Aceitos como S, mas com contraexemplo real: $[12,10,10]$ (artigo) e $[11,14,14]$ (reprodução).}\\[0.5mm]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Bits & ESBMC & padrão & \code{w8} & \textbf{\code{w8b}}\\
+\midrule
+$[12,10,10]$ & 6.10 & $\times$ & $\times$ (8) & \good{\checkmark} (1)\\
+ & 8.6 & $\times$ & \checkmark{} (4) & \good{\checkmark} (1)\\
+$[11,14,14]$ & 6.10 & $\times$ & \checkmark{} (4) & \good{\checkmark} (1)\\
+ & 8.6 & $\times$ & \checkmark{} (7) & \good{\checkmark} (1)\\
+\midrule
+\multicolumn{2}{@{}l}{Achou} & 0/4 & 3/4 & \good{4/4}\\
+\multicolumn{2}{@{}l}{ESBMC, total (s)} & $\approx$1200 & 8118 & \good{1202}\\
+\bottomrule
+\end{tabular}\\[0.5mm]
+\raggedright\nota{$\checkmark$: achou contraexemplo; ($n$): chamadas.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Ciclo completo} \nota{(\code{iris_10x2}, $r=0{,}05$, ESBMC 8.7)}\\
+\nota{NSGA-II escolhe os bits; 3 caixas por iteração.}\\[1mm]
+\centering
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Padrão (\code{w1})} & \multicolumn{2}{c}{Estendido (\code{w8b})}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Semente & final & tempo & final & tempo\\
+\midrule
+7777 & \hl{S*} & 2626~s & \good{QF} & 2484~s\\
+1 \nota{(sem espúria)} & QF & 2508~s & QF & 2520~s\\
+2 & \hl{S*} & 2666~s & \good{QF} & 4619~s\\
+\bottomrule
+\end{tabular}\\[1mm]
+\raggedright\nota{Tempo total, em série. S*: sucesso falso. QF: nenhum vetor passou. Semente 2: após refutar $[12,12,12]$, testou mais 3 vetores.}
+\end{column}
+\end{columns}
+
+\vspace{1mm}
+\begin{block}{Síntese}
+\scriptsize Caixa: 4/4 com \textbf{6,8$\times$ menos ESBMC} que só excluir. Ciclo: sem S* nas 2 sementes em que ocorria.
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11: EVOLUÇÃO DO ESBMC E CONTRIBUIÇÕES UPSTREAM (DELTAS 05-08)
+% =====================================================================
+% =====================================================================
+% SLIDE 12: AMEAÇAS À VALIDADE E DESAFIOS EM ABERTO
+% =====================================================================
+\section{Conclusão}
+% =====================================================================
+% SLIDE 13: CONCLUSÕES
+% =====================================================================
+\begin{frame}{Conclusões e limitações}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.53\textwidth}
+\footnotesize
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.5ex}
+\item \textbf{Reprodução:} 16 de 18 vereditos iguais ao artigo.
+\item \textbf{Busca gulosa:} não superou o NSGA-II no ciclo completo.
+\item \textbf{Ciclo estendido:} contraexemplo nos 4 casos de fronteira; sem S* nas 2 sementes em que ocorria.
+\item \textbf{ESBMC:} 3 falhas reportadas, 2 corrigidas:
+  \begin{itemize}\tiny\setlength{\itemsep}{0ex}
+  \item \#10774: análise de intervalos em ponto fixo abortava (\good{8.7});
+  \item \#10913: \code{--all-witnesses} abortava com Boolector (\good{8.8});
+  \item \#11249: vetor 2D com índice simbólico aborta (aberta).
+  \end{itemize}
+\end{itemize}
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{exampleblock}{Limitações e próximos passos}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.8ex}
+\item A prova vale em ponto fixo, não em float32.
+\item Só 3 redes Iris; testar redes maiores.
+\item Timeout na 1.ª chamada: subdividir a caixa.
+\item Verificar direto em float32: não concluiu em 30~min.
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+
+\vspace{1mm}
+\nota{Scripts, evidências e suíte de 378 testes: repositório público deste estudo (ver README)}
+
+\vspace{1mm}
+\centering{\large\color{ufamverde}\textbf{Obrigado!}} \quad {\small\color{ufamcinza}Perguntas?}
+\end{frame}
+
+% =====================================================================
+% APÊNDICE / QUADROS DE RESERVA
+% =====================================================================
+\appendix
+\section*{Reserva}
+\begin{frame}{Reserva: ESBMC, versões e contribuições}
+\footnotesize
+\centering
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}L{1.6cm}L{5.6cm}L{3.2cm}@{}}
+\toprule
+Issue & Falha & Situação\\
+\midrule
+\accenttxt{\#10774} & aborta com análise de intervalos em ponto fixo & \good{corrigida na 8.7}\\
+\accenttxt{\#10913} & aborta ao enumerar várias testemunhas & \good{corrigida na 8.8}\\
+\accenttxt{\#11249} & aborta com vetor 2D e índice simbólico & aberta (29/11)\\
+\bottomrule
+\end{tabular}
+
+\vspace{5mm}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{1.1ex}
+\item \textbf{6.10 $\times$ 8.6:} mesmos vereditos nos raios menores; 8.6 \textbf{11\% mais rápida}.
+\item \textbf{A partir da 8.3:} o solver padrão mudou e estourou a memória; fixamos o Boolector.
+\item \textbf{\code{--multi-property}:} por pares de classes, $\sim3\times$ mais lento e não elimina espúrias.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Reserva: \code{iris_10x2} em $[12,12,12]$, passo a passo ($\Delta$07)}
+\footnotesize
+\nota{Execuções do $\Delta$07, em paralelo; nas execuções em série da avaliação, a mesma chamada levou 825~s (\code{w1}) e 738~s (\code{w8b}).}\\[1mm]
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{Fluxo padrão (1 testemunha, \code{w1})}
+\begin{enumerate}\setlength{\itemsep}{0.6ex}
+\item 1.ª chamada (975~s) devolve $x_1$, com margem $3{,}6\times10^{-4}$.
+\item Na reavaliação em float32, $x_1$ é espúria e é descartada; a caixa 2.05 é encerrada.
+\item A execução termina em $[12,12,12]$ como \hl{S*} (há contraexemplo em float32 na 2.05).
+\end{enumerate}
+\end{exampleblock}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Ciclo estendido (\code{w8} e \code{w8b})}
+\begin{enumerate}\setlength{\itemsep}{0.6ex}
+\item 1.ª chamada (913~s): $x_1$ espúria $\Rightarrow$ exclui $B(x_1,2^{-10})$.
+\item 2.ª chamada (332~s): $x_2$ espúria $\Rightarrow$ exclui $B(x_2,2^{-10})$.
+\item 3.ª chamada (203~s): $x_3$ \good{genuína} $\Rightarrow$ retorna ao NSGA-II: \good{QF}.
+\item Com \code{w8b}: busca local na bola de $x_1$ acha ponto genuíno em $<0{,}1$~s, sem 2.ª chamada.
+\end{enumerate}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Reserva: detalhes técnicos das issues no ESBMC}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1.1ex}
+\item \textbf{\accenttxt{\#10774} (corrigida na 8.7):} \texttt{\#include <math.h>} num programa vazio abortava com \code{--interval-analysis --fixedbv}. Desde o PR~\#7015, \code{remainder()} e \code{fmod()} viram \code{ieee_rem2t}, cuja simplificação supunha ponto flutuante. Corrigida pelos PRs \#10780 e \#10779.
+\item \textbf{\accenttxt{\#10913} (corrigida na 8.8):} o Boolector só ativava o modo incremental com \code{--smt-during-symex}, mas a enumeração de \code{--all-witnesses} chamava \code{push_ctx()}. Contorno \code{--smt-during-symex} excedeu 1500~s na caixa real. Corrigida no PR~\#10919.
+\item \textbf{\accenttxt{\#11249} (aberta na 8.8):} programa mínimo passa, mas o harness do CEG4N aborta com \code{boolector_eq: nodes must have equal sorts} (89~s). Isolado em vetor 2D lido com índice simbólico; ocorre com Boolector, Z3 e Bitwuzla.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% RESERVA 4: A CLÁUSULA DE EXCLUSÃO
+% ---------------------------------------------------------------------
+\begin{frame}{Reserva: a cláusula de exclusão}
+\footnotesize
+\centering
+\colorbox{ufamfundo}{\normalsize\code{__ESBMC_assume}$\Bigl(\lnot \bigwedge_{i=1}^{n} \lvert x'_i - x_i\rvert \le \rho\Bigr)$}\\[2mm]
+\raggedright
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.4ex}
+\item $x'$: entrada simbólica, que o ESBMC escolhe em $B$. $x$: testemunha espúria, fixa.
+\item $\lvert x'_i - x_i\rvert \le \rho$: na coordenada $i$, $x'$ está a até $\rho$ de $x$.
+\item $\bigwedge_i$: em \textbf{todas} as $n=4$ coordenadas, ou seja, $x' \in B(x,\rho)$, um hipercubo de lado $2\rho$.
+\item $\lnot$: por De Morgan, $\bigvee_i \lvert x'_i - x_i\rvert > \rho$. Basta \textbf{uma} coordenada longe: $x' \notin B(x,\rho)$.
+\item \code{__ESBMC_assume} não é \code{assert}: é uma restrição sobre as entradas. O ESBMC só procura em $B \setminus B(x,\rho)$ e não pode devolver $x$ de novo.
+\end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+\begin{exampleblock}{No programa C ($2n$ comparações)}
+\fontsize{5.2}{6.4}\selectfont\ttfamily\raggedright
+\detokenize{__ESBMC_assume(!(}\\
+\detokenize{ x[0][0] >= p0-rho && x[0][0] <= p0+rho &&}\\
+\detokenize{ x[0][1] >= p1-rho && x[0][1] <= p1+rho &&}\\
+\detokenize{ x[0][2] >= p2-rho && x[0][2] <= p2+rho &&}\\
+\detokenize{ x[0][3] >= p3-rho && x[0][3] <= p3+rho));}
+\end{exampleblock}
+\vspace{1mm}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cll@{}}
+\toprule
+ & raio de & valor\\
+\midrule
+$r$ & caixa $B$ (o ``05'' de 2.05) & $0{,}05$\\
+$\rho$ & bola em torno de $x$ & $2^{-10}\approx 0{,}00098$\\
+\bottomrule
+\end{tabular}\\[0.5mm]
+\nota{$\rho \approx r/50$: menos de 1\% da largura da caixa.\\
+Ex.: diferir de $x$ em $0{,}0005$ em todas as coordenadas $\Rightarrow$ excluído; em $0{,}002$ numa só $\Rightarrow$ permitido.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% RESERVA 5: A BUSCA LOCAL PASSO A PASSO
+% ---------------------------------------------------------------------
+\begin{frame}{Reserva: a busca local em float32, passo a passo}
+\footnotesize
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}L{2.35cm}L{2.0cm}c@{}}
+\toprule
+Comparação & Significa & Contraex.?\\
+\midrule
+$f(b)\neq\hat f(b)$: duas redes, mesmo ponto & redes discordam em $b$ & \good{sim}\\
+$f(b)\neq f(x)$: uma rede, dois pontos & $b$ do outro lado da fronteira & \hl{não}\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.5mm}
+\textbf{1. Amostragem.} 4096 pontos uniformes em $B(x,\rho)\cap B$, mais $x$; as duas redes num lote. Algum com $f\neq\hat f$? É o contraexemplo.\\[1mm]
+\textbf{2. Bissecção.} Até 20 amostras $b$ com $f(b)\neq f(x)$, já avaliadas. Nelas $f(b)=\hat f(b)$, e em $x$ também: \textbf{as duas redes trocam de classe} entre $x$ e $b$. Com 60 passos por rede, acha $m_f$ e $m_{\hat f}$; testa o ponto entre as trocas.
+\end{column}
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize]
+  \fill[orange!45] (22,-2) rectangle (32,2);
+  \draw[ufamslate,line width=1pt] (0,0) -- (54,0);
+  \fill[ufamverde] (0,0) circle (1.3); \fill[ufamverde] (54,0) circle (1.3);
+  \node[below,align=left,anchor=north west] at (-1.5,-2) {$x$: $f{=}1$, $\hat f{=}1$};
+  \node[below,align=right,anchor=north east] at (55.5,-2) {$b$: $f{=}2$, $\hat f{=}2$};
+  \draw[ufamslate,line width=0.8pt] (22,-3) -- (22,3);
+  \draw[orange!85!black,line width=0.8pt,dash pattern=on 1.6pt off 0.9pt] (32,-3) -- (32,3);
+  \node[above] at (22,3) {$m_f$}; \node[above] at (32,3) {$m_{\hat f}$};
+  \node[below,text=orange!70!black,align=center] at (27,-7.5) {$f{=}2,\ \hat f{=}1$: contraexemplo};
+  \draw[orange!70!black,->,line width=0.5pt] (27,-7.7) -- (27,-2.3);
+\end{tikzpicture}
+
+\vspace{2mm}
+\raggedright
+\begin{alertblock}{E se não achar nada?}
+\scriptsize Exclui a bola, chama o ESBMC no resto da caixa; após $K$ tentativas, \textbf{inconclusiva}, nunca ``provada''. Pior caso: igual a \code{w8}, $+\,0{,}1$~s por busca. ``Não achou'' não prova nada; a busca só \emph{acrescenta} contraexemplos confirmados.
+\end{alertblock}
+\nota{Na prática: achou na 1.ª testemunha em todos os casos, a $5\times10^{-4}$--$10^{-3}$ de $x$.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

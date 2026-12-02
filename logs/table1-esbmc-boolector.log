@@ -1,0 +1,28 @@
+[ESBMC] t1-esbmc-iris_4x2-r001: iniciando
+[ESBMC] t1-esbmc-iris_4x2-r001: saída 0
+[ESBMC] t1-esbmc-iris_4x2-r003: iniciando
+[ESBMC] t1-esbmc-iris_4x2-r003: saída 0
+[ESBMC] t1-esbmc-iris_4x2-r005: iniciando
+[ESBMC] t1-esbmc-iris_4x2-r005: saída 1
+[ESBMC] t1-esbmc-iris_10x2-r001: iniciando
+[ESBMC] t1-esbmc-iris_10x2-r001: saída 1
+[ESBMC] t1-esbmc-iris_10x2-r003: iniciando
+[ESBMC] t1-esbmc-iris_10x2-r003: saída 1
+[ESBMC] t1-esbmc-iris_10x2-r005: iniciando
+--- relançamento após correção do parser fixedbv 2026-10-25T20:09:38Z
+[ESBMC] t1-esbmc-iris_4x2-r001: já concluída, pulando
+[ESBMC] t1-esbmc-iris_4x2-r003: já concluída, pulando
+[ESBMC] t1-esbmc-iris_4x2-r005: iniciando
+[ESBMC] t1-esbmc-iris_4x2-r005: saída 0
+[ESBMC] t1-esbmc-iris_10x2-r001: iniciando
+[ESBMC] t1-esbmc-iris_10x2-r001: saída 0
+[ESBMC] t1-esbmc-iris_10x2-r003: iniciando
+[ESBMC] t1-esbmc-iris_10x2-r003: saída 0
+[ESBMC] t1-esbmc-iris_10x2-r005: iniciando
+[ESBMC] t1-esbmc-iris_10x2-r005: saída 0
+[ESBMC] t1-esbmc-iris_15x2-r001: iniciando
+[ESBMC] t1-esbmc-iris_15x2-r001: saída 0
+[ESBMC] t1-esbmc-iris_15x2-r003: iniciando
+[ESBMC] t1-esbmc-iris_15x2-r003: saída 0
+[ESBMC] t1-esbmc-iris_15x2-r005: iniciando
+[ESBMC] t1-esbmc-iris_15x2-r005: saída 0

@@ -1,0 +1,37 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_3x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.01
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_3x2', strategy='DONT', objective='single', size=0.01)
+
+Bits found: [5, 5, 5]
+
+[iris_3x2]:
+Verifying property: 1.01
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", line 29, in <module>
+    run(config)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 537, in run
+    runner.run(run_instance=run_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 359, in run
+    (valid_ces, invalid_ces), bits_sequence, failure = iteration.run()
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 178, in run
+    (valid_ces, invalid_ces), bits_sequence, failure = self.loop(
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 195, in loop
+    verification_status = self.verifier.verify(equivalence_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/base.py", line 75, in verify
+    self.prepare_benchmarks(equivalence_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/esbmc.py", line 163, in prepare_benchmarks
+    save_abstraction(
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/abstractions/esbmc.py", line 58, in save_abstraction
+    _save_original(benchmark, abstraction_path)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/abstractions/esbmc.py", line 65, in _save_original
+    original_content = onnx_to_c(filename)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/abstractions/esbmc.py", line 51, in onnx_to_c
+    file_content = _run_onnx2c(onnx_path)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/abstractions/esbmc.py", line 45, in _run_onnx2c
+    process = Popen(command, stdout=PIPE, stderr=PIPE, shell=False)
+  File "<PROJECT_ROOT>/.runtime/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "<PROJECT_ROOT>/.runtime/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py", line 1837, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'onnx2c'
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_3x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.01"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "single", "seed": 7777, "benchmark": "iris_3x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.01, "properties": 3, "external_timeout_seconds": 180, "started_utc": "2026-10-18T20:48:25.349914+00:00", "status": "falha", "exit_code": 1, "process_return_code": 1, "duration_seconds": 9.099, "ended_utc": "2026-10-18T20:48:34.454508+00:00"}

@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff cffconvert
+      - run: ruff check scripts tests
+      - run: for f in scripts/*.sh .githooks/commit-msg; do bash -n "$f"; done
+      - run: cffconvert --validate
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.1"
+      - run: bash scripts/bootstrap.sh   # pinned env + authors' artifact (checksum-verified)
+      - run: .venv/bin/python -m pytest tests -q   # fast suite on committed evidence

@@ -1,0 +1,32 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_10x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.01 --objective weighted --esbmc-encoding fixedbv --search greedy --seed 7777 --esbmc-solver boolector
+Ajuste de compatibilidade ESBMC 8.5.0: template = @esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector 2>&1
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_10x2', strategy='DONT', objective='weighted', size=0.01)
+Busca greedy: [2, 3, 2] em 0.009 s, 3 pontos, 4 avaliações
+
+Bits found: [2, 3, 2]
+
+[iris_10x2]:
+Verifying property: 1.01
+<PROJECT_ROOT>/runs/t1-esbmc-iris_10x2-r001-greedy/abstractions/esbmc/iris_10x2/quantized.h
+
+[iris_10x2]:
+Verifying property: 2.01
+<PROJECT_ROOT>/runs/t1-esbmc-iris_10x2-r001-greedy/abstractions/esbmc/iris_10x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.364691257476807, 3.269987106323242, 1.4223060607910156]], Sanity Check: (1, 2)
+
+
+[iris_10x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [3, 3, 2] em 0.009 s, 4 pontos, 4 avaliações
+
+Bits found: [3, 3, 2]
+
+[iris_10x2]:
+Verifying property: 1.01
+<PROJECT_ROOT>/runs/t1-esbmc-iris_10x2-r001-greedy/abstractions/esbmc/iris_10x2/quantized.h
+
+[iris_10x2]:
+Verifying property: 2.01
+<PROJECT_ROOT>/runs/t1-esbmc-iris_10x2-r001-greedy/abstractions/esbmc/iris_10x2/quantized.h

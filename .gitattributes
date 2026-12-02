@@ -1,0 +1,10 @@
+*.pdf binary
+*.docx binary
+*.jpg binary
+*.onnx binary
+# Preserve upstream reference files byte for byte.
+evidence/upstream-instructions/** -whitespace
+
+# Shell scripts and hooks must keep LF (CRLF breaks them on Linux/WSL).
+*.sh text eol=lf
+.githooks/* text eol=lf

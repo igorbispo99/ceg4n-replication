@@ -1,0 +1,13 @@
+{
+ "case": "iris_15x2-r005-b7_6_5",
+ "config": "6.10-d03",
+ "version": "6.10",
+ "harness": "main_2_05.c",
+ "command": "<PROJECT_ROOT>/.tools/esbmc-6.10/bin/esbmc main_2_05.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv --boolector -I<PROJECT_ROOT>/runs/d06-lado/harness/iris_15x2-r005-b7_6_5",
+ "returncode": 1,
+ "timed_out": false,
+ "wall_s": 1192.709,
+ "time_s": 1192.71,
+ "max_rss_kb": 590244,
+ "cpu": 11
+}

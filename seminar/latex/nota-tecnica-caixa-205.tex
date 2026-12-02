@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,Scale=0.88,Ligatures=NoCommon]
+\usepackage[english]{babel}
+\usepackage[a4paper,top=20mm,bottom=20mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,caption,setspace,titlesec,fancyhdr,xcolor,amsmath}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Igor Bispo},pdftitle={Technical note: the property-2 box at radius 0.05 in the CEG4N Iris benchmarks}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setstretch{1.05}
+\emergencystretch=3em
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Technical note on CEG4N, Iris property 2, $r=0.05$}
+\fancyhead[R]{\small 29 November 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\captionsetup[table]{position=top}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\large\bfseries Technical note: the property-2 box at radius 0.05 in the Iris\\ benchmarks of CEG4N contains the decision boundary}\par\medskip
+Igor Bispo · PGENE601/PPGINF554, Federal University of Amazonas · 29 November 2026\par\smallskip
+\small To the authors of \emph{Counterexample Guided Neural Network Quantization Refinement}\\
+(J.\,B.\,P.~Matos Jr., E.\,B.~de Lima Filho, I.~Bessa, E.~Manino, X.~Song, L.\,C.~Cordeiro; IEEE TCAD 43(4), 2024)
+\end{center}
+
+\section*{Summary}
+While reproducing Table~I of the paper from the authors' artifact (Zenodo 7126601 v2), I found that the
+input box of property~2 at radius $r=0.05$ (``box 2.05'') contains points of two classes of the
+\emph{original} Iris networks. Inside that box, every quantization reported as a success at $r=0.05$
+changes the top-1 class for some inputs. This holds for the five successes in Table~I with $r=0.05$: three
+from NNEquiv and two from ESBMC. I confirmed each counterexample in ONNX Runtime and in exact rational
+arithmetic. The successes at $r=0.01$ and $r=0.03$ are not affected: in those boxes I found no
+counterexample. I describe the two mechanisms that let these successes through and a small change to the
+refinement loop that avoids them.
+
+\section{Setup}
+I used the artifact unmodified. Its quantization is symmetric and per layer, with one scale shared by
+weights and biases; inputs and activations stay in float32 (\code{ceg4n/quantization/static.py}).
+Property~2 asks for top-1 equivalence on the $L_\infty$ box around the second reference input. The C
+programs that the artifact generates for ESBMC define box 2.05 (normalized inputs) as
+\[
+[0.644444,\,0.744444]\times[0.283333,\,0.383333]\times[0.594068,\,0.694068]\times[0.491667,\,0.591667].
+\]
+I independently reimplemented the quantizer in NumPy. It reproduces bit for bit the quantized networks
+that CEG4N exports, and my float forward pass matches ONNX Runtime exactly. All the checks below use only
+the ONNX networks and the C programs produced by the artifact.
+
+\section{Finding 1: box 2.05 straddles the boundary of the original networks}
+I drew $2\times10^5$ uniform samples in each of the 27 boxes (3 networks $\times$ 3 properties $\times$ 3
+radii), and $10^6$ in box 2.05. Box 2.05 is the only one in which the original network predicts more than
+one class. The fraction of samples labeled class~1 / class~2 is 98.28\%/1.72\% for \code{iris_4x2},
+99.86\%/0.14\% for \code{iris_10x2} and 98.25\%/1.75\% for \code{iris_15x2}. Any quantization that moves
+this boundary at all therefore changes the class of some inputs in the box.
+
+\section{Finding 2: the five published successes at $r=0.05$ are refuted}
+For each success in Table~I with $r=0.05$, I rebuilt the quantized network from the reported bit widths.
+I then estimated the fraction of box 2.05 where the two networks disagree, and searched for a witness that
+maximizes the smaller of the two top-1 margins. Every witness lies inside the box and was confirmed in
+exact rational arithmetic and in ONNX Runtime (Table~\ref{tab:refut}).
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Successes reported in Table~I with $r=0.05$, all refuted on box 2.05. Disagreement is the
+sampled fraction of the box ($2\times10^7$ samples for ESBMC rows, $2\times10^6$ for NNEquiv rows).
+Margin is the top-1 minus top-2 output in exact arithmetic (original\,/\,quantized).}
+\label{tab:refut}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcrlcc@{}}
+\toprule
+Network & Verifier & Bits & Disagreement & Witness $x$ & Classes & Margin\\
+\midrule
+\code{iris_4x2}  & ESBMC   & [12,10,10] & 0.00104\% & (0.7423, 0.3395, 0.6641, 0.5892) & 2 / 1 & 1.0e-4 / 1.0e-4\\
+\code{iris_10x2} & ESBMC   & [8,7,9]    & 0.00089\% & (0.7386, 0.2833, 0.6940, 0.5758) & 1 / 2 & 8.9e-4 / 8.8e-4\\
+\code{iris_4x2}  & NNEquiv & [4,2,3]    & 13.53\%   & (0.6444, 0.2833, 0.6941, 0.5679) & 1 / 2 & 0.30 / 0.30\\
+\code{iris_10x2} & NNEquiv & [3,2,4]    & 34.34\%   & (0.6444, 0.2833, 0.6941, 0.5526) & 1 / 2 & 0.80 / 0.80\\
+\code{iris_15x2} & NNEquiv & [2,2,3]    & 1.72\%    & (0.6444, 0.2945, 0.6941, 0.5917) & 2 / 1 & 0.29 / 0.29\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ESBMC counterexamples are thin (about $10^{-3}$\% of the box) but exact. The NNEquiv ones cover
+1.7--34\% of the box and have large margins. In my own reruns of the artifact, and with a greedy bit search
+I added, every vector of bits accepted at $r=0.05$ is refuted in the same way. So are the final bits of
+runs that timed out, which always stop at box 2.05.
+
+\section{Why the loop accepts these bit widths}
+\textbf{NNEquiv.} With the \code{DONT} refinement strategy, a region is accepted as equivalent when the point
+proposed by the LP does not change class (\code{CONTAINS POINT:} in \code{nnequiv/state_manager.py}). A
+region that straddles the boundary can therefore be accepted from a single point.
+
+\textbf{ESBMC: a spurious witness is discarded and the property is counted as proven.} With
+\code{--fixedbv}, ESBMC evaluates both networks in fixed point with 16 fractional bits. Its outputs differ
+from float32 by $1.6\times10^{-4}$ to $6.5\times10^{-4}$. Near the boundary, ESBMC can therefore return a
+point that is a counterexample in fixed point but not when replayed in float32. CEG4N discards that
+witness as spurious and moves on to the next property, which in effect declares the whole box proven. For
+example, in my run of \code{iris_4x2} with bits [11,14,14], the discarded witness has an original-network
+margin of $8.9\times10^{-5}$. A genuine counterexample lies only $2.4\times10^{-6}$ away in $L_\infty$.
+
+Across 51 complete CEG4N runs (ESBMC 6.10 to 8.7, 3 networks, 3 radii, NSGA-II and greedy search), I
+counted 280 ESBMC witnesses. Seven were spurious, all of them on box 2.05 at $r=0.05$. All four successes
+I obtained at that radius came right after discarding one. The verdicts do not depend on the ESBMC version.
+With the same options, 6.10 (the version used for the paper) and 8.6 give the same verdicts. With the
+artifact's exact command (\code{--interval-analysis --fixedbv}), 8.5--8.6 abort with an
+\code{irep2_cast_error} (esbmc/esbmc\#10774, fixed in 8.7), and 8.7 again gives the same results.
+
+\section{Suggested fix}
+After a spurious witness $x^\ast$, the property should not be counted as proven. I tested a small change
+to the loop. It removes the $L_\infty$ ball of radius $2^{-10}$ around $x^\ast$ with \code{__ESBMC_assume}
+and verifies again, up to $K$ calls. Before each new call, it searches that ball in float32 for a point
+where the networks disagree.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item On box 2.05 with fixed bits, exclusion alone reached a genuine counterexample in 3 of 4 cases, after
+4--7 calls and 8118\,s of ESBMC. With the float32 search, all 4 cases were refuted on the first call, in
+1202\,s in total.
+\item In complete runs of \code{iris_10x2} at $r=0.05$ (ESBMC 8.7, one run at a time, seeds 7777, 1 and
+2), a spurious witness appeared on box 2.05 with seeds 7777 and 2. There the original loop declared a success
+with bits [12,12,12], and the modified loop ended in a quantization failure instead. With seed 1 no spurious
+witness appeared, and both loops ended the same way. No call reached the time limit (longest: 826\,s of
+1200\,s).
+\end{itemize}
+
+The simplest alternative is to report a run as inconclusive whenever a witness is discarded. My main
+recommendation for the benchmark itself is either to keep box 2.05 at $r=0.05$ out of the success counts,
+or to report it separately as a box that contains the decision boundary.
+
+\section{Reproduction}
+\raggedright
+\code{scripts/verifica_fronteira.py} (about 5 min; NumPy, ONNX, ONNX Runtime and the artifact's own
+networks and C programs) reproduces Findings 1--2. Run logs, full-precision witnesses and the modified loop
+(\code{witness_loop}) are in the public repository of this study (see its README).
+
+\end{document}

@@ -1,0 +1,10 @@
+[
+  {
+    "file": ".venv/lib/python3.9/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-39-x86_64-linux-gnu.so",
+    "sha256_before": "9460d30a1ce987e683548e6cd52c8f831f0e3f7d44c8385ad605b19f62d1daac",
+    "sha256_after": "784a664edf342eb35657ee24b6308486e6e449fbdc8b6c733eea05f8d4da4f6a",
+    "program_header": 6,
+    "flags_before": 7,
+    "flags_after": 6
+  }
+]

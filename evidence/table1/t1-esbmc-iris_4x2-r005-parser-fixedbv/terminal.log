@@ -1,0 +1,39 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding fixedbv --esbmc-solver boolector
+Ajuste de compatibilidade ESBMC 8.5.0: template = @esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector 2>&1
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.05)
+
+Bits found: [3, 3, 3]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005/abstractions/esbmc/iris_4x2/quantized.h
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", line 50, in <module>
+    run(config)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 537, in run
+    runner.run(run_instance=run_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 359, in run
+    (valid_ces, invalid_ces), bits_sequence, failure = iteration.run()
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 178, in run
+    (valid_ces, invalid_ces), bits_sequence, failure = self.loop(
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 195, in loop
+    verification_status = self.verifier.verify(equivalence_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/base.py", line 89, in verify
+    raise ex
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/base.py", line 83, in verify
+    counterexample = self.verify_inner(equivalence_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/esbmc.py", line 150, in verify_inner
+    return check_equivalence(benchmark_path, f"main_{prop_id}.c", timeout)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/esbmc.py", line 55, in __call__
+    ces = self.get_counter_examples(std_output_file)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/esbmc.py", line 85, in get_counter_examples
+    return self._process_output(lines)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/esbmc.py", line 121, in _process_output
+    value = float(value)
+ValueError: could not convert string to float: '(loat)((unsigned'
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_4x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "fixedbv", "--esbmc-solver", "boolector"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "seed": 7777, "benchmark": "iris_4x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "fixedbv", "esbmc_solver": "boolector", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-10-25T20:03:33.631572+00:00", "status": "falha", "exit_code": 1, "process_return_code": 1, "duration_seconds": 45.005, "ended_utc": "2026-10-25T20:04:18.637056+00:00"}

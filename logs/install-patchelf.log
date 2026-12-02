@@ -1,0 +1,5 @@
+Using Python 3.12.14 environment at: .tools
+Resolved 1 package in 775ms
+Prepared 1 package in 493ms
+Installed 1 package in 12ms
+ + patchelf==0.17.2.4

@@ -1,0 +1,19 @@
+6.10 artefato SUCESSO Boolector 3.2.1 5.84
+6.10 artefato+boolector SUCESSO Boolector 3.2.1 6.38
+7.0 artefato SUCESSO Boolector 3.2.2 12.15
+7.0 artefato+boolector SUCESSO Boolector 3.2.2 7.72
+7.4 artefato SUCESSO Boolector 3.2.2 9.92
+7.4 artefato+boolector SUCESSO Boolector 3.2.2 6.96
+7.11 artefato SUCESSO Boolector 3.2.4 11.19
+7.11 artefato+boolector SUCESSO Boolector 3.2.4 10.69
+8.0 artefato SUCESSO Boolector 3.2.4 11.28
+8.0 artefato+boolector SUCESSO Boolector 3.2.4 11.03
+8.3 artefato MEM Bitwuzla 0.9.0 None
+8.3 artefato+boolector SUCESSO Boolector 3.2.4 6.74
+8.4 artefato MEM Bitwuzla 0.9.0 None
+8.4 artefato+boolector SUCESSO Boolector 3.2.4 14.2
+8.5 artefato ERRO (irep2_cast_error)  0.54
+8.5 artefato+boolector ERRO (irep2_cast_error)  0.56
+8.6 artefato ERRO (irep2_cast_error)  0.64
+8.6 artefato+boolector ERRO (irep2_cast_error)  0.65
+docs/delta05-bisseccao.csv 18 linhas

@@ -1,0 +1,12 @@
+# Limitations and scope
+
+1. **Scope.** Only the Iris benchmarks of Table I (3 networks, 3 radii) were replicated. The other benchmarks of the paper (Seeds, MNIST, ACAS Xu and others) were not run.
+2. **Artifact vs paper.** The Zenodo deposit predates the TCAD paper and is not a Git checkout; it may not contain everything behind every number of the published version. See [PROVENANCE](PROVENANCE.md).
+3. **Environment.** Modern ESBMC (8.x), pinned modern wheels and different hardware replace the authors' environment. Wall-clock results, especially timeouts, are not comparable with the paper.
+4. **Single seed.** Table I rows use seed 7777. NSGA-II was probed with 11 seeds only with NNEquiv; the ESBMC seed study is limited to `iris_10x2`, r = 0.05, three seeds.
+5. **Quantization mapping.** All findings hold for the artifact's symmetric per-layer mapping with a shared weight/bias scale.
+6. **Float32 as ground truth.** "Genuine" and "spurious" are decided by float32 execution of the original and quantized networks (ONNX Runtime and PyTorch), which can disagree at margins near 1e-6; a point is only as reliable as that reference.
+7. **Findings are unconfirmed by the authors.** The claim that successes at r = 0.05 are refutable is our analysis. A technical note for the authors is drafted and not yet sent.
+8. **Extensions are exploratory.** The greedy search and the multi-witness loop were evaluated on the same small benchmark that motivated them and carry no claim of generality.
+9. **Table transcription.** `results/tabela1-artigo.csv` was transcribed by hand from the paper; verify before reuse.
+10. **Language and naming.** Reports, notes and some CSV headers are in Portuguese; see the glossary in [EVIDENCE](EVIDENCE.md).

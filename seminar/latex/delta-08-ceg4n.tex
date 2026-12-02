@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,Scale=0.88,Ligatures=NoCommon]
+\usepackage[brazil]{babel}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{graphicx,booktabs,array,caption,listings,setspace,multirow,titlesec,fancyhdr,xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Igor Bispo},pdftitle={Testemunhas espúrias por rede e por raio no CEG4N}}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setstretch{1.25}
+\emergencystretch=3em
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Testemunhas espúrias por rede e por raio}
+\fancyhead[R]{\small Delta 08}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=0.04\linewidth,skip=6pt}
+\captionsetup[table]{position=top}
+\lstset{basicstyle=\ttfamily\small,frame=tb,framerule=0.4pt,rulecolor=\color{black!40},aboveskip=8pt,belowskip=8pt,xleftmargin=0.5em,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\Large\bfseries Testemunhas espúrias por rede e por raio no CEG4N:\\[2pt] quando o ciclo de várias testemunhas é necessário}\\[10pt]
+{\large Igor Bispo}\\[4pt]
+{\small Programa de Pós-Graduação em Engenharia Elétrica, Universidade Federal do Amazonas\\
+PGENE601 / PPGINF554, Verificação e Síntese Automática de Sistemas\\[2pt]
+Relatório parcial 8, 29 de novembro de 2026}
+\end{center}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}
+\begin{center}\small\bfseries Resumo\end{center}
+\vspace{-6pt}
+{\small\setstretch{1.1}\noindent
+Contei as testemunhas espúrias do ESBMC por rede e por raio em 51 execuções completas do CEG4N já registradas, sem rodar verificações novas. Das 280 testemunhas, 7 são espúrias, em 6 execuções, todas com $r=0{,}05$, na propriedade 2.05, em \code{iris_4x2} ou \code{iris_10x2}; são 4 pontos distintos. Com $r=0{,}01$ e $0{,}03$ não houve nenhuma, mas há só 6 testemunhas nesses raios. Os 4 sucessos declarados com $r=0{,}05$ vieram todos depois do descarte de uma testemunha espúria na última iteração.
+\par}
+\noindent\rule{\linewidth}{0.4pt}
+
+\section{Objetivo}
+Na avaliação do relatório da semana 12, foi pedido contar as testemunhas espúrias por rede e por raio, para mostrar quando o ciclo de várias testemunhas é necessário. Este relatório faz essa contagem.
+
+\section{Método}
+Uma testemunha é \emph{espúria} quando a reavaliação do ponto nas redes original e quantizada, feita pelo CEG4N, não confirma o contraexemplo. Li o \code{terminal.log} de cada execução: nos relatórios 6 e 7, as linhas \code{D06} do ciclo; antes deles, as mensagens de contraexemplo válido ou inválido do CEG4N. Os pontos da busca em float32 não são testemunhas do ESBMC e não entram na contagem.
+
+Entram as execuções completas com ESBMC: as 9 do relatório 3 e as 9 com busca gulosa do relatório 4 (ESBMC 8.5.0), as 3 com programas em pares do relatório 5 (8.6.0), as 18 do relatório 6 (8.6.0 e 6.10) e as 12 do relatório 7 (8.7). Ficam de fora as execuções interrompidas, sem memória, com o defeito de leitura corrigido, a primeira versão da busca gulosa e as com NNEquiv. A contagem coincide, execução por execução, com os CSVs dos relatórios 6 e 7 e com o histórico gravado pelo CEG4N nas demais.
+
+\section{Resultados}
+\subsection{Execuções completas}
+\begin{table}[H]
+\centering\small
+\caption{Testemunhas do ESBMC nas execuções completas, por rede e raio.}\label{tab:rede}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+$r$ & Rede & Execuções & Com espúria & Testemunhas & Espúrias\\
+\midrule
+0,01 & \code{iris_4x2} & 2 & 0 & 0 & 0\\
+0,01 & \code{iris_10x2} & 2 & 0 & 2 & 0\\
+0,01 & \code{iris_15x2} & 2 & 0 & 0 & 0\\
+0,03 & \code{iris_4x2} & 2 & 0 & 1 & 0\\
+0,03 & \code{iris_10x2} & 2 & 0 & 3 & 0\\
+0,03 & \code{iris_15x2} & 2 & 0 & 0 & 0\\
+0,05 & \code{iris_4x2} & 13 & 2 & 79 & 2\\
+0,05 & \code{iris_10x2} & 13 & 4 & 74 & 5\\
+0,05 & \code{iris_15x2} & 13 & 0 & 121 & 0\\
+\midrule
+\multicolumn{2}{@{}l}{Total} & 51 & 6 & 280 & 7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As 280 testemunhas não são amostras independentes: várias execuções com $r=0{,}05$ repetem a mesma trajetória em modos ou versões diferentes, e todas usam a semente 7777. Por isso não calculo taxas.
+
+\begin{table}[H]
+\centering\small
+\caption{Pontos espúrios distintos, todos na propriedade 2.05 com $r=0{,}05$. A margem é a diferença entre as duas maiores saídas da rede original no ponto.}\label{tab:pontos}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Rede & Bits & Execuções & Iteração & Margem\\
+\midrule
+\code{iris_4x2} & $[11,14,14]$ & relatório 3 & 10 & $9{,}0\times10^{-5}$\\
+\code{iris_4x2} & $[15,15,16]$ & relatório 4 (gulosa) & 24 & $6{,}6\times10^{-5}$\\
+\code{iris_10x2} & $[12,12,12]$ & relatório 7, 4 modos & 7 & $3{,}6\times10^{-4}$\\
+\code{iris_10x2} & $[12,12,12]$ & relatório 7, \code{w8} (2.ª) & 7 & $4{,}5\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Chamadas isoladas, com bits fixos}
+Estas chamadas não são execuções do CEG4N e ficam separadas. Os casos foram escolhidos, vários na fronteira de decisão, e repetidos em versões e opções diferentes (a grade do relatório 5 inclui programas em pares). Com $r=0{,}01$ e $0{,}03$ não houve testemunha alguma. A Tabela~\ref{tab:caixas} traz $r=0{,}05$.
+
+\begin{table}[H]
+\centering\small
+\caption{Testemunhas espúrias sobre o total de testemunhas, em chamadas isoladas com $r=0{,}05$. ``--'': nenhuma testemunha (nas caixas de \code{iris_10x2}, limite de tempo).}\label{tab:caixas}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Fonte & \code{iris_4x2} & \code{iris_10x2} & \code{iris_15x2}\\
+\midrule
+Grade do relatório 5 & 16/16 & 2/6 & 0/5\\
+Lado a lado do relatório 6 & 6/6 & -- & 0/2\\
+Ciclo na fronteira, relatório 6 & 24/27 & -- & 0/4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Quando o ciclo é necessário}
+Nas execuções completas registradas, uma testemunha espúria apareceu em 6 de 51. Em 4 delas, com uma testemunha por propriedade, o CEG4N descartou o ponto na última iteração e declarou sucesso (S*): relatório 3 (\code{iris_4x2}), relatório 4 (\code{iris_4x2}, gulosa) e as duas execuções \code{w1} de \code{iris_10x2} no relatório 7. São \textbf{todos os sucessos declarados com $r=0{,}05$}: das 39 execuções nesse raio, 4 terminaram em sucesso, 21 em QF e 14 em TO. Os sucessos com $r=0{,}05$ são refutados pela verificação independente (relatórios 4 e 7). As outras 2 execuções com espúria já usavam o ciclo (\code{w8} e \code{w8b}) e terminaram em QF.
+
+Portanto, o ciclo é necessário quando o ESBMC devolve um ponto que a reavaliação rejeita: sem ele, a propriedade fica sem prova e o CEG4N segue adiante. Nos dados, isso só ocorreu na caixa 2.05 com $r=0{,}05$, que contém a fronteira de decisão da rede original. Os 4 pontos têm margem abaixo de $6{,}5\times10^{-4}$, a diferença medida no relatório 5 entre as saídas em \code{--fixedbv} e em float32. A margem sozinha não decide: o relatório 6 registrou um contraexemplo genuíno com margem $2{,}6\times10^{-6}$.
+
+O ciclo não ajuda quando a chamada atinge o limite de tempo sem devolver testemunha.
+
+\section{Limitações}
+\begin{itemize}
+\item Só três redes Iris, uma semente e três raios; com $r=0{,}01$ e $0{,}03$, 2 execuções por rede e raio e 6 testemunhas ao todo. A ausência de espúrias nesses raios é evidência fraca.
+\item As execuções vêm de versões do ESBMC, máquinas (Linux e macOS) e modos diferentes; a contagem não compara essas condições.
+\item Os relatórios 3 e 4 guardam uma testemunha por chamada, sem o ciclo.
+\item Os registros do relatório 7 estão só em \code{runs/}, fora do Git; os CSVs derivados deste relatório são versionáveis.
+\end{itemize}
+
+\section{Próximos passos}
+Repetir \code{iris_10x2} uma execução por vez e com várias sementes, antes de afirmar que o ciclo muda o resultado; aplicar o ciclo a partir de $[11,14,14]$ e $[15,15,16]$ em \code{iris_4x2}; comparar a busca gulosa com o NSGA-II em uma rede maior; medir a relação entre margem mínima e número de iterações; e preparar a nota técnica sobre a caixa 2.05.
+
+\section*{Reprodução}
+\begin{lstlisting}
+.venv/bin/python scripts/summarize_delta08.py
+\end{lstlisting}
+Saídas: \code{docs/delta08-espurias-execucoes.csv}, \code{docs/delta08-espurias.csv} e \code{docs/delta08-espurias-caixas.csv}.
+\end{document}

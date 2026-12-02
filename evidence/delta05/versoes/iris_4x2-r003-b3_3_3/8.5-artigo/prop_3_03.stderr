@@ -1,0 +1,11 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing main_3_03.c
+Converting
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol signgam declared at file /usr/include/math.h line 991 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 13 column 1
+Generating GOTO Program
+GOTO program creation time: 0.368s
+ERROR: uncaught exception [16irep2_cast_error]: irep2: to_floatbv_type() called on type whose type_id is fixedbv (target floatbv)

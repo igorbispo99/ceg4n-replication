@@ -1,0 +1,24 @@
+# Local environments and downloaded upstream artifacts
+.venv/
+.tools/
+.runtime/
+.cache/
+vendor/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Generated runs except selected evidence
+runs/
+tmp/
+# Credentials and editor state
+.env
+.env.*
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+.DS_Store
+
+# Private/local material never published
+private-archive/

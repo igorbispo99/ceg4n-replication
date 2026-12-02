@@ -1,0 +1,68 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing <PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c
+Converting
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol signgam declared at file /usr/include/math.h line 991 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 13 column 1
+Generating GOTO Program
+GOTO program creation time: 0.334s
+GOTO program processing time: 0.011s
+Starting Bounded Model Checking
+Symex completed in: 0.551s (3302 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.017s (removed 1255 assignments)
+Generated 6 VCC(s), 6 remaining after simplification (2047 assignments)
+Slicing time: 0.010s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (0->1) at file <PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c line 104 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.129s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 41.298s
+Slicing time: 0.018s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (0->2) at file <PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c line 105 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.136s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 74.085s
+Slicing time: 0.019s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (1->0) at file <PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c line 106 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.137s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 178.790s
+Slicing time: 0.018s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (1->2) at file <PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c line 107 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.133s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 149.715s
+Slicing time: 0.029s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (2->0) at file <PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c line 108 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.147s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 191.999s
+Slicing time: 0.028s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (2->1) at file <PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c line 109 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.140s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 51.754s
+BMC program time: 689.903s
+
+** Results:
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/main_1_05.c, function check_top
+  PASSED       [check_top.assertion.1]  line 104  Networks not equivalent. (0->1)
+  PASSED       [check_top.assertion.2]  line 105  Networks not equivalent. (0->2)
+  PASSED       [check_top.assertion.3]  line 106  Networks not equivalent. (1->0)
+  PASSED       [check_top.assertion.4]  line 107  Networks not equivalent. (1->2)
+  PASSED       [check_top.assertion.5]  line 108  Networks not equivalent. (2->0)
+  PASSED       [check_top.assertion.6]  line 109  Networks not equivalent. (2->1)
+
+** 0 of 6 properties failed, 6 passed
+Solver: Boolector 3.2.4 • Decision procedure total time: 688.466s • Avg: 114.744s/property
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.6.0 64-bit x86_64 linux

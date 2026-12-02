@@ -1,0 +1,25 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_15x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.03 --objective weighted
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_15x2', strategy='DONT', objective='weighted', size=0.03)
+
+Bits found: [2, 2, 3]
+
+[iris_15x2]:
+Verifying property: 1.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 12 | Total: 12 | Total Zonos Considered: 12 | Expected 12 (100.0%)
+[iris_15x2]:
+Verifying property: 2.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 12 | Total: 12 | Total Zonos Considered: 12 | Expected 12 (100.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 15 | Total: 15 | Total Zonos Considered: 15 | Expected 7 (214.28571428571428%)
+[iris_15x2]:
+Verifying property: 3.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 15 | Total: 15 | Total Zonos Considered: 15 | Expected 7 (214.28571428571428%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 18 | Total: 18 | Total Zonos Considered: 18 | Expected 6 (300.0%)
+[iris_15x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [2, 2, 3]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_15x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.03", "--objective", "weighted"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "seed": 7777, "benchmark": "iris_15x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.03, "property_id": null, "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-10-25T19:50:38.141191+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 5.833, "ended_utc": "2026-10-25T19:50:43.974700+00:00"}

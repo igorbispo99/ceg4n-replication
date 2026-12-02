@@ -1,0 +1,231 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding fixedbv --search greedy --seed 7777 --esbmc-solver boolector
+Ajuste de compatibilidade ESBMC 8.5.0: template = @esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector 2>&1
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.05)
+Busca greedy: [4, 2, 3] em 0.022 s, 3 pontos, 10 avaliações
+
+Bits found: [4, 2, 3]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [4, 3, 3] em 0.009 s, 4 pontos, 4 avaliações
+
+Bits found: [4, 3, 3]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [6, 3, 4] em 0.022 s, 5 pontos, 10 avaliações
+
+Bits found: [6, 3, 4]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [7, 3, 4] em 0.012 s, 6 pontos, 4 avaliações
+
+Bits found: [7, 3, 4]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [8, 3, 4] em 0.013 s, 7 pontos, 4 avaliações
+
+Bits found: [8, 3, 4]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [11, 6, 6] em 0.051 s, 8 pontos, 25 avaliações
+
+Bits found: [11, 6, 6]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [15, 11, 11] em 0.081 s, 9 pontos, 43 avaliações
+
+Bits found: [15, 11, 11]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [15, 12, 11] em 0.008 s, 10 pontos, 4 avaliações
+
+Bits found: [15, 12, 11]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [15, 13, 13] em 0.076 s, 11 pontos, 10 avaliações
+
+Bits found: [15, 13, 13]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [15, 13, 14] em 0.009 s, 12 pontos, 4 avaliações
+
+Bits found: [15, 13, 14]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [15, 14, 15] em 0.013 s, 13 pontos, 7 avaliações
+
+Bits found: [15, 14, 15]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [15, 15, 16] em 0.015 s, 14 pontos, 7 avaliações
+
+Bits found: [15, 15, 16]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[Invalid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 2)
+
+
+[iris_4x2]:
+Verifying property: 3.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-greedy/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [15, 15, 16]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_4x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "fixedbv", "--search", "greedy", "--seed", "7777", "--esbmc-solver", "boolector"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "greedy", "seed": 7777, "benchmark": "iris_4x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "fixedbv", "esbmc_solver": "boolector", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:34:37.947078+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 1033.696, "ended_utc": "2026-11-02T22:51:51.589068+00:00"}

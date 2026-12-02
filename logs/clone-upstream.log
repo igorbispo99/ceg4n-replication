@@ -1,0 +1,3 @@
+Cloning into 'vendor/upstream-git'...
+error: unable to read askpass response from '/usr/bin/ksshaskpass'
+fatal: could not read Password for 'https://[redacted]@github.com': No such device or address

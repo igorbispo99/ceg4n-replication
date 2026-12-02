@@ -1,0 +1,256 @@
+% Apresentação breve dos deltas 01 a 04 (estilo IEEE). Compilar com XeLaTeX:
+%   bash scripts/build_latex.sh seminario-deltas-01-04.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.84]}{\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathfont{texgyreheros-regular.otf}[range={up/{latin,Latin,num}}]
+\setmathfont{texgyreheros-italic.otf}[range=it/{latin,Latin}]
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{}
+\usepackage{tikz,booktabs,array}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+
+% ---------- Paleta IEEE ----------
+\definecolor{ieee}{HTML}{00629B}
+\definecolor{navy}{HTML}{002855}
+\definecolor{lightb}{HTML}{DBE9F2}
+\definecolor{accent}{HTML}{E87722}
+\definecolor{accentd}{HTML}{A14F0D}
+\definecolor{gray1}{HTML}{5A5A5A}
+\definecolor{gray2}{HTML}{BFC5CA}
+\definecolor{gray3}{HTML}{F2F4F5}
+
+\setbeamercolor{normal text}{fg=black!88}
+\setbeamercolor{structure}{fg=ieee}
+\setbeamercolor{alerted text}{fg=accentd}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{itemize items}{\raisebox{0.15ex}{\color{ieee}\scriptsize$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{ieee}\scriptsize--}
+\setlength{\leftmargini}{1.1em}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=3000 \emergencystretch=2em
+
+\newcommand{\slidetag}{}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ieee] (current page.north west) rectangle ([yshift=-11.5mm]current page.north east);
+    \fill[navy] ([yshift=-11.5mm]current page.north west) rectangle ([yshift=-12.3mm]current page.north east);
+    \node[anchor=west,text=white,font=\bfseries\large] at ([xshift=7mm,yshift=-5.9mm]current page.north west) {\insertframetitle};
+    \node[anchor=east,text=white!85!ieee,font=\scriptsize\bfseries] at ([xshift=-7mm,yshift=-5.9mm]current page.north east) {\slidetag};
+  \end{tikzpicture}%
+  \vspace*{10mm}}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[ieee,line width=0.5pt] ([xshift=7mm,yshift=6.5mm]current page.south west) -- ([xshift=-7mm,yshift=6.5mm]current page.south east);
+    \node[anchor=west,font=\tiny,text=gray1] at ([xshift=7mm,yshift=3.6mm]current page.south west)
+      {I.~Bispo \textperiodcentered{} CEG4N: reprodução e verificação independente \textperiodcentered{} PGENE601/PPGINF554, UFAM};
+    \node[anchor=east,font=\tiny\bfseries,text=ieee] at ([xshift=-7mm,yshift=3.6mm]current page.south east) {\insertframenumber/\inserttotalframenumber};
+  \end{tikzpicture}}
+
+\newcommand{\bits}[1]{$[#1]$}
+\newcommand{\B}{B_{2.05}}
+\newcommand{\fq}{f^{q}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ================= 1. Título =================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ieee] (current page.north west) rectangle ([yshift=-8mm]current page.north east);
+  \node[anchor=west,text=white,font=\scriptsize\bfseries] at ([xshift=9mm,yshift=-4mm]current page.north west)
+    {PGENE601 / PPGINF554 \textperiodcentered{} Verificação e Síntese Automática de Sistemas Ciber-Físicos e Embarcados};
+  \fill[navy] ([yshift=8mm]current page.south west) rectangle (current page.south east);
+  \node[anchor=west,text=white,font=\tiny] at ([xshift=9mm,yshift=4mm]current page.south west)
+    {Programa de Pós-Graduação em Engenharia Elétrica \textperiodcentered{} Universidade Federal do Amazonas};
+  \node[anchor=east,text=white,font=\tiny] at ([xshift=-9mm,yshift=4mm]current page.south east) {3 de novembro de 2026};
+  \node[anchor=north west,font=\small\bfseries,text=ieee] (k) at ([xshift=9mm,yshift=-22mm]current page.north west)
+    {Quantização de redes neurais guiada por contraexemplos};
+  \node[anchor=north west,text width=140mm,font=\bfseries\LARGE,text=navy,align=left,inner sep=0pt] (t) at ([yshift=-3mm]k.south west)
+    {CEG4N: reprodução, busca gulosa\\[1mm]e o problema da fronteira};
+  \draw[ieee,line width=1.2pt] ([yshift=-4mm]t.south west) -- ++(24mm,0) coordinate (l);
+  \node[anchor=north west,font=\normalsize,text=gray1,inner sep=0pt] (s) at ([yshift=-3mm]t.south west |- l)
+    {Síntese dos deltas 01 a 04 \textperiodcentered{} Igor Bispo};
+\end{tikzpicture}
+\end{frame}}
+
+% ================= 2. Deltas 01-03 =================
+\renewcommand{\slidetag}{CONTEXTO}
+\begin{frame}{O ciclo do CEG4N}
+\centering
+\vspace{2mm}
+\includegraphics[width=\linewidth]{figuras/ciclo-ceg4n.pdf}
+
+\vspace{4mm}
+\begin{tikzpicture}
+  \node[draw=ieee,line width=0.6pt,fill=lightb!55,text width=\dimexpr\linewidth-6mm\relax,inner sep=2.6mm,font=\small,align=center] {%
+  A busca só enxerga os pontos de $H_{CE}$; quem examina a caixa inteira é o verificador.};
+\end{tikzpicture}
+\end{frame}
+
+% ================= 3. Deltas 01-03 =================
+\renewcommand{\slidetag}{DELTAS 01--03}
+\begin{frame}{Preparação: do ambiente à Tabela~I}
+\centering
+\vspace{4mm}
+\begin{tikzpicture}[
+  card/.style={draw=gray2,fill=gray3,line width=0.4pt,text width=40.5mm,minimum height=22mm,align=center,anchor=north,inner sep=2.6mm,font=\small},
+  head/.style={fill=ieee,text=white,font=\small\bfseries,minimum width=45.7mm,minimum height=7mm,anchor=south,inner sep=0pt},
+  arr/.style={-{Latex[length=2.4mm]},ieee,line width=1pt}]
+  \node[card] (c1) at (0,0) {Artefato dos autores\\(Zenodo v2) em ambiente isolado e versões fixadas};
+  \node[head] at (c1.north) {Δ01 \;Ambiente};
+  \node[card] (c2) at (50.1mm,0) {CEG4N + ESBMC 8.5.0 funcionando, sem alterar o código dos autores};
+  \node[head] at (c2.north) {Δ02 \;Via ESBMC};
+  \node[card] (c3) at (100.2mm,0) {18 execuções: 3 redes Iris $\times$ 2 verificadores $\times$ 3 raios};
+  \node[head] at (c3.north) {Δ03 \;Tabela~I};
+  \draw[arr] (c1.east) -- (c2.west);
+  \draw[arr] (c2.east) -- (c3.west);
+\end{tikzpicture}
+
+\vspace{9mm}
+\begin{tikzpicture}
+  \node[draw=ieee,line width=0.6pt,fill=lightb!55,text width=\dimexpr\linewidth-6mm\relax,inner sep=3mm,font=\normalsize,align=center] {%
+  Tabela~I reproduzida: \textbf{estado final igual ao artigo em 16 de 18} configurações\\e bits finais iguais em 12 de 18.};
+\end{tikzpicture}
+\end{frame}
+
+% ================= 3. Delta 04: busca gulosa =================
+\renewcommand{\slidetag}{DELTA 04}
+\begin{frame}{Busca gulosa contra o NSGA-II: duas comparações}
+\centering
+\vspace*{-3mm}
+\begin{tikzpicture}[
+  panel/.style={draw=gray2,line width=0.5pt,fill=white,minimum width=70mm,minimum height=42mm,anchor=north west,inner sep=0},
+  phead/.style={fill=ieee,text=white,font=\small\bfseries,minimum width=70mm,minimum height=6mm,anchor=north west,inner sep=0},
+  sub/.style={font=\scriptsize,text=gray1,anchor=north},
+  srch/.style={draw=ieee,fill=lightb!70,line width=0.5pt,minimum width=17mm,minimum height=6.5mm,font=\scriptsize\bfseries,align=center,inner sep=1pt},
+  ver/.style={draw=navy,fill=navy,text=white,line width=0.5pt,minimum width=19mm,minimum height=6.5mm,font=\scriptsize\bfseries,align=center,inner sep=1pt},
+  pts/.style={draw=accent,fill=accent!12,line width=0.5pt,minimum width=50mm,minimum height=6.5mm,font=\scriptsize,align=center,inner sep=1pt},
+  ex/.style={font=\scriptsize,anchor=west,align=left,inner sep=0},
+  res/.style={fill=gray3,draw=gray2,line width=0.4pt,minimum width=66mm,minimum height=6.5mm,font=\scriptsize,align=center,inner sep=1pt,anchor=south},
+  arr/.style={-{Latex[length=1.8mm]},navy,line width=0.7pt}]
+  % ---------------- painel esquerdo ----------------
+  \node[panel] (L) at (0,0) {};
+  \node[phead] at (L.north west) {};
+  \node[text=white,font=\small\bfseries] at ($(L.north)+(0,-3mm)$) {Mesmas entradas};
+  \node[sub] at ($(L.north)+(0,-7mm)$) {sem novo verificador: reaproveita pontos já gravados};
+  \node[pts] (P) at ($(L.north)+(0,-15.5mm)$) {pontos gravados na execução do NSGA-II};
+  \node[srch] (n1) at ($(L.north)+(-16mm,-24mm)$) {NSGA-II};
+  \node[srch] (g1) at ($(L.north)+(16mm,-24mm)$) {Gulosa};
+  \draw[arr] (P.south -| n1) -- (n1.north);
+  \draw[arr] (P.south -| g1) -- (g1.north);
+  \node[font=\scriptsize,anchor=north] at ($(n1.south)+(0,-0.8mm)$) {\bits{3,3,3}: 165 bits};
+  \node[font=\scriptsize,anchor=north] at ($(g1.south)+(0,-0.8mm)$) {\bits{4,2,3}: 165 bits};
+  \node[res] at ($(L.south)+(0,2mm)$) {gulosa menor ou igual em \textbf{17 de 18}};
+  % ---------------- painel direito ----------------
+  \node[panel] (R) at (76mm,0) {};
+  \node[phead] at (R.north west) {};
+  \node[text=white,font=\small\bfseries] at ($(R.north)+(0,-3mm)$) {Execuções completas};
+  \node[sub] at ($(R.north)+(0,-7mm)$) {busca + verificador: cada uma coleta os próprios pontos};
+  \node[srch] (n2) at ($(R.north west)+(11mm,-15.5mm)$) {NSGA-II};
+  \node[ver]  (v2) at ($(R.north west)+(33mm,-15.5mm)$) {Verificador};
+  \node[srch] (g2) at ($(R.north west)+(11mm,-24.5mm)$) {Gulosa};
+  \node[ver]  (w2) at ($(R.north west)+(33mm,-24.5mm)$) {Verificador};
+  \draw[arr] (n2) -- (v2);
+  \draw[arr] (g2) -- (w2);
+  \draw[arr,accent] (w2.south) -- ++(0,-2mm) -| (g2.south);
+  \node[font=\tiny,text=accentd,anchor=north] at ($(g2.south)!0.5!(w2.south)+(0,-2.5mm)$) {contraexemplo};
+  \node[ex] at ($(v2.east)+(2mm,0)$) {\bits{3,3,3} provado\\165 bits};
+  \node[ex] at ($(w2.east)+(2mm,0)$) {\bits{4,2,3} falha\\\bits{4,3,3} provado\\185 bits};
+  \node[res] at ($(R.south)+(0,2mm)$) {gulosa menor em \textbf{2}, empate em \textbf{7}, maior em \textbf{7} (de 16)};
+\end{tikzpicture}\\[1mm]
+{\scriptsize\color{gray1}Exemplo nos dois painéis: \texttt{iris\_4x2}, ESBMC, $r=0{,}03$.}
+
+\vspace{2mm}
+\begin{tikzpicture}
+  \node[draw=ieee,line width=0.6pt,fill=lightb!55,text width=\dimexpr\linewidth-6mm\relax,inner sep=2.4mm,font=\small,align=center] {%
+  Com os mesmos pontos, a gulosa resolve melhor. No ciclo completo, bits justos aos pontos\\conhecidos falham na caixa e trazem novos contraexemplos.};
+\end{tikzpicture}
+\end{frame}
+
+% ================= 4. Delta 04: propriedade e fronteira =================
+\begin{frame}{Propriedade verificada e o problema da fronteira}
+\centering
+\textbf{\color{navy}Equivalência top-1} em cada caixa $B$ \ \
+$\forall x\in B:\ \arg\max f(x)=\arg\max \fq(x)$\\[0.5mm]
+{\small\color{gray1}27 caixas: 3 redes, 3 amostras de Iris (uma por classe) e raios $r\in\{0{,}01;\,0{,}03;\,0{,}05\}$}
+
+\vspace{3mm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.33\textwidth}
+\raggedright
+Com $r=0{,}05$, a caixa da propriedade 2.05 contém a \textbf{fronteira de decisão da rede original}.
+
+\vspace{3mm}
+Para a propriedade valer, $\fq$ teria de reproduzir essa fronteira \textbf{exatamente}. A quantização a desloca, e a faixa entre as duas é feita de contraexemplos.
+\end{column}
+\begin{column}{0.64\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/fronteira-205.pdf}\\[1.5mm]
+\begin{tikzpicture}[font=\scriptsize]
+  \draw[navy,line width=1.2pt] (0,0) -- (5mm,0); \node[anchor=west] at (5.5mm,0) {rede original};
+  \draw[accent,line width=1pt,dash pattern=on 2.5pt off 1.2pt] (27mm,0) -- (32mm,0); \node[anchor=west] at (32.5mm,0) {quantizada com os bits do artigo};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================= 5. Delta 04: descarte =================
+\begin{frame}{Por que esses contraexemplos eram descartados}
+\centering
+\vspace{3mm}
+\begin{tikzpicture}[
+  st/.style={draw=ieee,fill=lightb!60,line width=0.5pt,text width=29mm,minimum height=16mm,align=center,font=\small,inner sep=1.6mm},
+  bad/.style={st,draw=accent,fill=accent!10},
+  arr/.style={-{Latex[length=2.2mm]},navy,line width=0.9pt}]
+  \node[st] (a) {Verificador devolve um ponto em que as redes discordam};
+  \node[st,right=6mm of a] (b) {Ponto sobre a fronteira: o PyTorch dá a mesma classe às duas redes};
+  \node[st,right=6mm of b] (c) {Ponto descartado como espúrio};
+  \node[bad,right=6mm of c] (d) {Propriedade não é reverificada: \textbf{sucesso}};
+  \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\end{tikzpicture}
+
+\vspace{10mm}
+\begin{tikzpicture}
+  \node[draw=accent,line width=0.7pt,fill=accent!7,text width=\dimexpr\linewidth-6mm\relax,inner sep=3mm,font=\normalsize,align=center] {%
+  Descartar \textbf{o ponto} está certo. Concluir que \textbf{a propriedade vale}, não:\\
+  bem perto dele há pontos em que as duas redes discordam com folga.};
+\end{tikzpicture}
+\end{frame}
+
+% ================= 6. Delta 04: resultado =================
+\begin{frame}{Sucessos da Tabela~I com $r=0{,}05$}
+\centering
+\vspace{1mm}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l c c c@{}}
+\toprule
+Rede & Verificador & Bits do artigo & Contraexemplo na caixa 2.05 & Margem da testemunha\\
+\midrule
+\texttt{iris\_4x2}  & ESBMC   & \bits{12,10,10} & sim & $1{,}0\cdot10^{-4}$\\
+\texttt{iris\_4x2}  & NNEquiv & \bits{4,2,3}    & sim & $0{,}30$\\
+\texttt{iris\_10x2} & ESBMC   & \bits{8,7,9}    & sim & $8{,}8\cdot10^{-4}$\\
+\texttt{iris\_10x2} & NNEquiv & \bits{3,2,4}    & sim & $0{,}80$\\
+\texttt{iris\_15x2} & NNEquiv & \bits{2,2,3}    & sim & $0{,}29$\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+{\scriptsize\color{gray1}Margem: menor diferença entre as duas maiores saídas das redes na testemunha (o arredondamento float32 é da ordem de $10^{-6}$).}
+
+\vspace{5mm}
+\begin{tikzpicture}
+  \node[draw=ieee,line width=0.6pt,fill=lightb!55,text width=\dimexpr\linewidth-6mm\relax,inner sep=3mm,font=\small,align=left] {%
+  \textbf{\color{navy}Verificação:} redes e quantizador do artefato dos autores; testemunhas confirmadas em ONNX Runtime e em aritmética exata.\\[3pt]
+  \textbf{\color{navy}Sugestão:} um descarte não é prova. Procurar em float32 um contraexemplo perto do ponto descartado; se não houver, registrar a caixa como inconclusiva.};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

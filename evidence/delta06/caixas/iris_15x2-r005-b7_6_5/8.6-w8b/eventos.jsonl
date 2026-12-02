@@ -1,0 +1,2 @@
+{"prop": "2.05", "k": 1, "s": 801.694, "evento": "testemunha", "x": [0.7431182861328125, 0.283355712890625, 0.628753662109375, 0.5914306640625], "genuina": true, "esbmc": [2, 1]}
+{"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}

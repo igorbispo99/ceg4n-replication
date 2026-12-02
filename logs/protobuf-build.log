@@ -1,0 +1,542 @@
+CMake Deprecation Warning at CMakeLists.txt:2 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- The C compiler identification is GNU 16.2.1
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- 
+-- 3.21.12.0
+-- Performing Test protobuf_HAVE_LD_VERSION_SCRIPT
+-- Performing Test protobuf_HAVE_LD_VERSION_SCRIPT - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found ZLIB: /usr/lib64/libz.so (found version "1.3.1")
+-- Performing Test protobuf_HAVE_BUILTIN_ATOMICS
+-- Performing Test protobuf_HAVE_BUILTIN_ATOMICS - Success
+-- Configuring done (1.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: <PROJECT_ROOT>/.tools/src/protobuf/build
+[  1%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/arenastring.cc.o
+[  2%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/generated_message_tctable_lite.cc.o
+[  3%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/any_lite.cc.o
+[  4%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/implicit_weak_message.cc.o
+[  4%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/arenaz_sampler.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/extension_set.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/coded_stream.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/arena.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/generated_enum_util.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/generated_message_util.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/inlined_string_field.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/any_lite.cc.o
+[  6%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/io_win32.cc.o
+[  7%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/strtod.cc.o
+[  7%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/zero_copy_stream.cc.o
+[  7%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/arena.cc.o
+[  8%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/arenastring.cc.o
+[  8%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/arenaz_sampler.cc.o
+[  9%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/extension_set.cc.o
+[  9%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_enum_util.cc.o
+[ 10%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/zero_copy_stream_impl.cc.o
+[ 10%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/zero_copy_stream_impl_lite.cc.o
+[ 11%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_tctable_lite.cc.o
+[ 11%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_util.cc.o
+[ 12%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/map.cc.o
+[ 12%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/message_lite.cc.o
+[ 13%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/implicit_weak_message.cc.o
+[ 13%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/inlined_string_field.cc.o
+[ 13%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/parse_context.cc.o
+[ 14%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/repeated_field.cc.o
+[ 15%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/coded_stream.cc.o
+[ 15%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/repeated_ptr_field.cc.o
+[ 16%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/bytestream.cc.o
+[ 16%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/common.cc.o
+[ 17%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/int128.cc.o
+[ 17%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/io_win32.cc.o
+[ 17%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/status.cc.o
+[ 18%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/statusor.cc.o
+[ 18%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/stringpiece.cc.o
+[ 19%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/stringprintf.cc.o
+[ 20%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/strtod.cc.o
+[ 20%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/structurally_valid.cc.o
+[ 20%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/zero_copy_stream.cc.o
+[ 21%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/strutil.cc.o
+In file included from <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.cc:35:
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = bool]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 1 and 2147483647 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = bool]’:
+cc1plus: note: source object is likely at address zero
+[ 22%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/zero_copy_stream_impl.cc.o
+[ 22%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/zero_copy_stream_impl_lite.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 4 and 8589934588 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = int]’:
+cc1plus: note: source object is likely at address zero
+[ 23%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/map.cc.o
+[ 23%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/message_lite.cc.o
+[ 24%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/parse_context.cc.o
+[ 24%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/repeated_field.cc.o
+[ 25%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/repeated_ptr_field.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = unsigned int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 4 and 8589934588 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = unsigned int]’:
+cc1plus: note: source object is likely at address zero
+[ 25%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/time.cc.o
+[ 26%] Building CXX object CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/wire_format_lite.cc.o
+[ 26%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/bytestream.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = long int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 8 and 17179869176 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long int]’:
+cc1plus: note: source object is likely at address zero
+[ 27%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/common.cc.o
+[ 27%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/int128.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = long unsigned int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 8 and 17179869176 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long unsigned int]’:
+cc1plus: note: source object is likely at address zero
+[ 28%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/status.cc.o
+[ 28%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/statusor.cc.o
+[ 29%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/stringpiece.cc.o
+[ 30%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/stringprintf.cc.o
+[ 30%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/structurally_valid.cc.o
+[ 30%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/strutil.cc.o
+[ 31%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/time.cc.o
+[ 31%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/wire_format_lite.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = float]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 4 and 8589934588 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = float]’:
+cc1plus: note: source object is likely at address zero
+[ 32%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/any.cc.o
+In file included from <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.cc:35:
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = bool]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = bool]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 1 and 2147483647 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = bool]’:
+cc1plus: note: source object is likely at address zero
+[ 32%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/any.pb.cc.o
+[ 33%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/api.pb.cc.o
+[ 33%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/compiler/importer.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = double]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 8 and 17179869176 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = double]’:
+cc1plus: note: source object is likely at address zero
+[ 34%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/compiler/parser.cc.o
+[ 34%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/descriptor.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 4 and 8589934588 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = int]’:
+cc1plus: note: source object is likely at address zero
+[ 35%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/descriptor.pb.cc.o
+[ 35%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/descriptor_database.cc.o
+[ 36%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/duration.pb.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = unsigned int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 4 and 8589934588 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = unsigned int]’:
+cc1plus: note: source object is likely at address zero
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = long int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 8 and 17179869176 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long int]’:
+cc1plus: note: source object is likely at address zero
+[ 36%] Linking CXX static library libprotobuf-lite.a
+[ 36%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/dynamic_message.cc.o
+[ 37%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/empty.pb.cc.o
+[ 37%] Built target libprotobuf-lite
+[ 37%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/extension_set_heavy.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = long unsigned int]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long unsigned int]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 8 and 17179869176 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = long unsigned int]’:
+cc1plus: note: source object is likely at address zero
+[ 38%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/field_mask.pb.cc.o
+[ 38%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_bases.cc.o
+[ 39%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_reflection.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = float]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = float]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 4 and 8589934588 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = float]’:
+cc1plus: note: source object is likely at address zero
+[ 39%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_tctable_full.cc.o
+In member function ‘void google::protobuf::internal::ElementCopier<Element, true>::operator()(Element*, const Element*, int) [with Element = double]’,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::CopyArray(Element*, const Element*, int) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:996:37,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::MoveArray(Element*, Element*, int) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:990:12,
+    inlined from ‘void google::protobuf::RepeatedField< <template-parameter-1-1> >::Reserve(int) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:971:14,
+    inlined from ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = double]’ at <PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:532:12:
+<PROJECT_ROOT>/.tools/src/protobuf/src/google/protobuf/repeated_field.h:1011:11: warning: ‘void* memcpy(void*, const void*, size_t)’ reading between 8 and 17179869176 bytes from a region of size 0 [-Wstringop-overread]
+ 1011 |     memcpy(to, from, static_cast<size_t>(array_size) * sizeof(Element));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In copy constructor ‘google::protobuf::RepeatedField< <template-parameter-1-1> >::RepeatedField(const google::protobuf::RepeatedField< <template-parameter-1-1> >&) [with Element = double]’:
+cc1plus: note: source object is likely at address zero
+[ 40%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/gzip_stream.cc.o
+[ 41%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/tokenizer.cc.o
+[ 41%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/map_field.cc.o
+[ 41%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/io/printer.cc.o
+[ 41%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/message.cc.o
+[ 42%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/reflection_ops.cc.o
+[ 42%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/service.cc.o
+[ 43%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/source_context.pb.cc.o
+[ 43%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/struct.pb.cc.o
+[ 44%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/substitute.cc.o
+[ 44%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/text_format.cc.o
+[ 45%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/timestamp.pb.cc.o
+[ 45%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/type.pb.cc.o
+[ 46%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/unknown_field_set.cc.o
+[ 46%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/delimited_message_util.cc.o
+[ 47%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/field_comparator.cc.o
+[ 47%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/field_mask_util.cc.o
+[ 48%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/datapiece.cc.o
+[ 48%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/default_value_objectwriter.cc.o
+[ 49%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/error_listener.cc.o
+[ 49%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/field_mask_utility.cc.o
+[ 50%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/json_escaping.cc.o
+[ 50%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/json_objectwriter.cc.o
+[ 51%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/json_stream_parser.cc.o
+[ 51%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/object_writer.cc.o
+[ 52%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/proto_writer.cc.o
+[ 52%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/protostream_objectsource.cc.o
+[ 53%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/protostream_objectwriter.cc.o
+[ 53%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/type_info.cc.o
+[ 54%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/internal/utility.cc.o
+[ 54%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/json_util.cc.o
+[ 55%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/message_differencer.cc.o
+[ 55%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/time_util.cc.o
+[ 56%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/util/type_resolver_util.cc.o
+[ 56%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/wire_format.cc.o
+[ 57%] Building CXX object CMakeFiles/libprotobuf.dir/src/google/protobuf/wrappers.pb.cc.o
+[ 57%] Linking CXX static library libprotobuf.a
+[ 57%] Built target libprotobuf
+[ 58%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/command_line_interface.cc.o
+[ 59%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/enum_field.cc.o
+[ 59%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/enum.cc.o
+[ 60%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/extension.cc.o
+[ 59%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/code_generator.cc.o
+[ 59%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field.cc.o
+[ 60%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/generator.cc.o
+[ 62%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/file.cc.o
+[ 62%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/helpers.cc.o
+[ 63%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/map_field.cc.o
+[ 63%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/message.cc.o
+[ 63%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/message_field.cc.o
+[ 64%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/padding_optimizer.cc.o
+[ 64%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/parse_function_generator.cc.o
+[ 65%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/primitive_field.cc.o
+[ 65%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/service.cc.o
+[ 66%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/string_field.cc.o
+[ 66%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_doc_comment.cc.o
+[ 67%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_enum.cc.o
+[ 67%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_enum_field.cc.o
+[ 67%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_generator.cc.o
+[ 68%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_field_base.cc.o
+[ 69%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_helpers.cc.o
+[ 69%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_map_field.cc.o
+[ 70%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_message.cc.o
+[ 70%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_message_field.cc.o
+[ 70%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_reflection_class.cc.o
+[ 71%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_primitive_field.cc.o
+[ 72%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_repeated_enum_field.cc.o
+[ 72%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_repeated_message_field.cc.o
+[ 73%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_repeated_primitive_field.cc.o
+[ 73%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_source_generator_base.cc.o
+[ 74%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_wrapper_field.cc.o
+[ 74%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/context.cc.o
+[ 75%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/doc_comment.cc.o
+[ 75%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/enum.cc.o
+[ 75%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/enum_field.cc.o
+[ 76%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/enum_field_lite.cc.o
+[ 76%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/enum_lite.cc.o
+[ 77%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/extension.cc.o
+[ 77%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/extension_lite.cc.o
+[ 78%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/field.cc.o
+[ 78%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/file.cc.o
+[ 79%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/generator.cc.o
+[ 79%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/generator_factory.cc.o
+[ 80%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/helpers.cc.o
+[ 80%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/kotlin_generator.cc.o
+[ 81%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/map_field.cc.o
+[ 81%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/map_field_lite.cc.o
+[ 82%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/message.cc.o
+[ 82%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/message_builder.cc.o
+[ 83%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/message_builder_lite.cc.o
+[ 83%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/message_field.cc.o
+[ 84%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/message_field_lite.cc.o
+[ 84%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/message_lite.cc.o
+[ 85%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/name_resolver.cc.o
+[ 85%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/primitive_field.cc.o
+[ 86%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/primitive_field_lite.cc.o
+[ 86%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/service.cc.o
+[ 87%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/shared_code_generator.cc.o
+[ 87%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/string_field.cc.o
+[ 88%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/string_field_lite.cc.o
+[ 88%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_enum.cc.o
+[ 89%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_enum_field.cc.o
+[ 89%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_extension.cc.o
+[ 90%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_field.cc.o
+[ 90%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_file.cc.o
+[ 91%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_generator.cc.o
+[ 91%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_helpers.cc.o
+[ 92%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_map_field.cc.o
+[ 92%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_message.cc.o
+[ 93%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_message_field.cc.o
+[ 93%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_oneof.cc.o
+[ 94%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/objectivec_primitive_field.cc.o
+[ 94%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/php/php_generator.cc.o
+[ 95%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/plugin.cc.o
+[ 95%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/plugin.pb.cc.o
+[ 96%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/python/generator.cc.o
+[ 96%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/python/helpers.cc.o
+[ 97%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/python/pyi_generator.cc.o
+[ 97%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/ruby/ruby_generator.cc.o
+[ 98%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/subprocess.cc.o
+[ 98%] Building CXX object CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/zip_writer.cc.o
+[ 99%] Linking CXX static library libprotoc.a
+[ 99%] Built target libprotoc
+[ 99%] Building CXX object CMakeFiles/protoc.dir/src/google/protobuf/compiler/main.cc.o
+[100%] Linking CXX executable protoc
+[100%] Built target protoc
+-- Install configuration: "Release"
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/libprotobuf-lite.a
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/libprotobuf.a
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/libprotoc.a
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/bin/protoc-3.21.12.0
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/bin/protoc
+-- Set non-toolchain portion of runtime path of "<PROJECT_ROOT>/.tools/protobuf-install/bin/protoc-3.21.12.0" to "$ORIGIN/../lib64"
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/pkgconfig/protobuf.pc
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/pkgconfig/protobuf-lite.pc
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/any.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/any.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/api.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/arena.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/arena_impl.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/arenastring.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/arenaz_sampler.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/code_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/command_line_interface.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/cpp/file.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/cpp/cpp_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/cpp/generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/cpp/helpers.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/cpp/names.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/csharp/csharp_doc_comment.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/csharp/csharp_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/csharp/csharp_names.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/csharp/csharp_options.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/importer.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/java/generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/java/java_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/java/kotlin_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/java/names.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/objectivec/objectivec_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/objectivec/objectivec_helpers.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/parser.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/php/php_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/plugin.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/plugin.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/python/generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/python/pyi_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/python/python_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/ruby/ruby_generator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/descriptor.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/descriptor.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/descriptor_database.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/duration.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/dynamic_message.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/empty.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/endian.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/explicitly_constructed.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/extension_set.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/extension_set_inl.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/field_access_listener.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/field_mask.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/generated_enum_reflection.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/generated_enum_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/generated_message_bases.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/generated_message_reflection.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/generated_message_tctable_decl.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/generated_message_tctable_impl.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/generated_message_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/has_bits.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/implicit_weak_message.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/inlined_string_field.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/coded_stream.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/gzip_stream.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/io_win32.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/printer.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/strtod.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/tokenizer.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/zero_copy_stream.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/zero_copy_stream_impl.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/io/zero_copy_stream_impl_lite.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/map.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/map_entry.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/map_entry_lite.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/map_field.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/map_field_inl.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/map_field_lite.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/map_type_handler.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/message.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/message_lite.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/metadata.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/metadata_lite.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/parse_context.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/port.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/port_def.inc
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/port_undef.inc
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/reflection.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/reflection_ops.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/repeated_field.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/repeated_ptr_field.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/service.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/source_context.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/struct.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/bytestream.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/callback.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/casts.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/common.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/hash.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/logging.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/macros.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/map_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/mutex.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/once.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/platform_macros.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/port.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/status.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/stl_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/stringpiece.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/strutil.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/stubs/template_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/text_format.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/timestamp.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/type.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/unknown_field_set.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/delimited_message_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/field_comparator.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/field_mask_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/json_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/message_differencer.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/time_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/type_resolver.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/util/type_resolver_util.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/wire_format.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/wire_format_lite.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/wrappers.pb.h
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/any.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/api.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/plugin.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/descriptor.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/duration.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/empty.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/field_mask.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/source_context.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/struct.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/timestamp.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/type.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/wrappers.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/any.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/api.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/compiler/plugin.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/descriptor.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/duration.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/empty.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/field_mask.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/source_context.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/struct.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/timestamp.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/type.proto
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/include/google/protobuf/wrappers.proto
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/cmake/protobuf/protobuf-targets.cmake
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/cmake/protobuf/protobuf-targets-release.cmake
+-- Up-to-date: <PROJECT_ROOT>/.tools/protobuf-install/lib64/cmake/protobuf
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/cmake/protobuf/protobuf-config.cmake
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/cmake/protobuf/protobuf-config-version.cmake
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/cmake/protobuf/protobuf-module.cmake
+-- Installing: <PROJECT_ROOT>/.tools/protobuf-install/lib64/cmake/protobuf/protobuf-options.cmake

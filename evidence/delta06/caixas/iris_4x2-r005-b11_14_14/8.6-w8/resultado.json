@@ -1,0 +1,17 @@
+{
+ "case": "iris_4x2-r005-b11_14_14",
+ "model": "iris_4x2",
+ "bits": [
+  11,
+  14,
+  14
+ ],
+ "version": "8.6",
+ "mode": "w8",
+ "resultado": "contraexemplo",
+ "falha": 0,
+ "validos": 1,
+ "espurios": 6,
+ "chamadas": 7,
+ "duracao_s": 2313.5
+}

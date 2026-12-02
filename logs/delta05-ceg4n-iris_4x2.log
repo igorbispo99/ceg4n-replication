@@ -1,0 +1,125 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding fixedbv --search nsgaii --seed 7777 --esbmc-solver boolector --esbmc-bin <PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc --multi-property --pairwise
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding fixedbv --search nsgaii --seed 7777 --esbmc-solver boolector --esbmc-bin <PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc --multi-property --pairwise
+<PROJECT_ROOT>/.venv/lib/python3.9/site-packages/platypus/algorithms.py:1065: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if indicator is "hypervolume":
+Ajuste de compatibilidade ESBMC: template = <PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector --multi-property 2>&1 | pares: True
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.05)
+Busca nsgaii: [3, 3, 3] em 5.522 s, 3 pontos
+
+Bits found: [3, 3, 3]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+Contraexemplos devolvidos pelo ESBMC: 1
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [3, 3, 4] em 6.490 s, 4 pontos
+
+Bits found: [3, 3, 4]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+Contraexemplos devolvidos pelo ESBMC: 1
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [4, 3, 5] em 6.886 s, 5 pontos
+
+Bits found: [4, 3, 5]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+Contraexemplos devolvidos pelo ESBMC: 1
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [3, 4, 4] em 6.700 s, 6 pontos
+
+Bits found: [3, 4, 4]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+Contraexemplos devolvidos pelo ESBMC: 2
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 2
+Invalid counterexamples: 0
+Busca nsgaii: [8, 3, 4] em 11.572 s, 8 pontos
+
+Bits found: [8, 3, 4]
+
+[iris_4x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/abstractions/esbmc/iris_4x2/quantized.h
+Contraexemplos devolvidos pelo ESBMC: 2
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (2, 1)
+
+
+[iris_4x2]:
+Valid counterexamples: 2
+Invalid counterexamples: 0
+Busca nsgaii: [] em 7.741 s, 10 pontos
+
+[iris_4x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+No bits where found.
+
+Stopping
+
+Quantization bits sequence: []
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_4x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "fixedbv", "--search", "nsgaii", "--seed", "7777", "--esbmc-solver", "boolector", "--esbmc-bin", "<PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc", "--multi-property", "--pairwise"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "nsgaii", "seed": 7777, "benchmark": "iris_4x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "fixedbv", "esbmc_solver": "boolector", "esbmc_version": "8.6", "multi_property": true, "pairwise": true, "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-08T15:15:54.401223+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 1255.364, "ended_utc": "2026-11-08T15:36:49.764916+00:00"}
+Registro: runs/t1-esbmc-iris_4x2-r005-v86-pares-mp/result.json

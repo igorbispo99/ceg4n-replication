@@ -1,0 +1,25 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: NETWORK_SIMPLEX
+---
+flowchart LR
+    A["<b>Rede original f</b><br/>caixas B<br/>H<sub>CE</sub> = centros"] --> Bs["<b>Busca de bits</b><br/>menor armazenamento;<br/>pontos de H<sub>CE</sub><br/>na classe de f"]
+    Bs --> C["<b>Quantização</b><br/>e exportação<br/>(ONNX, C)"]
+    C --> D["<b>Verificação</b><br/>uma caixa por vez<br/>ESBMC / NNEquiv"]
+    D -- "contraexemplo x*" --> E["<b>Dupla checagem</b><br/>classes de f e f<sup>q</sup><br/>em x* (PyTorch)"]
+    E -- "válido: x* entra em H<sub>CE</sub>" --> Bs
+    E -. "espúrio: descarta,<br/>próxima caixa" .-> D
+    D -- "nenhum<br/>válido" --> S(["<b>S</b>"])
+    Bs -- "sem<br/>solução" --> QF(["<b>QF</b>"])
+    D -- "20 min" --> TO(["<b>TO</b>"])
+
+    classDef step fill:#E9F2F8,stroke:#00629B,stroke-width:1.2px,color:#1a1a1a;
+    classDef res fill:#002855,stroke:#002855,color:#ffffff;
+    classDef chk fill:#FDF1E7,stroke:#E87722,stroke-width:1.2px,color:#1a1a1a;
+    class A,Bs,C,D step;
+    class E chk;
+    class S,QF,TO res;
+    linkStyle default stroke:#002855,stroke-width:1.4px;
+    linkStyle 5 stroke:#E87722,stroke-width:1.6px;

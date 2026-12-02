@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,Scale=0.88,Ligatures=NoCommon]
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{float}
+\usepackage{graphicx,booktabs,array,caption,enumitem,tikz,listings,hyperref,setspace}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Igor Bispo},pdftitle={Execução do CEG4N com ESBMC no benchmark Iris}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setstretch{1.3}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=0pt,topsep=3pt}
+\lstset{basicstyle=\ttfamily\small,frame=tb,framerule=0.4pt,aboveskip=6pt,belowskip=6pt,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\shot}[3]{\begin{figure}[t]\centering\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\linewidth]{#1}}\caption{#2}\label{#3}\end{figure}}
+\pagestyle{plain}
+\begin{document}
+
+\begin{center}
+{\large\bfseries Execução do CEG4N com o verificador ESBMC no benchmark Iris}\\[6pt]
+Igor Bispo\\[2pt]
+{\small Seminário de PGENE601 / PPGINF554, Verificação e Síntese Automática de Sistemas\\ Relatório parcial, 18 de outubro de 2026}
+\end{center}
+\vspace{4pt}
+
+\begin{quote}\small\singlespacing
+\textbf{Resumo.} Este relatório descreve a execução do CEG4N, técnica de quantização de redes neurais guiada por contraexemplos, a partir do artefato de código publicado pelos autores, em uma máquina Fedora 44. O artefato não executava com o verificador ESBMC por falta do conversor \code{onnx2c} e por duas incompatibilidades com o ESBMC 8.5.0, ambas contornadas sem alterar o código dos autores. Com os ajustes, o CEG4N concluiu com saída 0 no menor benchmark fornecido (Iris, rede 4--3--3--3): em 15{,}97~s com uma propriedade (bits $[2,2,2]$) e em 62{,}96~s com três propriedades (bits $[5,5,5]$), com o ESBMC respondendo \code{VERIFICATION SUCCESSFUL} em todas. Trata-se de um teste de funcionamento do fluxo; os resultados do artigo não foram reproduzidos.
+\end{quote}
+
+\section{Contexto}
+O CEG4N (Matos Jr.\ et al., 2024) busca o menor número de bits por camada para quantizar uma rede neural e usa um verificador de equivalência para checar se a rede quantizada se comporta como a original. Quando o verificador encontra um contraexemplo, este retorna à busca, que é refeita. O artigo indica como artefato o depósito Zenodo 7126601; usei a versão v2 (29/09/2022), cujo arquivo \code{ceg4n-experiments.zip} tem o SHA256 abaixo.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+5ae00031f93139285578c9f227fa637036068ac161a3aa5007933baba2749306
+\end{lstlisting}
+\noindent O ZIP não traz histórico Git, e o código é identificado por esse SHA256. O artefato oferece dois verificadores, NNEquiv e ESBMC; o foco aqui é o ESBMC.
+
+A Figura~\ref{fig:fluxo} resume as etapas observadas no log de uma execução com ESBMC. A propriedade verificada é a preservação da classe de maior saída (\emph{top-1}) para todas as entradas a distância no máximo 0{,}01 de uma amostra fornecida. O \code{onnx2c} traduz as duas redes para C, e o ESBMC verifica por \emph{bounded model checking} a asserção de que as duas previsões coincidem. O benchmark \code{iris_3x2} do artefato é um perceptron com camadas de 4, 3, 3 e 3 neurônios e ativação ReLU.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,
+  b/.style={draw,minimum height=10mm,text width=26mm,align=center,inner sep=2pt},
+  a/.style={-{Latex[length=2mm]}}]
+\node[b] (n1) {rede ONNX original};
+\node[b,right=8mm of n1] (n2) {busca NSGA-II (bits por camada)};
+\node[b,right=8mm of n2] (n3) {quantização e exportação ONNX};
+\node[b,below=16mm of n3] (n4) {\code{onnx2c}: C e asserção};
+\node[b,left=8mm of n4] (n5) {ESBMC 8.5.0};
+\node[b,left=8mm of n5] (n6) {bits finais};
+\draw[a] (n1)--(n2);
+\draw[a] (n2)--(n3);
+\draw[a] (n3)--(n4);
+\draw[a] (n4)--(n5);
+\draw[a] (n5)--(n6);
+\draw[a,dashed] (n5.north) -- node[pos=0.5,left,font=\footnotesize]{contraexemplo} (n2.south);
+\end{tikzpicture}
+\caption{Etapas do CEG4N observadas com o verificador ESBMC. A seta de ``ESBMC'' para ``bits finais'' corresponde ao veredito \code{VERIFICATION SUCCESSFUL}; o caminho tracejado (contraexemplo e nova busca) não foi percorrido nas execuções relatadas.}
+\label{fig:fluxo}
+\end{figure}
+
+\section{Ambiente}
+O trabalho foi feito sem \code{sudo} e sem instalar pacotes no sistema: o interpretador Python, as bibliotecas e as ferramentas compiladas ficam em diretórios locais ao projeto. A Tabela~\ref{tab:amb} lista as versões observadas. As bibliotecas seguem as versões fixadas no \code{poetry.lock} do artefato, com as variantes de CPU do PyTorch; o procedimento completo está no Apêndice~A.
+
+\begin{table}[t]
+\centering\small
+\caption{Ambiente de execução.}\label{tab:amb}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Sistema & Fedora Linux 44, x86\_64, 7{,}4~GiB de RAM, 12 \emph{threads}\\
+Python & CPython 3.9.25 (ambiente virtual criado com \code{uv} 0.13.1)\\
+Bibliotecas & PyTorch 1.11.0+cpu, ONNX 1.12.0, ONNX Runtime 1.12.1, NumPy 1.23.2\\
+Verificador & ESBMC 8.5.0, solver Bitwuzla 0.9.0 (padrão do ESBMC)\\
+Conversor & \code{onnx2c} commit \code{271d0e5}, compilado com Protobuf 21.12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Colocando a via ESBMC em funcionamento}
+O artefato foi escrito para uma versão mais antiga do ESBMC, e três obstáculos apareceram em sequência. Cada um foi reproduzido isoladamente.
+
+O primeiro foi a ausência do \code{onnx2c}, chamado pelo CEG4N para gerar o C a partir do ONNX; a execução terminou em 9{,}1~s com \code{FileNotFoundError: 'onnx2c'}. O conversor não está no ZIP, e também não havia \code{protoc} na máquina. Compilei o Protobuf 21.12 e o \code{onnx2c} a partir do código-fonte, sem privilégios (Apêndice~B), e coloquei o resultado no \code{PATH} do processo.
+
+O segundo obstáculo veio do próprio ESBMC. O comando fornecido pelos autores usa \code{--interval-analysis --fixedbv}, e essa combinação encerra o ESBMC 8.5.0 com a mensagem abaixo, após 4{,}3~s. Executados à mão sobre o mesmo C, \code{--interval-analysis} sozinho e com \code{--floatbv} deram \code{VERIFICATION SUCCESSFUL} em cerca de 14~s. Removi apenas \code{--fixedbv}. Como consequência, os números em ponto flutuante são codificados de modo diferente do descrito no artigo, o que deve ser levado em conta em qualquer comparação futura.
+\begin{lstlisting}
+ERROR: uncaught exception [16irep2_cast_error]: irep2: to_floatbv_type()
+called on type whose type_id is fixedbv (target floatbv)
+\end{lstlisting}
+
+O terceiro foi o tratamento de saída. O ESBMC 8.5.0 escreve o relatório completo, inclusive o veredito, em \emph{stderr}, e o CEG4N considera erro qualquer conteúdo nesse canal (\code{ceg4n/verifier/esbmc.py}, método \code{_has_errors}). A execução falhou em 17{,}4~s com \code{RuntimeError: Verification failed with errors}, apesar de o relatório dizer \code{VERIFICATION SUCCESSFUL}. Acrescentei \code{2>&1} ao comando, de modo que o relatório siga para a saída padrão, onde o código dos autores procura o veredito.
+
+As duas últimas mudanças são feitas em memória, antes de chamar a API do CEG4N, substituindo o gabarito do comando (Apêndice~C). Nenhum arquivo do artefato foi modificado; isso foi conferido comparando seus checksums com os do ZIP original.
+
+\section{Execuções}
+As execuções usam a API nativa do CEG4N com o objetivo \code{single}, estratégia \code{DONT}, otimizador NSGA-II e semente 7777 (Apêndice~D). A interface de linha de comando do artefato fixa o objetivo \code{gpfq} e não foi usada. Cada execução foi lançada em uma janela real do Konsole, com a saída transmitida ao vivo, e as figuras abaixo são capturas dessa janela feitas com o Spectacle, sem edição além do recorte da janela. A rolagem do terminal oculta o início da saída nas Figuras~\ref{fig:um} e~\ref{fig:tres}. A linha \code{STATUS} é escrita pelo \emph{script} que lança o processo e mede sua duração; ela não vem do CEG4N.
+
+\shot{figuras/fig-esbmc1.jpg}{Execução com a propriedade \code{1.01}. O CEG4N converge para $[2,2,2]$ sem contraexemplos; duração de 15{,}967~s e saída 0.}{fig:um}
+\shot{figuras/fig-esbmc3.jpg}{Execução com as propriedades \code{1.01}, \code{2.01} e \code{3.01}. Os bits encontrados são $[5,5,5]$; duração de 62{,}963~s e saída 0.}{fig:tres}
+\shot{figuras/fig-verdict.jpg}{Arquivos produzidos pela execução da Figura~\ref{fig:tres}, lidos em outra janela do Konsole: veredito do ESBMC nas três propriedades e a asserção de equivalência no C gerado pelo \code{onnx2c}.}{fig:verdict}
+
+A Tabela~\ref{tab:exec} reúne todas as tentativas, incluindo as que falharam. As duas primeiras linhas usam o outro verificador do artefato, o NNEquiv, e foram feitas antes das demais; a falha com três propriedades é uma mensagem do GLPK (\code{glp_exact: problem has no rows/columns}; \code{glp_simplex returned nonzero status (5)}), ainda não diagnosticada. Nenhuma tentativa foi interrompida pelo limite externo de tempo (180~s para o NNEquiv, 900~s para o ESBMC).
+
+\begin{table}[t]
+\centering\small
+\caption{Tentativas com a rede \code{iris_3x2}.}\label{tab:exec}
+\begin{tabular}{@{}llrcl@{}}
+\toprule
+Verificador & Configuração & Duração (s) & Saída & Resultado\\
+\midrule
+NNEquiv & 1 propriedade & 3{,}43 & 0 & concluída, $[2,2,2]$\\
+NNEquiv & 3 propriedades & 1{,}87 & 1 & falha do GLPK\\
+ESBMC & sem \code{onnx2c} & 9{,}10 & 1 & \code{FileNotFoundError}\\
+ESBMC & com \code{onnx2c}, 1 prop. & 4{,}34 & 1 & \code{irep2_cast_error}\\
+ESBMC & sem \code{--fixedbv}, 1 prop. & 17{,}44 & 1 & \emph{stderr} tratado como erro\\
+ESBMC & ajustes completos, 1 prop. & 15{,}97 & 0 & concluída, $[2,2,2]$\\
+ESBMC & ajustes completos, 3 prop. & 62{,}96 & 0 & concluída, $[5,5,5]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O tempo de decisão do solver, informado pelo ESBMC, foi 23{,}5~s, 23{,}3~s e 12{,}6~s para as propriedades \code{1.01}, \code{2.01} e \code{3.01} na execução de três propriedades, e 13{,}1~s na execução de uma. Os tempos vêm de uma única execução em uma máquina de uso geral e servem apenas como registro.
+
+\section{Discussão e limitações}
+Os resultados com uma e com três propriedades não devem ser comparados entre si, já que o conjunto de propriedades altera as restrições da busca: com uma região apenas, bastaram 2 bits por camada, e com as três o otimizador chegou a 5 bits. A acurácia no conjunto de teste de Iris, registrada pelo código como medida auxiliar, foi de 93{,}33\% para a rede original e para a quantizada com 5 bits (perda de 0{,}275 e 0{,}294), e de 63{,}33\% para a quantizada com 2 bits (perda de 0{,}431). A verificação formal vale apenas para as regiões de raio 0{,}01 em torno das amostras fornecidas; a acurácia é uma estatística de amostra e não prova nada sobre as regiões.
+
+Há limitações a registrar. A rede é muito pequena e foi usada uma única semente, sem repetições. Nenhum contraexemplo foi encontrado, de modo que o ramo de refinamento do algoritmo não foi exercitado. O ESBMC usado é mais novo que o do artefato e o tratamento de ponto flutuante difere (Seção~4). O depósito do Zenodo é de 2022 e antecede a versão publicada em 2024, e não presumo correspondência com as extensões posteriores. O erro do GLPK na tentativa de três propriedades com o NNEquiv segue sem diagnóstico.
+
+\section{Próximos passos}
+Pretendo (i) aumentar o raio das regiões, por exemplo para 0{,}1, para obter contraexemplos reais do ESBMC e exercitar o refinamento; (ii) repetir com outras sementes e comparar ESBMC e NNEquiv na mesma configuração; (iii) executar a interface de linha de comando original, com objetivo \code{gpfq}, e confrontar o resultado com a tabela de Iris do artigo; (iv) investigar o erro do GLPK.
+
+\appendix
+\section{Instalação do ambiente}
+Com o \code{uv} disponível, o ambiente foi criado em diretórios locais:
+\begin{lstlisting}
+uv python install --no-bin 3.9.25
+uv venv --python 3.9.25 .venv
+curl -LO "https://zenodo.org/records/7126601/files/ceg4n-experiments.zip"
+unzip ceg4n-experiments.zip
+uv pip install --python .venv/bin/python \
+  --extra-index-url https://download.pytorch.org/whl/cpu \
+  torch==1.11.0+cpu torchvision==0.12.0+cpu numpy==1.23.2 scipy==1.9.0 \
+  onnx==1.12.0 onnxruntime==1.12.1 protobuf==3.20.1 scikit-learn==1.1.2 \
+  skl2onnx==1.12 swiglpk==5.0.5 Platypus-Opt==1.0.4 onnx2torch==1.4.1 \
+  onnx2pytorch==0.4.1 pandas==1.4.4 psutil==5.9.2  # e demais itens do poetry.lock
+\end{lstlisting}
+No Fedora 44, o PyTorch (\code{libtorch_cpu.so}) e o ONNX Runtime (\code{onnxruntime_pybind11_state*.so}) falham ao carregar porque seus cabeçalhos \code{PT_GNU_STACK} pedem pilha executável. Zerei o bit de execução do campo \code{p_flags} desse cabeçalho (de 7 para 6, isto é, de RWX para RW) apenas nessas duas bibliotecas, dentro do ambiente virtual, com um pequeno \emph{script} Python que reescreve os quatro bytes desse campo; o efeito é o mesmo de \code{patchelf --clear-execstack}. A política do sistema não foi alterada, e reinstalar as \emph{wheels} desfaz o ajuste.
+
+\section{Compilação do onnx2c}
+\begin{lstlisting}
+git clone --branch v21.12 --depth 1 https://github.com/protocolbuffers/protobuf
+cmake -S protobuf -B protobuf/build -DCMAKE_BUILD_TYPE=Release \
+  -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+  -DCMAKE_INSTALL_PREFIX=$PWD/prefix
+cmake --build protobuf/build -j && cmake --install protobuf/build
+git clone --recurse-submodules https://github.com/kraiskil/onnx2c
+git -C onnx2c checkout 271d0e5
+export PATH=$PWD/prefix/bin:$PATH      # o build precisa do protoc
+cmake -S onnx2c -B onnx2c/build -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_PREFIX_PATH=$PWD/prefix -DProtobuf_ROOT=$PWD/prefix
+cmake --build onnx2c/build --target onnx2c -j
+\end{lstlisting}
+O binário resultante, \code{onnx2c/build/onnx2c}, deve estar no \code{PATH} do processo que executa o CEG4N.
+
+\section{Ajustes no comando do ESBMC}
+Executados antes da chamada a \code{run}, no mesmo processo Python, sem editar o artefato:
+\begin{lstlisting}[language=Python]
+import ceg4n.verifier.esbmc as esbmc_mod
+# ESBMC 8.5.0 aborta com '--interval-analysis --fixedbv' e escreve o
+# relatorio em stderr, que o CEG4N trata como erro.
+esbmc_mod.CMD_TEMPLATE = esbmc_mod.CMD_TEMPLATE.replace(' --fixedbv', '') + ' 2>&1'
+\end{lstlisting}
+
+\section{Chamada à API do CEG4N}
+A interface de linha de comando do artefato fixa o objetivo \code{gpfq}; a chamada abaixo usa a API com o objetivo \code{single}. Para restringir a execução à propriedade \code{1.01}, substituí o provedor de propriedades por um filtro.
+\begin{lstlisting}[language=Python]
+from ceg4n.constants import set_seed
+from ceg4n.ceg4n import EquivalenceType, ExperimentInstance, run
+from ceg4n.optimizer import OptimizationType
+from ceg4n.verifier.base import VerifierType
+import ceg4n.ceg4n as core
+
+set_seed(7777)
+provider = core.properties_provider             # somente na execucao de 1 propriedade
+core.properties_provider = lambda b: [p for p in provider(b) if p["id"] == "1.01"]
+
+config = ExperimentInstance(
+    optimizer=OptimizationType("NSGAII"), verifier=VerifierType("ESBMC"),
+    equivalence=EquivalenceType("TOP"), benchmark="iris_3x2",
+    strategy="DONT", objective="single", size=0.01)
+run(config)
+\end{lstlisting}
+Os caminhos de saída do artefato (\code{OUTPUT_FOLDER}, \code{ABSTRACTIONS_PATH}, \code{ESBMC_ABSTRACTIONS_PATH} e similares, em \code{ceg4n.constants}) foram redirecionados para um diretório de trabalho por execução, antes da importação de \code{ceg4n.ceg4n}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ceg4n} J.\ B.\ P.\ Matos Jr., I.\ Bessa, E.\ Manino, X.\ Song, L.\ C.\ Cordeiro. Counterexample Guided Neural Network Quantization Refinement. \emph{IEEE TCAD}, 43(4):1121--1134, 2024. doi:10.1109/TCAD.2023.3335313.
+\bibitem{zenodo} Artefato do CEG4N. Zenodo, registro 7126601, v2. \url{https://zenodo.org/records/7126601}
+\bibitem{onnx2c} onnx2c. \url{https://github.com/kraiskil/onnx2c}
+\bibitem{esbmc} ESBMC. \url{https://github.com/esbmc/esbmc}
+\end{thebibliography}
+\end{document}

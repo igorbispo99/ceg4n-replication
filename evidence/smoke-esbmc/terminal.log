@@ -1,0 +1,25 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n.py --benchmark iris_3x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.01
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/launch_ceg4n.py", line 5, in <module>
+    runpy.run_module('ceg4n', run_name='__main__')
+  File "<PROJECT_ROOT>/.runtime/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/runpy.py", line 228, in run_module
+    return _run_code(code, {}, init_globals, run_name, mod_spec)
+  File "<PROJECT_ROOT>/.runtime/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/__main__.py", line 5, in <module>
+    from ceg4n.ceg4n import EquivalenceType, ExperimentInstance, run
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 4, in <module>
+    from ceg4n.verifier.base import (
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/base.py", line 10, in <module>
+    from ceg4n.nn import ModelParams, model_provider, original_model_provider, quantized_model_provider
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/nn.py", line 7, in <module>
+    import onnxruntime
+  File "<PROJECT_ROOT>/.venv/lib/python3.9/site-packages/onnxruntime/__init__.py", line 55, in <module>
+    raise import_capi_exception
+  File "<PROJECT_ROOT>/.venv/lib/python3.9/site-packages/onnxruntime/__init__.py", line 23, in <module>
+    from onnxruntime.capi._pybind_state import (
+  File "<PROJECT_ROOT>/.venv/lib/python3.9/site-packages/onnxruntime/capi/_pybind_state.py", line 32, in <module>
+    from .onnxruntime_pybind11_state import *  # noqa
+ImportError: <PROJECT_ROOT>/.venv/lib/python3.9/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-39-x86_64-linux-gnu.so: cannot enable executable stack as shared object requires: Invalid argument
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n.py", "--benchmark", "iris_3x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.01"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "seed": 7777, "benchmark": "iris_3x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.01, "properties": 3, "external_timeout_seconds": 180, "started_utc": "2026-10-18T20:45:49.106863+00:00", "status": "falha", "exit_code": 1, "process_return_code": 1, "duration_seconds": 1.721, "ended_utc": "2026-10-18T20:45:50.828269+00:00"}

@@ -1,0 +1,11 @@
+{
+ "model": "iris_10x2",
+ "r": 0.01,
+ "bits": [
+  3,
+  3,
+  2
+ ],
+ "origem": "artigo",
+ "case": "iris_10x2-r001-b3_3_2"
+}

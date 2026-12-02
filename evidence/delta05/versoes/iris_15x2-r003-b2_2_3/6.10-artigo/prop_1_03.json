@@ -1,0 +1,13 @@
+{
+ "case": "iris_15x2-r003-b2_2_3",
+ "config": "6.10-artigo",
+ "version": "6.10",
+ "harness": "main_1_03.c",
+ "command": "<PROJECT_ROOT>/.tools/esbmc-6.10/bin/esbmc main_1_03.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --interval-analysis --fixedbv -I<PROJECT_ROOT>/runs/d05-versoes/harness/iris_15x2-r003-b2_2_3",
+ "returncode": 0,
+ "timed_out": false,
+ "wall_s": 132.281,
+ "time_s": 132.22,
+ "max_rss_kb": 397376,
+ "cpu": null
+}

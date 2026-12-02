@@ -1,0 +1,13 @@
+solver	encoding	rc	seconds	maxrss_kb	verdict
+boolector	fixedbv	0	6.52	166740	VERIFICATION SUCCESSFUL
+z3	fixedbv	0	18.48	192136	VERIFICATION SUCCESSFUL
+yices	fixedbv	134	0.11	28096	ERROR: The
+cvc5	fixedbv	137	34.55	3644268	none
+mathsat	fixedbv	134	0.09	28032	ERROR: The
+bitwuzla	fixedbv	137	33.67	3636968	none
+boolector	floatbv	0	312.66	551744	VERIFICATION SUCCESSFUL
+z3	floatbv	137	17.09	3640936	none
+yices	floatbv	134	0.08	28096	ERROR: The
+cvc5	floatbv	0	55.65	979896	VERIFICATION SUCCESSFUL
+mathsat	floatbv	134	0.09	28120	ERROR: The
+bitwuzla	floatbv	137	36.95	3637636	none

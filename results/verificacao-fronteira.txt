@@ -1,0 +1,37 @@
+== 1. Quantizador reimplementado contra as redes exportadas pelo CEG4N ==
+t1-esbmc-iris_4x2-r005       bits [11, 14, 14]: max |diferença| = 0.0
+t1-nnequiv-iris_4x2-r005     bits [3, 3, 3]: max |diferença| = 0.0
+t1-esbmc-iris_10x2-r005      bits [12, 12, 12]: max |diferença| = 0.0
+t1-nnequiv-iris_10x2-r005    bits [3, 2, 4]: max |diferença| = 0.0
+t1-nnequiv-iris_15x2-r005    bits [2, 2, 3]: max |diferença| = 0.0
+forward numpy x ONNX Runtime (rede original): 0.0
+
+== 2. Classes da rede original em cada caixa (200 mil amostras; 1 milhão na 2.05) ==
+iris_4x2 1.01 c0:100.0000% | 2.01 c1:100.0000% | 3.01 c2:100.0000% | 1.03 c0:100.0000% | 2.03 c1:100.0000% | 3.03 c2:100.0000% | 1.05 c0:100.0000% | 2.05 c1:98.2771%/c2:1.7229% | 3.05 c2:100.0000%
+iris_10x2 1.01 c0:100.0000% | 2.01 c1:100.0000% | 3.01 c2:100.0000% | 1.03 c0:100.0000% | 2.03 c1:100.0000% | 3.03 c2:100.0000% | 1.05 c0:100.0000% | 2.05 c1:99.8585%/c2:0.1415% | 3.05 c2:100.0000%
+iris_15x2 1.01 c0:100.0000% | 2.01 c1:100.0000% | 3.01 c2:100.0000% | 1.03 c0:100.0000% | 2.03 c1:100.0000% | 3.03 c2:100.0000% | 1.05 c0:100.0000% | 2.05 c1:98.2547%/c2:1.7453% | 3.05 c2:100.0000%
+
+== 3. Sucessos do artigo com r = 0,05 (caixa 2.05) ==
+iris_4x2 ESBMC   [12, 10, 10]: discordância em 0.00104% da caixa (208/20000000); testemunha [0.7422644 0.3395022 0.6640898 0.5891986] dentro da caixa: True
+   exato: original c2 (margem 1.02e-04), quantizada c1 (margem 1.03e-04); ONNX Runtime: c2 / c1
+iris_4x2 NNEQUIV [4, 2, 3]: discordância em 13.53475% da caixa (270695/2000000); testemunha [0.6444476 0.2833333 0.6940678 0.5678718] dentro da caixa: True
+   exato: original c1 (margem 2.96e-01), quantizada c2 (margem 2.96e-01); ONNX Runtime: c1 / c2
+iris_10x2 ESBMC   [8, 7, 9]: discordância em 0.00089% da caixa (179/20000000); testemunha [0.7386245 0.2833333 0.6940053 0.5758397] dentro da caixa: True
+   exato: original c1 (margem 8.87e-04), quantizada c2 (margem 8.84e-04); ONNX Runtime: c1 / c2
+iris_10x2 NNEQUIV [3, 2, 4]: discordância em 34.34395% da caixa (686879/2000000); testemunha [0.6444446 0.2833333 0.6940674 0.5526544] dentro da caixa: True
+   exato: original c1 (margem 7.99e-01), quantizada c2 (margem 7.99e-01); ONNX Runtime: c1 / c2
+iris_15x2 NNEQUIV [2, 2, 3]: discordância em 1.72470% da caixa (34494/2000000); testemunha [0.6444444 0.2945081 0.6940677 0.5916666] dentro da caixa: True
+   exato: original c2 (margem 2.94e-01), quantizada c1 (margem 2.94e-01); ONNX Runtime: c2 / c1
+iris_4x2 [3, 3, 3] (esta reprodução): discordância em 1.63095% da caixa (32619/2000000)
+iris_4x2 [11, 14, 14] (esta reprodução): discordância em 0.00120% da caixa (240/20000000)
+
+== 4. Contraexemplos descartados como espúrios (execuções S* do delta 03) ==
+t1-esbmc-iris_4x2-r005 bits [11, 14, 14]: x* = [0.6969147 0.2833557 0.6716156 0.5777435]
+   original exata ['-5.9897117', '3.8306903', '3.8307797'] -> c2, top-1 - top-2 = 8.94e-05; ONNX Runtime [-5.989712   3.8306904  3.8307805] -> c2; quantizada exata -> c2; x* é contraexemplo exato: False
+   contraexemplo exato mais próximo de x*: distância L-infinito 2.38e-06
+t1-nnequiv-iris_10x2-r005 bits [3, 2, 4]: x* = [0.6718296 0.3059322 0.6940678 0.5916667]
+   original exata ['-5.5878779', '2.8978081', '2.8978080'] -> c1, top-1 - top-2 = 1.22e-07; ONNX Runtime [-5.587878  2.897808  2.897808] -> c1; quantizada exata -> c2; x* é contraexemplo exato: True
+   contraexemplo exato mais próximo de x*: distância L-infinito 0.00e+00
+t1-nnequiv-iris_15x2-r005 bits [2, 2, 3]: x* = [0.6444444 0.3273803 0.6940678 0.5916667]
+   original exata ['-7.4121302', '1.8929741', '1.8929738'] -> c1, top-1 - top-2 = 3.00e-07; ONNX Runtime [-7.4121304  1.892974   1.8929739] -> c1; quantizada exata -> c1; x* é contraexemplo exato: False
+   contraexemplo exato mais próximo de x*: distância L-infinito 5.96e-08

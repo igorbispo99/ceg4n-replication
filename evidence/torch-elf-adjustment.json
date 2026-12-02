@@ -1,0 +1,12 @@
+{
+  "file": ".venv/lib/python3.9/site-packages/torch/lib/libtorch_cpu.so",
+  "sha256_before": "c7e2868a34542b90cb7c3c60f763e1122913dee3da84c87bea77623487d5b419",
+  "sha256_after": "581fd277c93c1036d6863ebfaae8d7772f947a59117a47bedb857a263d2ed261",
+  "changes": [
+    {
+      "program_header": 2,
+      "flags_before": 7,
+      "flags_after": 6
+    }
+  ]
+}

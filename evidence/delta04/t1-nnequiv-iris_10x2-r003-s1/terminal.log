@@ -1,0 +1,68 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_10x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.03 --objective weighted --esbmc-encoding floatbv --search nsgaii --seed 1
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_10x2', strategy='DONT', objective='weighted', size=0.03)
+Busca nsgaii: [2, 3, 2] em 4.551 s, 3 pontos
+
+Bits found: [2, 3, 2]
+
+[iris_10x2]:
+Verifying property: 1.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 4 | Total: 4 | Total Zonos Considered: 4 | Expected 4 (100.0%)
+[iris_10x2]:
+Verifying property: 2.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 4 | Total: 4 | Total Zonos Considered: 4 | Expected 4 (100.0%)
+[NEQUIV] 2
+
+[-4.28976441  3.26875749  1.34644465]
+[-4.31738251  1.55406439  1.59274589]
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 6 | Total: 6 | Total Zonos Considered: 6 | Expected 4 (150.0%)
+[Valid counterexample]: Label: [[-4.364691257476807, 3.269987106323242, 1.4223060607910156]], Sanity Check: (1, 2)
+
+
+[iris_10x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [3, 2, 4] em 4.592 s, 4 pontos
+
+Bits found: [3, 2, 4]
+
+[iris_10x2]:
+Verifying property: 1.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 6 | Total: 6 | Total Zonos Considered: 6 | Expected 4 (150.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 9 | Total: 9 | Total Zonos Considered: 9 | Expected 3 (300.0%)
+[iris_10x2]:
+Verifying property: 2.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 9 | Total: 9 | Total Zonos Considered: 9 | Expected 3 (300.0%)
+[NEQUIV] 2
+
+[-5.16622751  3.04890836  2.3723482 ]
+[-5.69836974  2.99020052  3.77432649]
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 10 | Total: 10 | Total Zonos Considered: 10 | Expected 3 (333.33333333333337%)
+[Valid counterexample]: Label: [[-4.364691257476807, 3.269987106323242, 1.4223060607910156]], Sanity Check: (1, 2)
+
+
+[iris_10x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [2, 3, 4] em 4.593 s, 5 pontos
+
+Bits found: [2, 3, 4]
+
+[iris_10x2]:
+Verifying property: 1.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 10 | Total: 10 | Total Zonos Considered: 10 | Expected 3 (333.33333333333337%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 14 | Total: 14 | Total Zonos Considered: 14 | Expected 3 (466.6666666666667%)
+[iris_10x2]:
+Verifying property: 2.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 14 | Total: 14 | Total Zonos Considered: 14 | Expected 3 (466.6666666666667%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 17 | Total: 17 | Total Zonos Considered: 17 | Expected 3 (566.6666666666667%)
+[iris_10x2]:
+Verifying property: 3.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 17 | Total: 17 | Total Zonos Considered: 17 | Expected 3 (566.6666666666667%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 23 | Total: 23 | Total Zonos Considered: 23 | Expected 3 (766.6666666666667%)
+[iris_10x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [2, 3, 4]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_10x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.03", "--objective", "weighted", "--esbmc-encoding", "floatbv", "--search", "nsgaii", "--seed", "1"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "nsgaii", "seed": 1, "benchmark": "iris_10x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.03, "property_id": null, "esbmc_encoding": "floatbv", "esbmc_solver": "bitwuzla (padrão)", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:18:09.437194+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 15.472, "ended_utc": "2026-11-02T22:18:24.907174+00:00"}

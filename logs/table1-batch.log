@@ -1,0 +1,21 @@
+[ESBMC] t1-esbmc-iris_4x2-r001: iniciando
+[NNEQUIV] t1-nnequiv-iris_4x2-r001: iniciando
+[NNEQUIV] t1-nnequiv-iris_4x2-r001: saída 0
+[NNEQUIV] t1-nnequiv-iris_4x2-r003: iniciando
+[NNEQUIV] t1-nnequiv-iris_4x2-r003: saída 0
+[NNEQUIV] t1-nnequiv-iris_4x2-r005: iniciando
+[NNEQUIV] t1-nnequiv-iris_4x2-r005: saída 0
+[NNEQUIV] t1-nnequiv-iris_10x2-r001: iniciando
+[NNEQUIV] t1-nnequiv-iris_10x2-r001: saída 0
+[NNEQUIV] t1-nnequiv-iris_10x2-r003: iniciando
+[NNEQUIV] t1-nnequiv-iris_10x2-r003: saída 0
+[NNEQUIV] t1-nnequiv-iris_10x2-r005: iniciando
+[NNEQUIV] t1-nnequiv-iris_10x2-r005: saída 0
+[NNEQUIV] t1-nnequiv-iris_15x2-r001: iniciando
+[NNEQUIV] t1-nnequiv-iris_15x2-r001: saída 0
+[NNEQUIV] t1-nnequiv-iris_15x2-r003: iniciando
+[NNEQUIV] t1-nnequiv-iris_15x2-r003: saída 0
+[NNEQUIV] t1-nnequiv-iris_15x2-r005: iniciando
+[NNEQUIV] t1-nnequiv-iris_15x2-r005: saída 0
+[ESBMC] t1-esbmc-iris_4x2-r001: saída 1
+[ESBMC] t1-esbmc-iris_4x2-r003: iniciando

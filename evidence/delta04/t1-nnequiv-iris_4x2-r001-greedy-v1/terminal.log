@@ -1,0 +1,26 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.01 --objective weighted --esbmc-encoding floatbv --search greedy --seed 7777
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.01)
+Busca greedy: [4, 2, 3] em 0.023 s, 3 pontos, 10 avaliações
+
+Bits found: [4, 2, 3]
+
+[iris_4x2]:
+Verifying property: 1.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 1 | Total: 1 | Total Zonos Considered: 1 | Expected 1 (100.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 1 | Total: 1 | Total Zonos Considered: 1 | Expected 1 (100.0%)
+[iris_4x2]:
+Verifying property: 2.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 2 | Total: 2 | Total Zonos Considered: 2 | Expected 1 (200.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 2 | Total: 2 | Total Zonos Considered: 2 | Expected 1 (200.0%)
+[iris_4x2]:
+Verifying property: 3.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 3 | Total: 3 | Total Zonos Considered: 3 | Expected 1 (300.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 3 | Total: 3 | Total Zonos Considered: 3 | Expected 1 (300.0%)
+[iris_4x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [4, 2, 3]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_4x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.01", "--objective", "weighted", "--esbmc-encoding", "floatbv", "--search", "greedy", "--seed", "7777"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "greedy", "seed": 7777, "benchmark": "iris_4x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.01, "property_id": null, "esbmc_encoding": "floatbv", "esbmc_solver": "bitwuzla (padrão)", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:16:07.800412+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 1.371, "ended_utc": "2026-11-02T22:16:09.171040+00:00"}

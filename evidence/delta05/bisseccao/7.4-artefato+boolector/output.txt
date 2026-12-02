@@ -1,0 +1,18 @@
+ESBMC version 7.4.0 64-bit x86_64 linux
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing main_1_01.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.133s
+GOTO program processing time: 0.013s
+Starting Bounded Model Checking
+Symex completed in: 0.244s (829 assignments)
+Slicing time: 0.003s (removed 355 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (474 assignments)
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.014s
+Solving with solver Boolector 3.2.2
+Runtime decision procedure: 6.510s
+BMC program time: 6.771s
+
+VERIFICATION SUCCESSFUL

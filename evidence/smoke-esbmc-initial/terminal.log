@@ -1,0 +1,11 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n.py --benchmark iris_3x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.01
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/launch_ceg4n.py", line 3, in <module>
+    from ceg4n.constants import set_seed
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/constants.py", line 5, in <module>
+    import torch
+  File "<PROJECT_ROOT>/.venv/lib/python3.9/site-packages/torch/__init__.py", line 199, in <module>
+    from torch._C import *  # noqa: F403
+ImportError: libtorch_cpu.so: cannot enable executable stack as shared object requires: Invalid argument
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n.py", "--benchmark", "iris_3x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.01"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "seed": 7777, "benchmark": "iris_3x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.01, "properties": 3, "external_timeout_seconds": 180, "started_utc": "2026-10-18T20:45:19.766738+00:00", "status": "falha", "exit_code": 1, "process_return_code": 1, "duration_seconds": 0.517, "ended_utc": "2026-10-18T20:45:20.283874+00:00"}

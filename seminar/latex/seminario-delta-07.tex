@@ -1,0 +1,231 @@
+% Apresentação do delta 07 no template do exemplo da disciplina (tema Berkeley do Beamer, cores padrão, 4:3).
+% Compilar com XeLaTeX:
+%   bash scripts/build_latex.sh seminario-delta-07.tex     (no macOS: TECTONIC_BIN=$PWD/.tools/bin/tectonic-mac)
+\documentclass[11pt]{beamer}
+\usetheme{Berkeley}
+\usepackage{fontspec}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{}
+\usepackage{amsmath,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=3000 \emergencystretch=2em
+
+% cores: o azul é o "structure" padrão do Beamer; vermelho e verde só para espúrio/genuíno
+\definecolor{bblue}{RGB}{51,51,179}
+\definecolor{bred}{RGB}{178,34,34}
+\definecolor{bgreen}{RGB}{30,120,60}
+\newcommand{\bad}[1]{\textcolor{bred}{\textbf{#1}}}
+\newcommand{\good}[1]{\textcolor{bgreen}{\textbf{#1}}}
+
+\title[CEG4N:\\ delta 07]{CEG4N: o ESBMC 8.7 e a busca em todas as testemunhas}
+\subtitle{Delta 07}
+\author{Igor Bispo}
+\institute{PGENE601/PPGINF554\\Universidade Federal do Amazonas}
+\date{21 de novembro de 2026}
+\hypersetup{pdftitle={CEG4N: o ESBMC 8.7 e a busca em todas as testemunhas (delta 07)},pdfauthor={Igor Bispo}}
+
+% geometria do esboço da caixa (mm)
+\tikzset{declare function={yb(\x)=11+0.22*\x+1.6*sin(7*\x); gg(\x)=min(2.6,max(0,0.12*(\x-14)));}}
+
+% estilos do quadro antes/depois (definidos aqui: '#' não pode aparecer no corpo de um quadro)
+\tikzset{
+  st/.style={draw=#1,fill=#1!7,line width=0.5pt,text width=41.6mm,minimum height=8.5mm,inner sep=1.2mm,align=left,anchor=north},
+  st/.default=bblue,
+  hd/.style={fill=#1,text=white,font=\scriptsize\bfseries,text width=44mm,minimum height=5mm,inner sep=0pt,align=center,anchor=north},
+  vd/.style={fill=#1,text=white,font=\footnotesize\bfseries,text width=44mm,minimum height=7mm,inner sep=0.8mm,align=center,anchor=north},
+  t/.style={font=\tiny\bfseries,text=gray!60!black}}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Roteiro}
+\tableofcontents
+\end{frame}
+
+% =====================================================================
+\section{O problema}
+\begin{frame}{Testemunhas espúrias}
+\small
+\begin{block}{Propriedade verificada em cada caixa $B$}
+\centering $\forall x \in B:\ \operatorname{top1}(f(x)) = \operatorname{top1}(\hat f(x))$\\[0.5mm]
+{\footnotesize $f$: rede original; $\hat f$: rede quantizada com os bits propostos}
+\end{block}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.50\textwidth}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\tiny]
+  \fill[gray!10] (0,0) rectangle (44,26);
+  \begin{scope}
+    \clip (0,0) rectangle (44,26);
+    \fill[bblue!12] (0,0) -- plot[smooth,domain=0:44,samples=45] (\x,{yb(\x)}) -- (44,0) -- cycle;
+    \fill[bgreen!45] plot[smooth,domain=0:44,samples=45] (\x,{yb(\x)}) -- plot[smooth,domain=44:0,samples=45] (\x,{yb(\x)+gg(\x)}) -- cycle;
+  \end{scope}
+  \draw[bblue,line width=0.7pt] plot[smooth,domain=0:44,samples=45] (\x,{yb(\x)});
+  \draw[bred,dashed,line width=0.6pt] plot[smooth,domain=0:44,samples=45] (\x,{yb(\x)+1.8});
+  \draw[gray!60] (0,0) rectangle (44,26);
+  \node[circle,fill=bred,inner sep=1.1pt] (s) at (12,{yb(12)+1.3}) {};
+  \node[circle,fill=bgreen,inner sep=1.1pt] (g) at (36,{yb(36)+1.0}) {};
+  \node[text=bred,align=center] (sl) at (9,22) {testemunha\\espúria};
+  \draw[->,>={Stealth[length=1.3mm]},bred] (sl) -- (s);
+  \node[text=bgreen,align=center] (gl) at (33,4.5) {contraexemplo\\genuíno};
+  \draw[->,>={Stealth[length=1.3mm]},bgreen] (gl) -- (g);
+  \node[anchor=north west,align=left,text width=46mm,inner sep=0pt] at (0,-1.5) {%
+    \textcolor{bblue}{\rule[0.5ex]{4mm}{0.7pt}} fronteira de $f$\\
+    \textcolor{bred}{- - -} fronteira de $\hat f$ no ESBMC (ponto fixo)\\
+    \textcolor{bgreen!70}{\rule[-0.2ex]{4mm}{1.4ex}} $f$ e $\hat f$ discordam (float32)};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\begin{itemize}
+\item O ESBMC calcula em \textbf{ponto fixo}; o CEG4N confere em \textbf{float32}.
+\item Perto da fronteira eles discordam: o ponto não é contraexemplo.
+\item \textbf{Artefato}: descarta o ponto e conta a propriedade como \textbf{provada}.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{alertblock}{Consequência}
+\footnotesize O sucesso após um ponto espúrio (\textbf{S*}) pode ser falso: os genuínos da caixa nunca são procurados.
+\end{alertblock}
+\end{frame}
+
+% =====================================================================
+\section{ESBMC 8.7}
+\begin{frame}{A correção da \emph{issue} \#10774}
+\footnotesize
+\begin{itemize}
+\item \texttt{irep2\_cast\_error} com \texttt{--interval-analysis --fixedbv}, relatado no delta 06.
+\item Fechada em 16/11 (PRs \#10780 e \#10779); o conserto está no \textbf{ESBMC 8.7} (20/11).
+\end{itemize}
+\vspace{1mm}
+\centering
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Comando original do artefato & 8.5.0 & 8.6.0 & 8.7.0\\
+\midrule
+\texttt{\#include <math.h>} e \texttt{main} vazio & \bad{aborta} & \bad{aborta} & \good{roda}\\
+\texttt{iris\_4x2}, $r=0{,}01$, prop.~1.01 & \bad{aborta} & \bad{aborta} & \good{SUCCESSFUL}\\
+\bottomrule
+\end{tabular}}
+
+\vspace{3mm}
+\raggedright
+\begin{block}{E o \texttt{--interval-analysis}?}
+Nas 3 redes, com e sem a opção: \textbf{mesmo resultado, mesmas testemunhas} (ponto a ponto) e mesmo tempo de ESBMC.\\[0.5mm]
+{\scriptsize \texttt{iris\_4x2} 117/117~s \quad \texttt{iris\_10x2} 3012/3011~s \quad \texttt{iris\_15x2} 6649/6649~s}
+\end{block}
+\end{frame}
+
+% =====================================================================
+\section{Antes e depois}
+\begin{frame}{Antes e depois: \texttt{iris\_10x2}, bits $[12,12,12]$}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize,>={Stealth[length=1.5mm]}]
+  % ---------------- antes ----------------
+  \node[hd=gray!70!black] at (22,0) {ANTES: 1 testemunha (artefato)};
+  \node[st] (a1) at (22,-6.5) {1.ª chamada ao ESBMC (\textbf{975~s}) devolve $x_1$};
+  \node[st=bred] (a2) at (22,-17) {$x_1$ é espúrio $\Rightarrow$ descartado; a 2.05 conta como \textbf{provada}};
+  \node[text width=40mm,align=center,text=gray,font=\tiny\itshape,anchor=north,inner sep=0.6mm] (a3) at (22,-30.5) {o resto da caixa\\nunca é examinado};
+  \node[st] (a5) at (22,-48.5) {a busca termina com sucesso em $[12,12,12]$};
+  \draw[->] (a1) -- (a2); \draw[->] (a2) -- (a3); \draw[->] (a3) -- (a5);
+  \node[vd=bred] (av) at (22,-59) {S*: sucesso falso\\[-0.3mm]{\tiny\mdseries os bits são refutados na 2.05}};
+  \draw[->] (a5) -- (av);
+  % ---------------- depois ----------------
+  \begin{scope}[shift={(47,0)}]
+  \node[hd=bblue] at (22,0) {DEPOIS: até 8 testemunhas};
+  \node[st] (d1) at (22,-6.5) {1.ª chamada ao ESBMC (\textbf{913~s}) devolve $x_1$};
+  \node[st=bred] (d2) at (22,-17) {$x_1$ é espúrio $\Rightarrow$ \textbf{exclui} a vizinhança de $x_1$ (raio $2^{-10}$)};
+  \node[st=bred] (d3) at (22,-27.5) {2.ª chamada (\textbf{332~s}) devolve $x_2$: espúrio $\Rightarrow$ exclui};
+  \node[st=bgreen] (d4) at (22,-38) {3.ª chamada (\textbf{203~s}) devolve $x_3$: as redes \textbf{discordam}};
+  \node[st] (d5) at (22,-48.5) {$x_3$ volta ao NSGA-II: nenhum bit atende};
+  \draw[->] (d1) -- (d2); \draw[->] (d2) -- (d3); \draw[->] (d3) -- (d4); \draw[->] (d4) -- (d5);
+  \node[vd=bgreen] (dv) at (22,-59) {QF: nenhum sucesso falso\\[-0.3mm]{\tiny\mdseries 3 chamadas, 1449~s}};
+  \draw[->] (d5) -- (dv);
+  \draw[->,bgreen,dashed,line width=0.7pt] (d2.east) to[out=0,in=0,looseness=1.15] node[pos=0.5,right,font=\tiny,text=bgreen,rotate=90,anchor=north,inner sep=0.8mm] {com busca} (d4.east);
+  \end{scope}
+  \node[anchor=north,text width=96mm,align=center,font=\tiny,text=gray!40!black] at (45.5,-68)
+    {\textcolor{bgreen}{\textbf{Com busca (w8b)}}: uma busca em float32 na vizinhança de $x_1$ acha um ponto genuíno em 0,0~s, sem nova chamada ao ESBMC (1 chamada, mesmo QF).};
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+\section{Resultados}
+\begin{frame}{Resultados das 12 execuções}
+\centering
+{\footnotesize $r=0{,}05$ \textperiodcentered{} semente 7777 \textperiodcentered{} ESBMC 8.7 com Boolector}
+
+\vspace{2mm}
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+& \multicolumn{2}{c}{1 testemunha (artefato)} & \multicolumn{2}{c}{até 8 testemunhas}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Rede & sem IA & com IA & sem busca & com busca\\
+\midrule
+\texttt{iris\_4x2}  & QF & QF & QF & QF\\
+\texttt{iris\_10x2} & \bad{S*} & \bad{S*} & \good{QF} & \good{QF}\\
+\texttt{iris\_15x2} & QF & QF & QF & QF\\
+\bottomrule
+\end{tabular}}\\[0.5mm]
+{\tiny IA: \texttt{--interval-analysis}. Os modos de 8 testemunhas rodaram com IA.}
+
+\vspace{2mm}
+\raggedright
+\begin{itemize}\footnotesize
+\item \texttt{iris\_10x2}: o ciclo \textbf{não aceita} o ponto espúrio; com busca, 14 chamadas em vez de 16.
+\item \texttt{iris\_4x2} e \texttt{iris\_15x2}: sem testemunha espúria, o ciclo não age.
+\item No Linux, \texttt{iris\_10x2} parou por tempo em $[8,7,9]$; aqui a chamada levou 499~s e a busca seguiu.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Nova issue}
+\begin{frame}[fragile]{\texttt{--all-witnesses} com Boolector (\#10913)}
+\footnotesize
+\begin{itemize}
+\item O ESBMC pode enumerar várias violações numa chamada: faria o ciclo dentro do verificador.
+\item Com Boolector, aborta até num programa de 6 linhas (8.3 a 8.7):
+\end{itemize}
+\vspace{-1mm}
+\begin{semiverbatim}\scriptsize
+\$ esbmc a1.c --all-witnesses --boolector
+[boolector] boolector_push: incremental
+            usage has not been enabled
+\end{semiverbatim}
+\vspace{-1mm}
+\begin{itemize}
+\item Causa: o Boolector só é criado em modo incremental com \texttt{--smt-during-symex}; a enumeração chama \texttt{push\_ctx()}.
+\item Contorno \texttt{--smt-during-symex}: funciona nos mínimos; na caixa real, \textbf{$>$1500~s} sem nenhuma testemunha.
+\end{itemize}
+\begin{block}{Conclusão}
+Relatado em \textbf{esbmc/esbmc\#10913}. O ciclo no CEG4N continua necessário.
+\end{block}
+\end{frame}
+
+% =====================================================================
+\section{Conclusões}
+\begin{frame}{Conclusões e próximos passos}
+\footnotesize
+\begin{block}{Conclusões}
+\begin{itemize}
+\item \#10774 \textbf{corrigida} no 8.7; o comando original do artefato roda, sem efeito no resultado.
+\item O ciclo de várias testemunhas \textbf{evita o sucesso falso} de \texttt{iris\_10x2} (S* $\to$ QF); a busca em float32 faz isso com uma chamada.
+\item \texttt{--all-witnesses} não serve com Boolector (\#10913).
+\end{itemize}
+\end{block}
+\begin{block}{Próximos passos}
+\begin{itemize}
+\item Repetir \texttt{iris\_10x2} uma execução por vez (a chamada em $[12,12,12]$ levou 975 de 1200~s).
+\item Variar semente, número de testemunhas e raio da exclusão.
+\end{itemize}
+\end{block}
+{\tiny\color{gray} Execuções simultâneas afetam os tempos; uma semente por configuração. Detalhes: \texttt{docs/delta07-correcao-esbmc-10774.md}.}
+\end{frame}
+
+\end{document}

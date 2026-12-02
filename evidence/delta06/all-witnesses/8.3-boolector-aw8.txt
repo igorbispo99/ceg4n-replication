@@ -1,0 +1,23 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing main_2_05.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.399s
+GOTO program processing time: 0.007s
+Starting Bounded Model Checking
+Symex completed in: 0.237s (944 assignments)
+Caching time: 0.002s (removed 0 assertions)
+Slicing time: 0.003s (removed 467 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (477 assignments)
+Slicing time: 0.002s (removed 0 assignments)
+Solving claim 'Networks not equivalent. at file main_2_05.c line 105 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.012s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 199.707s
+✗ FAILED: 'Networks not equivalent. at file main_2_05.c line 105 column 5 function check_top'
+ERROR: Boolector error encountered
+[boolector] boolector_array_assignment: 'e_array' must be an array
+
+

@@ -1,0 +1,306 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_15x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding fixedbv --search nsgaii --seed 7777 --esbmc-solver boolector --esbmc-bin <PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc --witnesses 8 --exclusion-radius 0.0009765625
+Ajuste de compatibilidade ESBMC: template = <PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector 2>&1 | pares: False | testemunhas por propriedade: 8 | raio de exclusão: 0.0009765625 | busca em float32: False
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_15x2', strategy='DONT', objective='weighted', size=0.05)
+Busca nsgaii: [2, 2, 3] em 26.793 s, 3 pontos
+
+Bits found: [2, 2, 3]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 620.156, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+D06 {"prop": "2.05", "k": 1, "s": 416.332, "evento": "testemunha", "x": [0.7361907958984375, 0.2841339111328125, 0.6940460205078125, 0.5746917724609375], "genuina": true, "esbmc": [2, 1]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [4, 3, 2] em 24.539 s, 4 pontos
+
+Bits found: [4, 3, 2]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 633.407, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+D06 {"prop": "2.05", "k": 1, "s": 33.993, "evento": "testemunha", "x": [0.7241973876953125, 0.3505859375, 0.67352294921875, 0.5851287841796875], "genuina": true, "esbmc": [1, 2]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [2, 2, 4] em 20.071 s, 5 pontos
+
+Bits found: [2, 2, 4]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 652.293, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+D06 {"prop": "2.05", "k": 1, "s": 483.015, "evento": "testemunha", "x": [0.682861328125, 0.2858428955078125, 0.6807098388671875, 0.583099365234375], "genuina": true, "esbmc": [2, 1]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [5, 3, 3] em 15.823 s, 6 pontos
+
+Bits found: [5, 3, 3]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 513.498, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+D06 {"prop": "2.05", "k": 1, "s": 348.867, "evento": "testemunha", "x": [0.741546630859375, 0.3007965087890625, 0.636260986328125, 0.5860748291015625], "genuina": true, "esbmc": [1, 2]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [6, 5, 5] em 6.748 s, 7 pontos
+
+Bits found: [6, 5, 5]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 661.949, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+D06 {"prop": "2.05", "k": 1, "s": 820.9, "evento": "testemunha", "x": [0.740753173828125, 0.3262786865234375, 0.6932373046875, 0.5727996826171875], "genuina": true, "esbmc": [1, 2]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [6, 7, 5] em 10.014 s, 8 pontos
+
+Bits found: [6, 7, 5]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 676.398, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+D06 {"prop": "2.05", "k": 1, "s": 534.205, "evento": "testemunha", "x": [0.7346343994140625, 0.2851409912109375, 0.6884765625, 0.564697265625], "genuina": true, "esbmc": [2, 1]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [6, 7, 7] em 7.548 s, 9 pontos
+
+Bits found: [6, 7, 7]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 619.473, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+D06 {"prop": "2.05", "k": 1, "s": 406.842, "evento": "testemunha", "x": [0.736236572265625, 0.286651611328125, 0.691162109375, 0.559539794921875], "genuina": true, "esbmc": [2, 1]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [7, 8, 9] em 5.239 s, 10 pontos
+
+Bits found: [7, 8, 9]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 478.356, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+D06 {"prop": "2.05", "k": 1, "s": 464.538, "evento": "testemunha", "x": [0.744354248046875, 0.3255615234375, 0.6639556884765625, 0.5893707275390625], "genuina": true, "esbmc": [2, 1]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [6, 10, 9] em 7.746 s, 11 pontos
+
+Bits found: [6, 10, 9]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 557.285, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+D06 {"prop": "2.05", "k": 1, "s": 599.0, "evento": "testemunha", "x": [0.710601806640625, 0.2854156494140625, 0.6412200927734375, 0.5905914306640625], "genuina": true, "esbmc": [1, 2]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [6, 10, 10] em 6.919 s, 12 pontos
+
+Bits found: [6, 10, 10]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 584.394, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+D06 {"prop": "2.05", "k": 1, "s": 1107.855, "evento": "testemunha", "x": [0.69512939453125, 0.29730224609375, 0.6768341064453125, 0.5788726806640625], "genuina": true, "esbmc": [2, 1]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [6, 7, 10] em 6.490 s, 13 pontos
+
+Bits found: [6, 7, 10]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 455.443, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+D06 {"prop": "2.05", "k": 1, "s": 896.664, "evento": "testemunha", "x": [0.7303314208984375, 0.296539306640625, 0.69342041015625, 0.5624237060546875], "genuina": true, "esbmc": [2, 1]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [6, 7, 11] em 7.113 s, 14 pontos
+
+Bits found: [6, 7, 11]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 603.414, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+D06 {"prop": "2.05", "k": 1, "s": 690.291, "evento": "testemunha", "x": [0.6459808349609375, 0.3065338134765625, 0.69158935546875, 0.583343505859375], "genuina": true, "esbmc": [1, 2]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [13, 7, 10] em 6.520 s, 15 pontos
+
+Bits found: [13, 7, 10]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+D06 {"prop": "1.05", "k": 1, "s": 549.546, "evento": "sucesso"}
+D06 {"prop": "1.05", "evento": "propriedade", "resultado": "verificada", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/d06-esbmc-iris_15x2-r005-v86-w8/abstractions/esbmc/iris_15x2/quantized.h
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 2)
+
+D06 {"prop": "2.05", "k": 1, "s": 693.8, "evento": "testemunha", "x": [0.698455810546875, 0.3166656494140625, 0.6905364990234375, 0.5786285400390625], "genuina": true, "esbmc": [1, 2]}
+D06 {"prop": "2.05", "evento": "propriedade", "resultado": "contraexemplo", "chamadas": 1, "excluidas": 0}
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [] em 5.297 s, 16 pontos
+
+[iris_15x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+No bits where found.
+
+Stopping
+
+Quantization bits sequence: []
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_15x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "fixedbv", "--search", "nsgaii", "--seed", "7777", "--esbmc-solver", "boolector", "--esbmc-bin", "<PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc", "--witnesses", "8", "--exclusion-radius", "0.0009765625"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "nsgaii", "seed": 7777, "benchmark": "iris_15x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "fixedbv", "esbmc_solver": "boolector", "esbmc_version": "8.6", "multi_property": false, "pairwise": false, "witnesses": 8, "exclusion_radius": 0.0009765625, "search_near": false, "properties": 3, "external_timeout_seconds": 36000, "started_utc": "2026-11-15T18:23:15.016025+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 15264.285, "ended_utc": "2026-11-15T22:58:26.150946+00:00"}

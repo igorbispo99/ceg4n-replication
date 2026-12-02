@@ -1,0 +1,4 @@
+# cwd: runs/d05-versoes/harness/iris_4x2-r005-b12_10_10 ; 8 GiB scope
+systemd-run --user --scope --quiet -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -f '%e %M' -o <out>.time timeout 2400 \
+  .tools/esbmc-8.6/bin/esbmc main_2_05.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check \
+  --no-pointer-check --fixedbv --boolector --all-witnesses --max-witnesses 8 -I.

@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,Scale=0.88,Ligatures=NoCommon]
+\usepackage[brazil]{babel}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{graphicx,booktabs,array,caption,listings,setspace,multirow,titlesec,fancyhdr,xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Igor Bispo},pdftitle={O conserto do irep2\_cast\_error no ESBMC 8.7 e o ciclo de várias testemunhas no CEG4N}}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setstretch{1.25}
+\emergencystretch=3em
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small O conserto do irep2\_cast\_error e o ciclo de várias testemunhas}
+\fancyhead[R]{\small Delta 07}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=0.04\linewidth,skip=6pt}
+\captionsetup[table]{position=top}
+\lstset{basicstyle=\ttfamily\small,frame=tb,framerule=0.4pt,rulecolor=\color{black!40},aboveskip=8pt,belowskip=8pt,xleftmargin=0.5em,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\Large\bfseries O conserto do \texttt{irep2\_cast\_error} no ESBMC 8.7\\[2pt] e o ciclo de várias testemunhas no CEG4N}\\[10pt]
+{\large Igor Bispo}\\[4pt]
+{\small Programa de Pós-Graduação em Engenharia Elétrica, Universidade Federal do Amazonas\\
+PGENE601 / PPGINF554, Verificação e Síntese Automática de Sistemas\\[2pt]
+Relatório parcial 7, 23 de novembro de 2026}
+\end{center}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}
+\begin{center}\small\bfseries Resumo\end{center}
+\vspace{-6pt}
+{\small\setstretch{1.1}\noindent
+A \emph{issue} \texttt{esbmc/esbmc\#10774}, aberta no relatório 6, foi fechada em 16 de novembro, e o conserto está no ESBMC 8.7, lançado em 20 de novembro. Confirmei que o programa mínimo da \emph{issue} e os programas do CEG4N, que abortavam com \code{irep2_cast_error} na 8.5.0 e na 8.6.0, terminam normalmente na 8.7. Com isso, executei pela primeira vez o comando original do artefato (\code{--interval-analysis} \code{--fixedbv}) no CEG4N, em 12 execuções completas com $r=0{,}05$ em \code{iris_4x2}, \code{iris_10x2} e \code{iris_15x2}: uma testemunha por propriedade sem e com \code{--interval-analysis}, e o ciclo de até oito testemunhas do relatório 6, sem e com a busca em float32. Nas três redes, \code{--interval-analysis} não mudou resultado, contraexemplos nem tempo de ESBMC (diferença de até 1~s em 117 a 6649~s). Em \code{iris_10x2}, o desfecho mudou em relação ao Linux: nesta máquina, mais rápida, as chamadas passam pelo limite de 20 minutos, a busca chega a $[12,12,12]$, e a primeira testemunha da propriedade 2.05 é espúria. Com uma testemunha, o CEG4N declara sucesso (S*), que a verificação independente refuta; com o ciclo de várias testemunhas, com ou sem busca, ele encontra um contraexemplo genuíno e termina em QF. É a primeira execução completa em que o ciclo muda o resultado. Por fim, \code{--all-witnesses --boolector} aborta no ESBMC 8.7 (\code{boolector_push}); relatei o defeito como \texttt{esbmc/esbmc\#10913}.
+\par}
+\noindent\rule{\linewidth}{0.4pt}
+
+\section{Objetivo}
+O relatório 6 deixou como primeiro passo repetir o comando original do artefato do CEG4N~\cite{zenodo} quando a \emph{issue} do \code{irep2_cast_error} fosse corrigida, e mediu o ciclo de várias testemunhas só em caixas de fronteira com bits fixos: nas 117 testemunhas das execuções completas, nenhuma foi espúria, e o ciclo não agiu. Este relatório faz as duas coisas que a correção permite: verificar o conserto e rodar o CEG4N completo com o comando do artefato; e usar o ciclo onde ele possa agir. Também registra o teste de \code{--all-witnesses} na versão nova, que o relatório 6 deixou de lado.
+
+\section{O conserto do \texttt{irep2\_cast\_error}}\label{sec:conserto}
+A \emph{issue} \texttt{esbmc/esbmc\#10774}~\cite{issue} foi fechada como concluída em 16 de novembro, sem comentários. Dois \emph{pull requests} do ESBMC tratam do problema (Tabela~\ref{tab:prs}), e a versão 8.7 os inclui.
+
+\begin{table}[H]
+\centering\small
+\caption{Alterações do ESBMC ligadas à \emph{issue}, segundo o GitHub.}\label{tab:prs}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.75\linewidth}@{}}
+\toprule
+Item & Conteúdo\\
+\midrule
+PR \#10780 & Commit \code{73e63cc} (16/11), ``Do not fold ieee\_rem of fixedbv type'', com \code{Fixes #10774}. O simplificador deixa sem simplificar um nó \code{ieee_rem} de tipo que não é de ponto flutuante. Testes de regressão \code{github_10774} (sucesso) e \code{github_10774_fail} (falha).\\
+PR \#10779 & (17/11) ``Give the fixedbv models exact remainder and rounding bodies''. Com \code{--fixedbv}, \code{remainder}, \code{nearbyint} e \code{fma} deixam de ser rebaixadas a nós só de ponto flutuante e ganham corpos exatos. Complementa o conserto e cobre também uma falha de \code{nearbyint} na camada SMT.\\
+Versão & v8.7, 20/11/2026, 69 \emph{commits} à frente de \code{73e63cc}.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A causa é a descrita no relatório 6: os modelos da \code{libm} transformam \code{remainder()} e \code{fmod()} em \code{ieee_rem2t}, \code{--interval-analysis} simplifica também os modelos nunca chamados, e a simplificação supunha ponto flutuante. A correção trata o nó de ponto fixo sem simplificá-lo.
+
+\subsection{Verificação local}
+Comparei a 8.5.0, a 8.6.0 e a 8.7.0 (releases oficiais para macOS arm64, religadas às bibliotecas locais) em cinco testes (Tabela~\ref{tab:teste}), todos com os cabeçalhos do \emph{clang} no caminho de inclusão.
+
+\begin{table}[H]
+\centering\small
+\caption{O programa mínimo e o do CEG4N nas três versões.}\label{tab:teste}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.47\linewidth}lll@{}}
+\toprule
+Teste & 8.5.0 & 8.6.0 & 8.7.0\\
+\midrule
+A. \code{#include <math.h>} e \code{main} vazio, \code{--interval-analysis --fixedbv} & \code{irep2_cast_error} & \code{irep2_cast_error} & termina\\
+B. A com \code{--boolector} & \code{irep2_cast_error} & \code{irep2_cast_error} & termina\\
+C. só \code{--fixedbv --boolector} & termina & termina & termina\\
+D. A com as três opções \code{--no-*-check} do CEG4N & \code{irep2_cast_error} & \code{irep2_cast_error} & sucesso\\
+E. harness de \code{iris_4x2}, $r=0{,}01$, propriedade 1.01, comando do artefato com \code{--boolector} & \code{irep2_cast_error} & \code{irep2_cast_error} & sucesso\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nos testes A, B e C, o programa mínimo sem as opções do projeto termina em \code{VERIFICATION FAILED} nas três versões, por uma ``divisão por zero'' em \code{__rem_pio2f.c} (linha 36), que o CEG4N evita com \code{--no-div-by-zero-check}; não tem relação com o defeito, e não testei se ela ocorre no Linux. O que muda entre as versões é o \code{irep2_cast_error}, que desaparece na 8.7. O conserto foi verificado por execução e pelo conteúdo dos \emph{pull requests}, e não pelo conjunto de regressão do ESBMC.
+
+\section{Execuções completas do CEG4N}\label{sec:execucoes}
+
+\subsection{Configuração}
+Todas as execuções usam $r=0{,}05$, objetivo \code{weighted}, semente 7777, \code{--boolector}, limite de 20 minutos por chamada e as três propriedades por iteração (1.05, 2.05 e 3.05), como nos relatórios 5 e 6. Para cada rede, quatro configurações:
+\begin{itemize}
+\item \code{w1}, sem \code{--interval-analysis}: o ciclo do artefato, com a codificação do relatório 6, de controle;
+\item \code{w1}, com \code{--interval-analysis}: o comando original do artefato;
+\item \code{w8}, com \code{--interval-analysis}: até oito chamadas por propriedade, excluindo a bola de raio $2^{-10}$ em torno de cada testemunha espúria;
+\item \code{w8b}: \code{w8} com a busca em float32 em cada bola antes da exclusão.
+\end{itemize}
+São 12 execuções. Para isso, acrescentei a codificação \code{fixedbv-ia} a \code{run_smoke.py} e \code{launch_ceg4n_api.py}, que mantém \code{--interval-analysis --fixedbv} e só roda na 8.7 ou posterior; as codificações \code{floatbv} e \code{fixedbv} não mudaram.
+
+\begin{table}[H]
+\centering\small
+\caption{Ambiente de execução deste relatório.}\label{tab:amb}
+\begin{tabular}{@{}lp{0.78\linewidth}@{}}
+\toprule
+Sistema & macOS 27, Apple M3 Max (16 núcleos), 64~GiB, arm64\\
+Python & CPython 3.9.25, PyTorch 1.11.0, ONNX Runtime 1.12.1, versões fixadas do delta 01\\
+Verificador & ESBMC 8.7.0 (release oficial para macOS arm64), Boolector 3.2.4 e Z3 5.4.1\\
+Opções & \code{--quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv --boolector}, com ou sem \code{--interval-analysis}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As execuções rodaram de duas a oito por vez nos 16 núcleos. Os tempos servem para comparar configurações de uma mesma rede e não são comparáveis com os do Linux nos relatórios anteriores; a máquina é mais rápida, e a diferença muda o desfecho de \code{iris_10x2} (Seção~\ref{sec:i10}).
+
+\subsection{Resultados}
+A Tabela~\ref{tab:ceg4n} traz as 12 execuções.
+
+\begin{table}[H]
+\centering\small
+\caption{Execuções do CEG4N com o ESBMC 8.7 e $r=0{,}05$. IA: \code{--interval-analysis}; It.: iterações; Cham.: chamadas do ESBMC; Gen./Esp.: testemunhas genuínas e espúrias; Busca: buscas com ponto genuíno / buscas; Tempo: soma das chamadas do ESBMC. S*: sucesso declarado depois de descartar um contraexemplo espúrio; QF: nenhum bit atende às propriedades.}\label{tab:ceg4n}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllcrrrrcr@{}}
+\toprule
+Rede & Modo & IA & Resultado & Bits & It. & Cham. & Gen. & Esp. & Busca & Tempo (s)\\
+\midrule
+\code{iris_4x2} & \code{w1} & não & QF & -- & 6 & 10 & 5 & 0 & -- & 117\\
+& \code{w1} & sim & QF & -- & 6 & 10 & 5 & 0 & -- & 117\\
+& \code{w8} & sim & QF & -- & 6 & 10 & 5 & 0 & 0/0 & 136\\
+& \code{w8b} & sim & QF & -- & 6 & 10 & 5 & 0 & 0/0 & 135\\
+\addlinespace
+\code{iris_10x2} & \code{w1} & não & S* & $[12,12,12]$ & 7 & 15 & 6 & 1 & -- & 3012\\
+& \code{w1} & sim & S* & $[12,12,12]$ & 7 & 15 & 6 & 1 & -- & 3011\\
+& \code{w8} & sim & QF & -- & 8 & 16 & 7 & 2 & 0/0 & 3564\\
+& \code{w8b} & sim & QF & -- & 8 & 14 & 6 & 1 & 1/1 & 3029\\
+\addlinespace
+\code{iris_15x2} & \code{w1} & não & QF & -- & 14 & 26 & 13 & 0 & -- & 6649\\
+& \code{w1} & sim & QF & -- & 14 & 26 & 13 & 0 & -- & 6649\\
+& \code{w8} & sim & QF & -- & 14 & 26 & 13 & 0 & 0/0 & 6004\\
+& \code{w8b} & sim & QF & -- & 14 & 26 & 13 & 0 & 0/0 & 6001\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texttt{--interval-analysis} não mudou nada}
+Nas três redes, \code{w1} com e sem \code{--interval-analysis} teve o mesmo resultado, os mesmos bits, a mesma sequência de testemunhas e o mesmo tempo de ESBMC: 117 e 117~s, 3012 e 3011~s, 6649 e 6649~s. Em \code{iris_4x2}, os cinco contraexemplos são idênticos aos do baseline em macOS com a 8.6, sem a opção. Os dados não distinguem ``o passo não age nesses programas'' de ``o efeito é nulo com \code{--fixedbv}''. O ganho que o artigo atribui à análise de intervalos não aparece aqui; também não há perda.
+
+\subsection{\texttt{iris\_4x2} e \texttt{iris\_15x2}}
+Em \code{iris\_4x2}, os quatro modos terminam em QF depois de seis iterações, dez chamadas e cinco testemunhas genuínas, como no relatório 6 (6.10 e 8.6) e no baseline em macOS. Em \code{iris\_15x2}, terminam em QF depois de 14 iterações, 26 chamadas e 13 testemunhas genuínas, como a 8.6 no Linux. Em nenhuma das duas houve testemunha espúria, e o ciclo não agiu. O tempo de ESBMC de \code{w8} e \code{w8b} em \code{iris_15x2} ficou cerca de 10\% abaixo do de \code{w1}, mas isso vem da carga da máquina nas execuções simultâneas, não do ciclo, que fez as mesmas chamadas. O \code{w1} levou cerca de 6700~s (1,9~h) contra cerca de 15\,200~s no Linux, 2,3 vezes menos.
+
+\subsection{\texttt{iris\_10x2}: o ciclo muda o desfecho}\label{sec:i10}
+No relatório 6, as execuções de \code{iris_10x2} no Linux terminaram em limite de tempo na primeira chamada da 2.05 com $[8,7,9]$. Aqui, a mesma chamada levou 499~s (626~s no \code{w8}) e a busca continuou. A sequência de bits proposta pelo NSGA-II é a mesma nos quatro modos:
+\[
+[3,2,4],\ [4,2,4],\ [4,3,2],\ [8,7,8],\ [8,7,9],\ [8,9,10],\ [12,12,12].
+\]
+A primeira chamada da 2.05 em cada iteração levou 48, 75, 80, 80, 499, 174 e 975~s (\code{w1} com \code{--interval-analysis}), para um limite de 1200~s. A diferença com o Linux vem da velocidade da máquina contra um limite fixo, e não do ESBMC; a 8.7 não foi executada no Linux.
+
+Em $[12,12,12]$ (iteração 6, 913 a 975~s), a primeira chamada da 2.05 devolve uma testemunha espúria, e os modos se separam:
+\begin{itemize}
+\item \code{w1}: a testemunha é descartada, a propriedade fica inconclusiva e o CEG4N passa à 3.05, que é provada. O resultado é S*, e os bits $[12,12,12]$ são refutados na 2.05 pela verificação independente do relatório 4 (\code{scripts/falsify.py}): o sucesso é falso. É o mecanismo descrito nos relatórios 3 a 5.
+\item \code{w8}: exclui a bola em torno da espúria e chama de novo. A segunda testemunha (332~s) também é espúria, e a terceira (203~s) é genuína. A propriedade termina com contraexemplo, o NSGA-II não encontra bits que atendam a todos os pontos, e a execução termina em QF, sem declarar sucesso.
+\item \code{w8b}: a busca em float32 dentro da bola acha um ponto genuíno em 0,0~s, sem nova chamada. A execução termina em QF com 14 chamadas, contra 16 do \code{w8}, e com 15\% menos tempo de ESBMC (3029 contra 3564~s). Os tempos vêm de execuções simultâneas e podem variar.
+\end{itemize}
+É a primeira execução completa em que o ciclo muda o resultado: nos relatórios 5 e 6, os pontos espúrios só apareciam com bits fixos, e as 117 testemunhas das execuções completas do relatório 6 foram todas genuínas. Aqui, o ciclo trocou um S* falso por um QF, que é o resultado correto, dada a refutação independente.
+
+\section{\texttt{--all-witnesses} e a \emph{issue} \#10913}\label{sec:all}
+O ESBMC tem a opção \code{--all-witnesses} (a partir da 8.3), que enumera várias entradas que violam uma propriedade. Ela faria no próprio verificador o que o ciclo do CEG4N faz com várias chamadas. O relatório 6 mostrou que ela não funciona com o Boolector nos programas do CEG4N; testei a opção na 8.7 (Tabela~\ref{tab:all}).
+
+\begin{table}[H]
+\centering\small
+\caption{\code{--all-witnesses} no ESBMC 8.7.}\label{tab:all}
+\begin{tabular}{@{}p{0.5\linewidth}p{0.43\linewidth}@{}}
+\toprule
+Teste & Resultado\\
+\midrule
+Programa mínimo de seis linhas (\code{x != 5}, \code{x} em $[0,10]$), \code{--all-witnesses --boolector} & aborta: \code{boolector_push: incremental usage has not been enabled} (saída 134)\\
+O mesmo com \code{--z3} & uma testemunha (\code{x = 5}); a enumeração termina em UNSAT\\
+O mesmo com \code{--boolector --smt-during-symex} & igual ao do Z3\\
+Caixa 2.05 de \code{iris_4x2} com $[11,14,14]$, \code{--all-witnesses --max-witnesses 8 --boolector} & aborta com a mesma mensagem após 127~s (nas versões 8.3 a 8.6, com \code{boolector_array_assignment})\\
+A mesma caixa com \code{--smt-during-symex} & não aborta, mas passou de 1500~s (limite do teste) sem imprimir testemunha\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pela leitura do ramo principal do ESBMC (\code{b4108c79dd}), a causa provável é que \code{boolector_}\allowbreak\code{convt} só liga o modo incremental do Boolector com \code{smt-during-symex} ou \code{smt-assumptions}, enquanto o laço de enumeração de \code{--all-witnesses}, em \code{bmc.cpp}, chama \code{push_ctx()}, que vira \code{boolector_push}, só permitido nesse modo. Relatei o defeito como \texttt{esbmc/esbmc\#10913}~\cite{issue2}, com o programa mínimo, o contorno e uma correção possível, que não compilei nem testei: ligar também \code{BTOR_OPT_}\allowbreak\code{INCREMENTAL} quando \code{all-witnesses} está ativa. O contorno funciona nos programas pequenos, mas não no harness do CEG4N; o ciclo no lado do CEG4N continua necessário.
+
+A linha do \emph{changelog} da 8.7 sobre \emph{termination witnesses} (\code{--termination}) trata de outra coisa: certificados do formato SV-COMP para laços, não contraexemplos de asserções. Não se aplica a este problema.
+
+\section{Discussão e limitações}
+O relatório 6 mostrou, com bits fixos, que o ciclo encontra um contraexemplo genuíno onde o artefato contaria a propriedade como provada. Este relatório mostra o mesmo numa execução completa, em \code{iris_10x2}: o artefato termina em S* com bits refutados, e o ciclo, com ou sem busca, em QF. Em \code{iris_4x2} e \code{iris_15x2}, que não passam por pontos espúrios, o ciclo não custou nada além do ruído da carga. O benefício do ciclo, portanto, depende de a busca de bits chegar a uma caixa de fronteira, e a de \code{iris_10x2} só foi alcançada porque a máquina é mais rápida que a do Linux.
+
+Limitações:
+\begin{itemize}
+\item \textbf{Contenção de CPU.} As execuções rodaram de duas a oito por vez, o que desloca os tempos entre modos; a única comparação confiável é a de \code{w1} com e sem \code{--interval-analysis}. A diferença de 15\% entre \code{w8} e \code{w8b} em \code{iris_10x2} não deve ser lida como ganho da busca.
+\item \textbf{Controle parcial.} Só \code{w1} tem o par com e sem \code{--interval-analysis}; \code{w8} e \code{w8b} foram comparados com o relatório 6 (Linux, 8.6) e com o baseline em macOS, que só cobre \code{iris_4x2}.
+\item \textbf{O desfecho de \code{iris_10x2} depende do limite de tempo:} a chamada em $[12,12,12]$ levou 913 a 975~s para um limite de 1200~s. Com outra máquina ou mais carga, o resultado pode ser limite de tempo. Não testei se a 8.7 mudaria o desfecho no Linux.
+\item \textbf{Uma semente (7777) e uma execução por configuração;} não há repetições.
+\item \textbf{A 8.7 só foi usada em macOS arm64,} com o Z3 5.4 do wheel \code{z3_solver-5.4.1.0} e as demais bibliotecas do conda-forge.
+\item \textbf{Não executados com a 8.7:} as caixas de fronteira, os 36 programas lado a lado e \code{iris_10x2} e \code{iris_15x2} com a 6.10.
+\item A causa dos contraexemplos espúrios, a diferença entre \code{--fixedbv} e float32, não depende deste defeito e continua aberta.
+\end{itemize}
+
+\section{Próximos passos}
+\begin{itemize}
+\item Repetir \code{iris_10x2} com \code{w1}, \code{w8} e \code{w8b} em condições controladas, uma execução por vez, para saber se S*$\to$QF se mantém quando a chamada em $[12,12,12]$ passa do limite, incluindo o controle sem \code{--interval-analysis} em \code{w8} e \code{w8b}.
+\item Variar a semente, $K$ e o raio da exclusão em \code{iris_10x2}, a única rede em que o ciclo agiu.
+\item Medir as caixas de fronteira e os 36 programas lado a lado na 8.7, com e sem \code{--interval-}\allowbreak\code{analysis}, para quantificar o ganho do passo onde ele poderia agir.
+\item Acompanhar a \texttt{\#10913} e, quando houver correção, avaliar \code{--all-}\allowbreak\code{witnesses} \code{--max-}\allowbreak\code{witnesses K} com o Boolector no lugar de várias chamadas.
+\end{itemize}
+
+\appendix
+\section{Comandos}\label{ap:comandos}
+Cada execução (\code{<rede>} em \code{iris_4x2}, \code{iris_10x2} e \code{iris_15x2}):
+\begin{lstlisting}
+export PATH=$PWD/.tools/bin:$PATH
+run() {  # codificação, rótulo, opções extras
+  .venv/bin/python scripts/run_smoke.py --verifier ESBMC \
+    --benchmark <rede> --size 0.05 --objective weighted \
+    --esbmc-encoding "$1" --esbmc-solver boolector \
+    --esbmc-version 8.7 --label "$2" --timeout 36000 "${@:3}"
+}
+run fixedbv    d07-esbmc-<rede>-r005-v87-w1      --witnesses 1
+run fixedbv-ia d07-esbmc-<rede>-r005-v87-ia-w1   --witnesses 1
+run fixedbv-ia d07-esbmc-<rede>-r005-v87-ia-w8   --witnesses 8
+run fixedbv-ia d07-esbmc-<rede>-r005-v87-ia-w8b  --witnesses 8 --search-near
+.venv/bin/python scripts/summarize_delta07.py
+bash scripts/build_latex.sh delta-07-ceg4n.tex
+\end{lstlisting}
+O resumo grava \code{docs/}\allowbreak\code{delta07-}\allowbreak\code{execucoes.csv} (uma linha por execução) e \code{docs/}\allowbreak\code{delta07-}\allowbreak\code{testemunhas.csv} (uma por testemunha ou busca).
+
+\section{Binário do ESBMC}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Resumo SHA-256 do executável do ESBMC usado neste relatório.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Versão & SHA-256 do executável \code{esbmc}\\
+\midrule
+8.7.0 (macOS arm64) & \code{94fb3e4af7334970dbbe6b98682e2362}\\ & \code{eaf2207c798bbac2b4d55587539f6213}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}\small
+\bibitem{ceg4n} J.\ B.\ P.\ Matos Jr., I.\ Bessa, E.\ Manino, X.\ Song, L.\ C.\ Cordeiro. Counterexample Guided Neural Network Quantization Refinement. \emph{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}, 43(4):1121--1134, 2024.
+\bibitem{zenodo} Artefato do CEG4N. Zenodo, registro 7126601, versão 2. \url{https://zenodo.org/records/7126601}
+\bibitem{issue} Crash (irep2\_cast\_error) with --interval-analysis --fixedbv when <math.h> is included: ieee\_rem2t::do\_simplify assumes floatbv. \emph{Issue} 10774, esbmc/esbmc, 15/11/2026. \url{https://github.com/esbmc/esbmc/issues/10774}
+\bibitem{issue2} \emph{Issue} 10913, esbmc/esbmc, relato do aborto de --all-witnesses com --boolector (\code{boolector_push}). \url{https://github.com/esbmc/esbmc/issues/10913}
+\end{thebibliography}
+\end{document}

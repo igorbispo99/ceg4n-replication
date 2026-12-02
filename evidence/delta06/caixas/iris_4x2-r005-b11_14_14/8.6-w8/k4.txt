@@ -1,0 +1,1813 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing main_2_05-k4.c
+Converting
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol signgam declared at file /usr/include/math.h line 854 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 13 column 1
+Generating GOTO Program
+GOTO program creation time: 0.796s
+GOTO program processing time: 0.045s
+Starting Bounded Model Checking
+Symex completed in: 0.279s (969 assignments)
+Caching time: 0.001s (removed 0 assertions)
+Slicing time: 0.008s (removed 507 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (462 assignments)
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.040s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 400.369s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file main_2_05-k4.c line 134 column 5 function main thread 0
+----------------------------------------------------
+  input = { 0f, 0f, 0f, 0f }
+
+State 2 file main_2_05-k4.c line 135 column 5 function main thread 0
+----------------------------------------------------
+  x = { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f }
+
+State 3 file main_2_05-k4.c line 136 column 5 function main thread 0
+----------------------------------------------------
+  original_output = { 0f, 0f, 0f, 0f }
+
+State 4 file main_2_05-k4.c line 137 column 5 function main thread 0
+----------------------------------------------------
+  quantized_output = { 0f, 0f, 0f, 0f }
+
+State 5 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.704132080078125f)
+
+State 6 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.704132080078125f)
+
+State 7 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.704132080078125f)
+
+State 8 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.704132080078125f)
+
+State 9 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.2866058349609375f)
+
+State 10 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.2866058349609375f)
+
+State 11 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.2866058349609375f)
+
+State 12 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.2866058349609375f)
+
+State 13 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.645263671875f)
+
+State 14 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.645263671875f)
+
+State 15 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.645263671875f)
+
+State 16 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.645263671875f)
+
+State 17 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.5864410400390625f)
+
+State 18 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.5864410400390625f)
+
+State 19 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.5864410400390625f)
+
+State 20 file main_2_05-k4.c line 45 column 20 function init_symbolic_input thread 0
+----------------------------------------------------
+  input[(signed long int)i] = (float)((unsigned int)0.5864410400390625f)
+
+State 21 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][0] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 22 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][0] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 23 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][0] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 24 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][0] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 26 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][1] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 27 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][1] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 28 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][1] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 29 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][1] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 31 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][2] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 32 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][2] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 33 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][2] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 34 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][2] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 36 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][3] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 37 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][3] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 38 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][3] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 39 file main_2_05-k4.c line 56 column 13 function add_input_assumptions thread 0
+----------------------------------------------------
+  x[(signed long int)b][3] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 44 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 45 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 46 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 47 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 48 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 49 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 50 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 51 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 52 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 53 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 54 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 55 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 56 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 57 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 58 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 59 file ./original.h line 76 column 3 function node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 60 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.4702301025390625f)
+
+State 61 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.4702301025390625f
+
+State 62 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.102264404296875f)
+
+State 63 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3311004638671875f + (float)((unsigned int)0.2866058349609375f) * 0.102264404296875f
+
+State 64 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.3022918701171875f)
+
+State 65 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3603973388671875f + (float)((unsigned int)0.645263671875f) * 0.3022918701171875f
+
+State 66 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.0615997314453125f)
+
+State 67 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.555450439453125f + (float)((unsigned int)0.5864410400390625f) * 1.0615997314453125f
+
+State 68 file ./original.h line 105 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.178009033203125f (00000000 00000001 00101101 10010010)
+
+State 69 file ./original.h line 106 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.8262176513671875f (00000000 00000000 11010011 10000011)
+
+State 70 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.8262176513671875f))
+
+State 71 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.8262176513671875f))
+
+State 72 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.8262176513671875f))
+
+State 73 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.8262176513671875f))
+
+State 74 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.3364410400390625f)
+
+State 75 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.3364410400390625f
+
+State 76 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.0164031982421875f)
+
+State 77 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.2368927001953125f + (float)((unsigned int)0.2866058349609375f) * 0.0164031982421875f
+
+State 78 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.36279296875f)
+
+State 79 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.2415924072265625f + (float)((unsigned int)0.645263671875f) * -0.36279296875f
+
+State 80 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.493377685546875f)
+
+State 81 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.0074920654296875f + (float)((unsigned int)0.5864410400390625f) * -0.493377685546875f
+
+State 82 file ./original.h line 105 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.2818450927734375f (11111111 11111111 10110111 11011001)
+
+State 83 file ./original.h line 106 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.368194580078125f (11111111 11111111 10100001 10111110)
+
+State 84 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368194580078125f))
+
+State 85 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368194580078125f))
+
+State 86 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368194580078125f))
+
+State 87 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368194580078125f))
+
+State 88 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.7783355712890625f)
+
+State 89 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.7783355712890625f
+
+State 90 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.5904693603515625f)
+
+State 91 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.5480499267578125f + (float)((unsigned int)0.2866058349609375f) * -0.5904693603515625f
+
+State 92 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.8403778076171875f)
+
+State 93 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.378814697265625f + (float)((unsigned int)0.645263671875f) * 0.8403778076171875f
+
+State 94 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)2.052947998046875f)
+
+State 95 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.9210662841796875f + (float)((unsigned int)0.5864410400390625f) * 2.052947998046875f
+
+State 96 file ./original.h line 105 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 2.1249847412109375f (00000000 00000010 00011111 11111111)
+
+State 97 file ./original.h line 106 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.9283447265625f (00000000 00000001 11101101 10101000)
+
+State 98 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.9283447265625f))
+
+State 99 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.9283447265625f))
+
+State 100 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.9283447265625f))
+
+State 101 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.9283447265625f))
+
+State 102 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.1645965576171875f)
+
+State 103 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.1645965576171875f
+
+State 104 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.687347412109375f)
+
+State 105 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.1158905029296875f + (float)((unsigned int)0.2866058349609375f) * 0.687347412109375f
+
+State 106 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.274444580078125f)
+
+State 107 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3128814697265625f + (float)((unsigned int)0.645263671875f) * -0.274444580078125f
+
+State 108 file ./original.h line 102 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-1.0277252197265625f)
+
+State 109 file ./original.h line 103 column 5 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.1357879638671875f + (float)((unsigned int)0.5864410400390625f) * -1.0277252197265625f
+
+State 110 file ./original.h line 105 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.4669189453125f (11111111 11111111 10001000 01111000)
+
+State 111 file ./original.h line 106 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.9656829833984375f (00000000 00000000 11110111 00110111)
+
+State 112 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9656829833984375f))
+
+State 113 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9656829833984375f))
+
+State 114 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9656829833984375f))
+
+State 115 file ./original.h line 107 column 4 function node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9656829833984375f))
+
+State 116 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.8262176513671875f) > 0f ? (float)((unsigned int)0.8262176513671875f) : 0f)))
+
+State 117 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.8262176513671875f) > 0f ? (float)((unsigned int)0.8262176513671875f) : 0f)))
+
+State 118 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.8262176513671875f) > 0f ? (float)((unsigned int)0.8262176513671875f) : 0f)))
+
+State 119 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.8262176513671875f) > 0f ? (float)((unsigned int)0.8262176513671875f) : 0f)))
+
+State 120 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368194580078125f) > 0f ? (float)((unsigned int)-0.368194580078125f) : 0f)))
+
+State 121 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368194580078125f) > 0f ? (float)((unsigned int)-0.368194580078125f) : 0f)))
+
+State 122 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368194580078125f) > 0f ? (float)((unsigned int)-0.368194580078125f) : 0f)))
+
+State 123 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368194580078125f) > 0f ? (float)((unsigned int)-0.368194580078125f) : 0f)))
+
+State 124 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.9283447265625f) > 0f ? (float)((unsigned int)1.9283447265625f) : 0f)))
+
+State 125 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.9283447265625f) > 0f ? (float)((unsigned int)1.9283447265625f) : 0f)))
+
+State 126 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.9283447265625f) > 0f ? (float)((unsigned int)1.9283447265625f) : 0f)))
+
+State 127 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.9283447265625f) > 0f ? (float)((unsigned int)1.9283447265625f) : 0f)))
+
+State 128 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9656829833984375f) > 0f ? (float)((unsigned int)0.9656829833984375f) : 0f)))
+
+State 129 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9656829833984375f) > 0f ? (float)((unsigned int)0.9656829833984375f) : 0f)))
+
+State 130 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9656829833984375f) > 0f ? (float)((unsigned int)0.9656829833984375f) : 0f)))
+
+State 131 file ./original.h line 122 column 3 function node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9656829833984375f) > 0f ? (float)((unsigned int)0.9656829833984375f) : 0f)))
+
+State 132 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.0016326904296875f)
+
+State 133 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.8262176513671875f) * -0.0016326904296875f
+
+State 134 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.1900787353515625f)
+
+State 135 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.0013580322265625f + (float)((unsigned int)0f) * -0.1900787353515625f
+
+State 136 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.337127685546875f)
+
+State 137 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.0013580322265625f + (float)((unsigned int)1.9283447265625f) * -0.337127685546875f
+
+State 138 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.5513763427734375f)
+
+State 139 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.651458740234375f + (float)((unsigned int)0.9656829833984375f) * 0.5513763427734375f
+
+State 140 file ./original.h line 151 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.1190185546875f (11111111 11111111 11100001 10001000)
+
+State 141 file ./original.h line 152 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.181060791015625f (11111111 11111111 11010001 10100110)
+
+State 142 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.181060791015625f))
+
+State 143 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.181060791015625f))
+
+State 144 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.181060791015625f))
+
+State 145 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.181060791015625f))
+
+State 146 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.5692901611328125f)
+
+State 147 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.8262176513671875f) * -0.5692901611328125f
+
+State 148 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.0765380859375f)
+
+State 149 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.470367431640625f + (float)((unsigned int)0f) * -0.0765380859375f
+
+State 150 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-1.1808624267578125f)
+
+State 151 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.470367431640625f + (float)((unsigned int)1.9283447265625f) * -1.1808624267578125f
+
+State 152 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.682891845703125f)
+
+State 153 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -2.7474822998046875f + (float)((unsigned int)0.9656829833984375f) * 1.682891845703125f
+
+State 154 file ./original.h line 151 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.122344970703125f (11111111 11111110 11100000 10101110)
+
+State 155 file ./original.h line 152 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 1.160888671875f (00000000 00000001 00101001 00110000)
+
+State 156 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.160888671875f))
+
+State 157 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.160888671875f))
+
+State 158 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.160888671875f))
+
+State 159 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.160888671875f))
+
+State 160 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.8813934326171875f)
+
+State 161 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.8262176513671875f) * 0.8813934326171875f
+
+State 162 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.3955535888671875f)
+
+State 163 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.72821044921875f + (float)((unsigned int)0f) * 0.3955535888671875f
+
+State 164 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.9553985595703125f)
+
+State 165 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.72821044921875f + (float)((unsigned int)1.9283447265625f) * 1.9553985595703125f
+
+State 166 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.41937255859375f)
+
+State 167 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 4.4988861083984375f + (float)((unsigned int)0.9656829833984375f) * -0.41937255859375f
+
+State 168 file ./original.h line 151 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.093902587890625f (00000000 00000100 00011000 00001010)
+
+State 169 file ./original.h line 152 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.6880950927734375f (00000000 00000100 10110000 00100111)
+
+State 170 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.6880950927734375f))
+
+State 171 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.6880950927734375f))
+
+State 172 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.6880950927734375f))
+
+State 173 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.6880950927734375f))
+
+State 174 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.35455322265625f)
+
+State 175 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.8262176513671875f) * -0.35455322265625f
+
+State 176 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.44970703125f)
+
+State 177 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.292938232421875f + (float)((unsigned int)0f) * -0.44970703125f
+
+State 178 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.298919677734375f)
+
+State 179 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.292938232421875f + (float)((unsigned int)1.9283447265625f) * -0.298919677734375f
+
+State 180 file ./original.h line 148 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.2737884521484375f)
+
+State 181 file ./original.h line 149 column 5 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.8693695068359375f + (float)((unsigned int)0.9656829833984375f) * -0.2737884521484375f
+
+State 182 file ./original.h line 151 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.1337738037109375f (11111111 11111110 11011101 11000001)
+
+State 183 file ./original.h line 152 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.2870941162109375f (11111111 11111110 10110110 10000001)
+
+State 184 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.2870941162109375f))
+
+State 185 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.2870941162109375f))
+
+State 186 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.2870941162109375f))
+
+State 187 file ./original.h line 153 column 4 function node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.2870941162109375f))
+
+State 188 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.181060791015625f) > 0f ? (float)((unsigned int)-0.181060791015625f) : 0f)))
+
+State 189 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.181060791015625f) > 0f ? (float)((unsigned int)-0.181060791015625f) : 0f)))
+
+State 190 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.181060791015625f) > 0f ? (float)((unsigned int)-0.181060791015625f) : 0f)))
+
+State 191 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.181060791015625f) > 0f ? (float)((unsigned int)-0.181060791015625f) : 0f)))
+
+State 192 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.160888671875f) > 0f ? (float)((unsigned int)1.160888671875f) : 0f)))
+
+State 193 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.160888671875f) > 0f ? (float)((unsigned int)1.160888671875f) : 0f)))
+
+State 194 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.160888671875f) > 0f ? (float)((unsigned int)1.160888671875f) : 0f)))
+
+State 195 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.160888671875f) > 0f ? (float)((unsigned int)1.160888671875f) : 0f)))
+
+State 196 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.6880950927734375f) > 0f ? (float)((unsigned int)4.6880950927734375f) : 0f)))
+
+State 197 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.6880950927734375f) > 0f ? (float)((unsigned int)4.6880950927734375f) : 0f)))
+
+State 198 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.6880950927734375f) > 0f ? (float)((unsigned int)4.6880950927734375f) : 0f)))
+
+State 199 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.6880950927734375f) > 0f ? (float)((unsigned int)4.6880950927734375f) : 0f)))
+
+State 200 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.2870941162109375f) > 0f ? (float)((unsigned int)-1.2870941162109375f) : 0f)))
+
+State 201 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.2870941162109375f) > 0f ? (float)((unsigned int)-1.2870941162109375f) : 0f)))
+
+State 202 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.2870941162109375f) > 0f ? (float)((unsigned int)-1.2870941162109375f) : 0f)))
+
+State 203 file ./original.h line 168 column 3 function node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.2870941162109375f) > 0f ? (float)((unsigned int)-1.2870941162109375f) : 0f)))
+
+State 204 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.4292144775390625f)
+
+State 205 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0f) * 0.4292144775390625f
+
+State 206 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.9064178466796875f)
+
+State 207 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)1.160888671875f) * 1.9064178466796875f
+
+State 208 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-1.7469024658203125f)
+
+State 209 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 2.213134765625f + (float)((unsigned int)4.6880950927734375f) * -1.7469024658203125f
+
+State 210 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.4925079345703125f)
+
+State 211 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -5.9765167236328125f + (float)((unsigned int)0f) * 0.4925079345703125f
+
+State 212 file ./original.h line 197 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -5.9765167236328125f (11111111 11111010 00000110 00000011)
+
+State 213 file ./original.h line 198 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -5.992401123046875f (11111111 11111010 00000001 11110010)
+
+State 214 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.992401123046875f))
+
+State 215 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.992401123046875f))
+
+State 216 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.992401123046875f))
+
+State 217 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.992401123046875f))
+
+State 218 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.1558685302734375f)
+
+State 219 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0f) * -0.1558685302734375f
+
+State 220 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.9574432373046875f)
+
+State 221 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)1.160888671875f) * 0.9574432373046875f
+
+State 222 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.477569580078125f)
+
+State 223 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 1.111480712890625f + (float)((unsigned int)4.6880950927734375f) * 0.477569580078125f
+
+State 224 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.4304962158203125f)
+
+State 225 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 3.350372314453125f + (float)((unsigned int)0f) * 0.4304962158203125f
+
+State 226 file ./original.h line 197 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.350372314453125f (00000000 00000011 01011001 10110010)
+
+State 227 file ./original.h line 198 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.83251953125f (00000000 00000011 11010101 00100000)
+
+State 228 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.83251953125f))
+
+State 229 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.83251953125f))
+
+State 230 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.83251953125f))
+
+State 231 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.83251953125f))
+
+State 232 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.0798187255859375f)
+
+State 233 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0f) * -0.0798187255859375f
+
+State 234 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-2.2888031005859375f)
+
+State 235 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)1.160888671875f) * -2.2888031005859375f
+
+State 236 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.4965057373046875f)
+
+State 237 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -2.6570587158203125f + (float)((unsigned int)4.6880950927734375f) * 1.4965057373046875f
+
+State 238 file ./original.h line 194 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.2468109130859375f)
+
+State 239 file ./original.h line 195 column 5 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 4.3586883544921875f + (float)((unsigned int)0f) * -0.2468109130859375f
+
+State 240 file ./original.h line 197 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 4.3586883544921875f (00000000 00000100 01011011 11010011)
+
+State 241 file ./original.h line 198 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.8325653076171875f (00000000 00000011 11010101 00100011)
+
+State 242 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8325653076171875f))
+
+State 243 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8325653076171875f))
+
+State 244 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8325653076171875f))
+
+State 245 file ./original.h line 199 column 4 function node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8325653076171875f))
+
+State 246 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 247 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 248 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 249 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.704132080078125f))))
+
+State 250 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 251 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 252 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 253 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.2866058349609375f))))
+
+State 254 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 255 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 256 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 257 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.645263671875f))))
+
+State 258 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 259 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 260 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 261 file ./quantized.h line 76 column 3 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  output_[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.5864410400390625f))))
+
+State 262 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.4693603515625f)
+
+State 263 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.4693603515625f
+
+State 264 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.102294921875f)
+
+State 265 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3304901123046875f + (float)((unsigned int)0.2866058349609375f) * 0.102294921875f
+
+State 266 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.3028717041015625f)
+
+State 267 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.35980224609375f + (float)((unsigned int)0.645263671875f) * 0.3028717041015625f
+
+State 268 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.061065673828125f)
+
+State 269 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.5552215576171875f + (float)((unsigned int)0.5864410400390625f) * 1.061065673828125f
+
+State 270 file ./quantized.h line 105 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.177459716796875f (00000000 00000001 00101101 01101110)
+
+State 271 file ./quantized.h line 106 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.826446533203125f (00000000 00000000 11010011 10010010)
+
+State 272 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.826446533203125f))
+
+State 273 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.826446533203125f))
+
+State 274 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.826446533203125f))
+
+State 275 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)0.826446533203125f))
+
+State 276 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.33697509765625f)
+
+State 277 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.33697509765625f
+
+State 278 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.0160369873046875f)
+
+State 279 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.237274169921875f + (float)((unsigned int)0.2866058349609375f) * 0.0160369873046875f
+
+State 280 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.3630523681640625f)
+
+State 281 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.2418670654296875f + (float)((unsigned int)0.645263671875f) * -0.3630523681640625f
+
+State 282 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.4934234619140625f)
+
+State 283 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.007598876953125f + (float)((unsigned int)0.5864410400390625f) * -0.4934234619140625f
+
+State 284 file ./quantized.h line 105 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.281768798828125f (11111111 11111111 10110111 11011110)
+
+State 285 file ./quantized.h line 106 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.368011474609375f (11111111 11111111 10100001 11001010)
+
+State 286 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368011474609375f))
+
+State 287 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368011474609375f))
+
+State 288 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368011474609375f))
+
+State 289 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)-0.368011474609375f))
+
+State 290 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.7782440185546875f)
+
+State 291 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.7782440185546875f
+
+State 292 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.5897064208984375f)
+
+State 293 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.5479736328125f + (float)((unsigned int)0.2866058349609375f) * -0.5897064208984375f
+
+State 294 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.840423583984375f)
+
+State 295 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3789520263671875f + (float)((unsigned int)0.645263671875f) * 0.840423583984375f
+
+State 296 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)2.05194091796875f)
+
+State 297 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.921234130859375f + (float)((unsigned int)0.5864410400390625f) * 2.05194091796875f
+
+State 298 file ./quantized.h line 105 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 2.12457275390625f (00000000 00000010 00011111 11100100)
+
+State 299 file ./quantized.h line 106 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.928009033203125f (00000000 00000001 11101101 10010010)
+
+State 300 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.928009033203125f))
+
+State 301 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.928009033203125f))
+
+State 302 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.928009033203125f))
+
+State 303 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)1.928009033203125f))
+
+State 304 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.1644744873046875f)
+
+State 305 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.704132080078125f) * 0.1644744873046875f
+
+State 306 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.68798828125f)
+
+State 307 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.1157989501953125f + (float)((unsigned int)0.2866058349609375f) * 0.68798828125f
+
+State 308 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.2747955322265625f)
+
+State 309 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3129730224609375f + (float)((unsigned int)0.645263671875f) * -0.2747955322265625f
+
+State 310 file ./quantized.h line 102 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-1.0269775390625f)
+
+State 311 file ./quantized.h line 103 column 5 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.135650634765625f + (float)((unsigned int)0.5864410400390625f) * -1.0269775390625f
+
+State 312 file ./quantized.h line 105 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.46661376953125f (11111111 11111111 10001000 10001100)
+
+State 313 file ./quantized.h line 106 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.9655303955078125f (00000000 00000000 11110111 00101101)
+
+State 314 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9655303955078125f))
+
+State 315 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9655303955078125f))
+
+State 316 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9655303955078125f))
+
+State 317 file ./quantized.h line 107 column 4 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)0.9655303955078125f))
+
+State 318 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.826446533203125f) > 0f ? (float)((unsigned int)0.826446533203125f) : 0f)))
+
+State 319 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.826446533203125f) > 0f ? (float)((unsigned int)0.826446533203125f) : 0f)))
+
+State 320 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.826446533203125f) > 0f ? (float)((unsigned int)0.826446533203125f) : 0f)))
+
+State 321 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.826446533203125f) > 0f ? (float)((unsigned int)0.826446533203125f) : 0f)))
+
+State 322 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368011474609375f) > 0f ? (float)((unsigned int)-0.368011474609375f) : 0f)))
+
+State 323 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368011474609375f) > 0f ? (float)((unsigned int)-0.368011474609375f) : 0f)))
+
+State 324 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368011474609375f) > 0f ? (float)((unsigned int)-0.368011474609375f) : 0f)))
+
+State 325 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.368011474609375f) > 0f ? (float)((unsigned int)-0.368011474609375f) : 0f)))
+
+State 326 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.928009033203125f) > 0f ? (float)((unsigned int)1.928009033203125f) : 0f)))
+
+State 327 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.928009033203125f) > 0f ? (float)((unsigned int)1.928009033203125f) : 0f)))
+
+State 328 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.928009033203125f) > 0f ? (float)((unsigned int)1.928009033203125f) : 0f)))
+
+State 329 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.928009033203125f) > 0f ? (float)((unsigned int)1.928009033203125f) : 0f)))
+
+State 330 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9655303955078125f) > 0f ? (float)((unsigned int)0.9655303955078125f) : 0f)))
+
+State 331 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9655303955078125f) > 0f ? (float)((unsigned int)0.9655303955078125f) : 0f)))
+
+State 332 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9655303955078125f) > 0f ? (float)((unsigned int)0.9655303955078125f) : 0f)))
+
+State 333 file ./quantized.h line 122 column 3 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)0.9655303955078125f) > 0f ? (float)((unsigned int)0.9655303955078125f) : 0f)))
+
+State 334 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.0016632080078125f)
+
+State 335 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.826446533203125f) * -0.0016632080078125f
+
+State 336 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.190093994140625f)
+
+State 337 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.0013885498046875f + (float)((unsigned int)0f) * -0.190093994140625f
+
+State 338 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.3372650146484375f)
+
+State 339 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.0013885498046875f + (float)((unsigned int)1.928009033203125f) * -0.3372650146484375f
+
+State 340 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.55133056640625f)
+
+State 341 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.651641845703125f + (float)((unsigned int)0.9655303955078125f) * 0.55133056640625f
+
+State 342 file ./quantized.h line 151 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.11932373046875f (11111111 11111111 11100001 01110100)
+
+State 343 file ./quantized.h line 152 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.1814727783203125f (11111111 11111111 11010001 10001011)
+
+State 344 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.1814727783203125f))
+
+State 345 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.1814727783203125f))
+
+State 346 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.1814727783203125f))
+
+State 347 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [4])((float)((unsigned int)-0.1814727783203125f))
+
+State 348 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.5691680908203125f)
+
+State 349 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.826446533203125f) * -0.5691680908203125f
+
+State 350 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.0766448974609375f)
+
+State 351 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.47039794921875f + (float)((unsigned int)0f) * -0.0766448974609375f
+
+State 352 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-1.1809844970703125f)
+
+State 353 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.47039794921875f + (float)((unsigned int)1.928009033203125f) * -1.1809844970703125f
+
+State 354 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.6829833984375f)
+
+State 355 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -2.7473602294921875f + (float)((unsigned int)0.9655303955078125f) * 1.6829833984375f
+
+State 356 file ./quantized.h line 151 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.1223907470703125f (11111111 11111110 11100000 10101011)
+
+State 357 file ./quantized.h line 152 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 1.16070556640625f (00000000 00000001 00101001 00100100)
+
+State 358 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.16070556640625f))
+
+State 359 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.16070556640625f))
+
+State 360 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.16070556640625f))
+
+State 361 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [4])((float)((unsigned int)1.16070556640625f))
+
+State 362 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.88134765625f)
+
+State 363 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.826446533203125f) * 0.88134765625f
+
+State 364 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.3955078125f)
+
+State 365 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.7283782958984375f + (float)((unsigned int)0f) * 0.3955078125f
+
+State 366 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.9553070068359375f)
+
+State 367 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.7283782958984375f + (float)((unsigned int)1.928009033203125f) * 1.9553070068359375f
+
+State 368 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.4194793701171875f)
+
+State 369 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 4.4982147216796875f + (float)((unsigned int)0.9655303955078125f) * -0.4194793701171875f
+
+State 370 file ./quantized.h line 151 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.0931854248046875f (00000000 00000100 00010111 11011011)
+
+State 371 file ./quantized.h line 152 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.68743896484375f (00000000 00000100 10101111 11111100)
+
+State 372 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.68743896484375f))
+
+State 373 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.68743896484375f))
+
+State 374 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.68743896484375f))
+
+State 375 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [4])((float)((unsigned int)4.68743896484375f))
+
+State 376 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.3545379638671875f)
+
+State 377 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0.826446533203125f) * -0.3545379638671875f
+
+State 378 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.4495849609375f)
+
+State 379 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.2930145263671875f + (float)((unsigned int)0f) * -0.4495849609375f
+
+State 380 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.298797607421875f)
+
+State 381 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.2930145263671875f + (float)((unsigned int)1.928009033203125f) * -0.298797607421875f
+
+State 382 file ./quantized.h line 148 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.273712158203125f)
+
+State 383 file ./quantized.h line 149 column 5 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.869110107421875f + (float)((unsigned int)0.9655303955078125f) * -0.273712158203125f
+
+State 384 file ./quantized.h line 151 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.133392333984375f (11111111 11111110 11011101 11011010)
+
+State 385 file ./quantized.h line 152 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.28668212890625f (11111111 11111110 10110110 10011100)
+
+State 386 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.28668212890625f))
+
+State 387 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.28668212890625f))
+
+State 388 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.28668212890625f))
+
+State 389 file ./quantized.h line 153 column 4 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][3] = (float [4])((float)((unsigned int)-1.28668212890625f))
+
+State 390 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.1814727783203125f) > 0f ? (float)((unsigned int)-0.1814727783203125f) : 0f)))
+
+State 391 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.1814727783203125f) > 0f ? (float)((unsigned int)-0.1814727783203125f) : 0f)))
+
+State 392 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.1814727783203125f) > 0f ? (float)((unsigned int)-0.1814727783203125f) : 0f)))
+
+State 393 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-0.1814727783203125f) > 0f ? (float)((unsigned int)-0.1814727783203125f) : 0f)))
+
+State 394 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.16070556640625f) > 0f ? (float)((unsigned int)1.16070556640625f) : 0f)))
+
+State 395 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.16070556640625f) > 0f ? (float)((unsigned int)1.16070556640625f) : 0f)))
+
+State 396 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.16070556640625f) > 0f ? (float)((unsigned int)1.16070556640625f) : 0f)))
+
+State 397 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)1.16070556640625f) > 0f ? (float)((unsigned int)1.16070556640625f) : 0f)))
+
+State 398 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.68743896484375f) > 0f ? (float)((unsigned int)4.68743896484375f) : 0f)))
+
+State 399 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.68743896484375f) > 0f ? (float)((unsigned int)4.68743896484375f) : 0f)))
+
+State 400 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.68743896484375f) > 0f ? (float)((unsigned int)4.68743896484375f) : 0f)))
+
+State 401 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)4.68743896484375f) > 0f ? (float)((unsigned int)4.68743896484375f) : 0f)))
+
+State 402 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.28668212890625f) > 0f ? (float)((unsigned int)-1.28668212890625f) : 0f)))
+
+State 403 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.28668212890625f) > 0f ? (float)((unsigned int)-1.28668212890625f) : 0f)))
+
+State 404 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.28668212890625f) > 0f ? (float)((unsigned int)-1.28668212890625f) : 0f)))
+
+State 405 file ./quantized.h line 168 column 3 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  Y_ptr[(signed long int)i] = (float [4])((float)((unsigned int)((float)((unsigned int)-1.28668212890625f) > 0f ? (float)((unsigned int)-1.28668212890625f) : 0f)))
+
+State 406 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.429168701171875f)
+
+State 407 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0f) * 0.429168701171875f
+
+State 408 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.9064178466796875f)
+
+State 409 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)1.16070556640625f) * 1.9064178466796875f
+
+State 410 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-1.7468719482421875f)
+
+State 411 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 2.2127838134765625f + (float)((unsigned int)4.68743896484375f) * -1.7468719482421875f
+
+State 412 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.4925994873046875f)
+
+State 413 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -5.9755859375f + (float)((unsigned int)0f) * 0.4925994873046875f
+
+State 414 file ./quantized.h line 197 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -5.9755859375f (11111111 11111010 00000110 01000000)
+
+State 415 file ./quantized.h line 198 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -5.9915008544921875f (11111111 11111010 00000010 00101101)
+
+State 416 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.9915008544921875f))
+
+State 417 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.9915008544921875f))
+
+State 418 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.9915008544921875f))
+
+State 419 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][0] = (float [3])((float)((unsigned int)-5.9915008544921875f))
+
+State 420 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.1558990478515625f)
+
+State 421 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0f) * -0.1558990478515625f
+
+State 422 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.9575347900390625f)
+
+State 423 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)1.16070556640625f) * 0.9575347900390625f
+
+State 424 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.477508544921875f)
+
+State 425 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 1.1114044189453125f + (float)((unsigned int)4.68743896484375f) * 0.477508544921875f
+
+State 426 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)0.430572509765625f)
+
+State 427 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 3.3496856689453125f + (float)((unsigned int)0f) * 0.430572509765625f
+
+State 428 file ./quantized.h line 197 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.3496856689453125f (00000000 00000011 01011001 10000101)
+
+State 429 file ./quantized.h line 198 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.831939697265625f (00000000 00000011 11010100 11111010)
+
+State 430 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.831939697265625f))
+
+State 431 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.831939697265625f))
+
+State 432 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.831939697265625f))
+
+State 433 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][1] = (float [3])((float)((unsigned int)3.831939697265625f))
+
+State 434 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.0799102783203125f)
+
+State 435 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)0f) * -0.0799102783203125f
+
+State 436 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-2.2889404296875f)
+
+State 437 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = (float)((unsigned int)1.16070556640625f) * -2.2889404296875f
+
+State 438 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)1.49652099609375f)
+
+State 439 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -2.65679931640625f + (float)((unsigned int)4.68743896484375f) * 1.49652099609375f
+
+State 440 file ./quantized.h line 194 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = (float)((unsigned int)-0.2467193603515625f)
+
+State 441 file ./quantized.h line 195 column 5 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 4.3580474853515625f + (float)((unsigned int)0f) * -0.2467193603515625f
+
+State 442 file ./quantized.h line 197 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 4.3580474853515625f (00000000 00000100 01011011 10101001)
+
+State 443 file ./quantized.h line 198 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.8319244384765625f (00000000 00000011 11010100 11111001)
+
+State 444 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8319244384765625f))
+
+State 445 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8319244384765625f))
+
+State 446 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8319244384765625f))
+
+State 447 file ./quantized.h line 199 column 4 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  Y[(signed long int)r][2] = (float [3])((float)((unsigned int)3.8319244384765625f))
+
+State 448 file main_2_05-k4.c line 101 column 5 function check_top thread 0
+----------------------------------------------------
+  original_prediction = 2 (00000000 00000000 00000000 00000010)
+
+State 449 file main_2_05-k4.c line 102 column 2 function check_top thread 0
+----------------------------------------------------
+  quantized_prediction = 1 (00000000 00000000 00000000 00000001)
+
+State 450 file main_2_05-k4.c line 104 column 5 function check_top thread 0
+----------------------------------------------------
+  property_holds = 0 (00000000 00000000 00000000 00000000)
+
+State 451 file main_2_05-k4.c line 105 column 5 function check_top thread 0
+----------------------------------------------------
+Violated property:
+  file main_2_05-k4.c line 105 column 5 function check_top
+  Networks not equivalent.
+  (_Bool)property_holds
+
+
+** Results:
+main_2_05-k4.c, function check_top
+  FAILED       [check_top.assertion.1]  line 105  Networks not equivalent.
+
+** 1 of 1 properties failed
+
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux
