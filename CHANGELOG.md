@@ -2,6 +2,10 @@
 
 Dates are the days the work was recorded. "Delta" = weekly stage of the seminar.
 
+## 0.1.1 (2026-12-02)
+
+- CI found that 6 replay tests (`iris_4x2`, r = 0.05, NNEquiv, margin about 1.3e-6) give the opposite class on a GitHub runner CPU. They are now reported as `xfail` when the original's margin is below 1e-5 and both runtimes tie with the quantized network; every other replay stays strict. Documented in `docs/LIMITATIONS.md`. No code under `scripts/` changed.
+
 ## 0.1.0: first public release (2026-12-02)
 
 - Reorganised for public release: result tables moved to `results/`, seminar reports and slides to `seminar/`, Portuguese working notes to `docs/pt/`.
