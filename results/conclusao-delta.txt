@@ -1,0 +1,1 @@
+Preparei o ambiente isolado e executei um smoke test mínimo do CEG4N com NNEquiv: uma propriedade fornecida de Iris concluiu em 4,632 s, com saída 0 e bits [2, 2, 2]. A tentativa com três propriedades falhou no GLPK; a via ESBMC ficou bloqueada pela ausência de onnx2c. Este delta valida uma execução limitada do fluxo e não reproduz os resultados do artigo.

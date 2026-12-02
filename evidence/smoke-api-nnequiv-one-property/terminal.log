@@ -1,0 +1,20 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_3x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.01 --property-id 1.01
+Propriedade fornecida selecionada: 1.01
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_3x2', strategy='DONT', objective='single', size=0.01)
+
+Bits found: [2, 2, 2]
+
+[iris_3x2]:
+Verifying property: 1.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 1 | Total: 1 | Total Zonos Considered: 1 | Expected 1 (100.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 1 | Total: 1 | Total Zonos Considered: 1 | Expected 1 (100.0%)
+[iris_3x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [2, 2, 2]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_3x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.01", "--property-id", "1.01"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "single", "seed": 7777, "benchmark": "iris_3x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.01, "property_id": "1.01", "properties": 1, "external_timeout_seconds": 180, "started_utc": "2026-10-18T20:49:09.983415+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 4.632, "ended_utc": "2026-10-18T20:49:14.615891+00:00"}

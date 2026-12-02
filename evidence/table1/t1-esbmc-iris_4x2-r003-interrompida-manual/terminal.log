@@ -1,0 +1,13 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.03 --objective weighted
+Ajuste de compatibilidade ESBMC 8.5.0: template = @esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --interval-analysis @HEADERS 2>&1
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.03)
+
+Bits found: [3, 3, 3]
+
+[iris_4x2]:
+Verifying property: 1.03
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r003/abstractions/esbmc/iris_4x2/quantized.h
+
+[iris_4x2]:
+Verifying property: 2.03
+<PROJECT_ROOT>/runs/t1-esbmc-iris_4x2-r003/abstractions/esbmc/iris_4x2/quantized.h

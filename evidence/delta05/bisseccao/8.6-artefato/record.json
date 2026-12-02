@@ -1,0 +1,13 @@
+{
+ "versao": "8.6",
+ "opcoes": "artefato",
+ "resultado": "ERRO (irep2_cast_error)",
+ "solver": "",
+ "padrao": false,
+ "tempo_s": 0.64,
+ "mem_mib": 134,
+ "codigo": 70,
+ "parede_s": 0.7,
+ "versao_impressa": "8.6.0 64-bit x86_64 linux",
+ "comando": "<PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc main_1_01.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --interval-analysis --fixedbv -I<PROJECT_ROOT>/runs/d05-versoes/harness/iris_4x2-r001-b3_3_3"
+}

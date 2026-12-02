@@ -1,0 +1,1225 @@
+ESBMC version 6.10.0 64-bit x86_64 linux
+Target: 64-bit little-endian x86_64-unknown-linux with esbmc libc
+file main_2_05-k1.c: Parsing
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.474s
+GOTO program processing time: 0.008s
+Starting Bounded Model Checking
+Symex completed in: 0.133s (727 assignments)
+Slicing time: 0.002s (removed 416 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (311 assignments)
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.021s
+Solving with solver Boolector 3.2.1
+Encoding to solver time: 0.021s
+Runtime decision procedure: 260.839s
+Building error trace
+
+Counterexample:
+
+State 1 file original.h line 32 thread 0
+----------------------------------------------------
+  tensor_Gemm_0_weight = { { 0.4702301025390625f, 0.102264404296875f, 0.3022918701171875f, 1.0615997314453125f }, 
+    { 0.3364410400390625f, 0.0164031982421875f, -0.36279296875f, -0.493377685546875f }, 
+    { 0.7783355712890625f, -0.5904693603515625f, 0.8403778076171875f, 2.052947998046875f }, 
+    { 0.1645965576171875f, 0.687347412109375f, -0.274444580078125f, -1.0277252197265625f } }
+
+State 2 file original.h line 41 thread 0
+----------------------------------------------------
+  tensor_Gemm_1_weight = { { -0.0016326904296875f, -0.1900787353515625f, -0.337127685546875f, 0.5513763427734375f }, 
+    { -0.5692901611328125f, -0.0765380859375f, -1.1808624267578125f, 1.682891845703125f }, 
+    { 0.8813934326171875f, 0.3955535888671875f, 1.9553985595703125f, -0.41937255859375f }, 
+    { -0.35455322265625f, -0.44970703125f, -0.298919677734375f, -0.2737884521484375f } }
+
+State 3 file original.h line 50 thread 0
+----------------------------------------------------
+  tensor_Gemm_2_weight = { { 0.4292144775390625f, 1.9064178466796875f, -1.7469024658203125f, 0.4925079345703125f }, 
+    { -0.1558685302734375f, 0.9574432373046875f, 0.477569580078125f, 0.4304962158203125f }, 
+    { -0.0798187255859375f, -2.2888031005859375f, 1.4965057373046875f, -0.2468109130859375f } }
+
+State 4 file original.h line 58 thread 0
+----------------------------------------------------
+  tensor_onnx__Gemm_7 = ARRAY_OF(ARRAY_OF(0f))
+
+State 5 file original.h line 59 thread 0
+----------------------------------------------------
+  tensor_onnx__Gemm_9 = ARRAY_OF(ARRAY_OF(0f))
+
+State 6 file original.h line 60 thread 0
+----------------------------------------------------
+  tensor_onnx__Gemm_11 = ARRAY_OF(ARRAY_OF(0f))
+
+State 7 file original.h line 62 thread 0
+----------------------------------------------------
+  tensor_input = ARRAY_OF(ARRAY_OF(0f))
+
+State 8 file original.h line 63 thread 0
+----------------------------------------------------
+  tensor_input_3 = ARRAY_OF(ARRAY_OF(0f))
+
+State 9 file quantized.h line 32 thread 0
+----------------------------------------------------
+  quantized_tensor_Gemm_0_weight = { { 0.4693603515625f, 0.102294921875f, 0.3028717041015625f, 1.061065673828125f }, 
+    { 0.33697509765625f, 0.0160369873046875f, -0.3630523681640625f, -0.4934234619140625f }, 
+    { 0.7782440185546875f, -0.5897064208984375f, 0.840423583984375f, 2.05194091796875f }, 
+    { 0.1644744873046875f, 0.68798828125f, -0.2747955322265625f, -1.0269775390625f } }
+
+State 10 file quantized.h line 41 thread 0
+----------------------------------------------------
+  quantized_tensor_Gemm_1_weight = { { -0.0016632080078125f, -0.190093994140625f, -0.3372650146484375f, 0.55133056640625f }, 
+    { -0.5691680908203125f, -0.0766448974609375f, -1.1809844970703125f, 1.6829833984375f }, 
+    { 0.88134765625f, 0.3955078125f, 1.9553070068359375f, -0.4194793701171875f }, 
+    { -0.3545379638671875f, -0.4495849609375f, -0.298797607421875f, -0.273712158203125f } }
+
+State 11 file quantized.h line 50 thread 0
+----------------------------------------------------
+  quantized_tensor_Gemm_2_weight = { { 0.429168701171875f, 1.9064178466796875f, -1.7468719482421875f, 0.4925994873046875f }, 
+    { -0.1558990478515625f, 0.9575347900390625f, 0.477508544921875f, 0.430572509765625f }, 
+    { -0.0799102783203125f, -2.2889404296875f, 1.49652099609375f, -0.2467193603515625f } }
+
+State 12 file quantized.h line 58 thread 0
+----------------------------------------------------
+  quantized_tensor_onnx__Gemm_7 = ARRAY_OF(ARRAY_OF(0f))
+
+State 13 file quantized.h line 59 thread 0
+----------------------------------------------------
+  quantized_tensor_onnx__Gemm_9 = ARRAY_OF(ARRAY_OF(0f))
+
+State 14 file quantized.h line 60 thread 0
+----------------------------------------------------
+  quantized_tensor_onnx__Gemm_11 = ARRAY_OF(ARRAY_OF(0f))
+
+State 15 file quantized.h line 62 thread 0
+----------------------------------------------------
+  quantized_tensor_input = ARRAY_OF(ARRAY_OF(0f))
+
+State 16 file quantized.h line 63 thread 0
+----------------------------------------------------
+  quantized_tensor_input_3 = ARRAY_OF(ARRAY_OF(0f))
+
+State 17 file main_2_05-k1.c line 29 thread 0
+----------------------------------------------------
+  lower_bounds = { { 0.644439697265625f, 0.2833404541015625f, 0.5940704345703125f, 0.491668701171875f } }
+
+State 18 file main_2_05-k1.c line 35 thread 0
+----------------------------------------------------
+  upper_bounds = { { 0.74444580078125f, 0.383331298828125f, 0.694061279296875f, 0.5916595458984375f } }
+
+State 19 file main_2_05-k1.c line 45 function init_symbolic_input thread 0
+----------------------------------------------------
+  *(input + (signed long int)i) = 0.73931884765625f (00000000 00000000 10111101 01000100)
+
+State 20 file main_2_05-k1.c line 45 function init_symbolic_input thread 0
+----------------------------------------------------
+  *(input + (signed long int)i) = 0.2932891845703125f (00000000 00000000 01001011 00010101)
+
+State 21 file main_2_05-k1.c line 45 function init_symbolic_input thread 0
+----------------------------------------------------
+  *(input + (signed long int)i) = 0.692413330078125f (00000000 00000000 10110001 01000010)
+
+State 22 file main_2_05-k1.c line 45 function init_symbolic_input thread 0
+----------------------------------------------------
+  *(input + (signed long int)i) = 0.56402587890625f (00000000 00000000 10010000 01100100)
+
+State 23 file main_2_05-k1.c line 56 function add_input_assumptions thread 0
+----------------------------------------------------
+  (*(x + (signed long int)b))[0] = 0.73931884765625f (00000000 00000000 10111101 01000100)
+
+State 25 file main_2_05-k1.c line 56 function add_input_assumptions thread 0
+----------------------------------------------------
+  (*(x + (signed long int)b))[1] = 0.2932891845703125f (00000000 00000000 01001011 00010101)
+
+State 27 file main_2_05-k1.c line 56 function add_input_assumptions thread 0
+----------------------------------------------------
+  (*(x + (signed long int)b))[2] = 0.692413330078125f (00000000 00000000 10110001 01000010)
+
+State 29 file main_2_05-k1.c line 56 function add_input_assumptions thread 0
+----------------------------------------------------
+  (*(x + (signed long int)b))[3] = 0.56402587890625f (00000000 00000000 10010000 01100100)
+
+State 31 file original.h line 76 function node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.73931884765625f (00000000 00000000 10111101 01000100)
+
+State 32 file original.h line 76 function node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.2932891845703125f (00000000 00000000 01001011 00010101)
+
+State 33 file original.h line 76 function node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.692413330078125f (00000000 00000000 10110001 01000010)
+
+State 34 file original.h line 76 function node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.56402587890625f (00000000 00000000 10010000 01100100)
+
+State 35 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.4702301025390625f (00000000 00000000 01111000 01100001)
+
+State 36 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.34765625f (00000000 00000000 01011001 00000000)
+
+State 37 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.102264404296875f (00000000 00000000 00011010 00101110)
+
+State 38 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3776397705078125f (00000000 00000000 01100000 10101101)
+
+State 39 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.3022918701171875f (00000000 00000000 01001101 01100011)
+
+State 40 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.5869293212890625f (00000000 00000000 10010110 01000001)
+
+State 41 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 1.0615997314453125f (00000000 00000001 00001111 11000101)
+
+State 42 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 1.185699462890625f (00000000 00000001 00101111 10001010)
+
+State 43 file original.h line 105 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.1856842041015625f (00000000 00000001 00101111 10001001)
+
+State 44 file original.h line 106 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.833892822265625f (00000000 00000000 11010101 01111010)
+
+State 45 file original.h line 107 function node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[0] = 0.833892822265625f (00000000 00000000 11010101 01111010)
+
+State 46 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.3364410400390625f (00000000 00000000 01010110 00100001)
+
+State 47 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.2487335205078125f (00000000 00000000 00111111 10101101)
+
+State 48 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.0164031982421875f (00000000 00000000 00000100 00110011)
+
+State 49 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.2535400390625f (00000000 00000000 01000000 11101000)
+
+State 50 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.36279296875f (11111111 11111111 10100011 00100000)
+
+State 51 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.0023345947265625f (00000000 00000000 00000000 10011001)
+
+State 52 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.493377685546875f (11111111 11111111 10000001 10110010)
+
+State 53 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = -0.27593994140625f (11111111 11111111 10111001 01011100)
+
+State 54 file original.h line 105 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.2759552001953125f (11111111 11111111 10111001 01011011)
+
+State 55 file original.h line 106 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.3623046875f (11111111 11111111 10100011 01000000)
+
+State 56 file original.h line 107 function node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[1] = -0.3623046875f (11111111 11111111 10100011 01000000)
+
+State 57 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.7783355712890625f (00000000 00000000 11000111 01000001)
+
+State 58 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.575439453125f (00000000 00000000 10010011 01010000)
+
+State 59 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.5904693603515625f (11111111 11111111 01101000 11010111)
+
+State 60 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.402252197265625f (00000000 00000000 01100110 11111010)
+
+State 61 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.8403778076171875f (00000000 00000000 11010111 00100011)
+
+State 62 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.984130859375f (00000000 00000000 11111011 11110000)
+
+State 63 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 2.052947998046875f (00000000 00000010 00001101 10001110)
+
+State 64 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 2.14202880859375f (00000000 00000010 00100100 01011100)
+
+State 65 file original.h line 105 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 2.14202880859375f (00000000 00000010 00100100 01011100)
+
+State 66 file original.h line 106 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.9453887939453125f (00000000 00000001 11110010 00000101)
+
+State 67 file original.h line 107 function node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[2] = 1.9453887939453125f (00000000 00000001 11110010 00000101)
+
+State 68 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.1645965576171875f (00000000 00000000 00101010 00100011)
+
+State 69 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.1216888427734375f (00000000 00000000 00011111 00100111)
+
+State 70 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.687347412109375f (00000000 00000000 10101111 11110110)
+
+State 71 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3232879638671875f (00000000 00000000 01010010 11000011)
+
+State 72 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.274444580078125f (11111111 11111111 10111001 10111110)
+
+State 73 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.13323974609375f (00000000 00000000 00100010 00011100)
+
+State 74 file original.h line 102 function node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -1.0277252197265625f (11111111 11111110 11111000 11100111)
+
+State 75 file original.h line 103 function node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = -0.4464263916015625f (11111111 11111111 10001101 10110111)
+
+State 76 file original.h line 105 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.4464263916015625f (11111111 11111111 10001101 10110111)
+
+State 77 file original.h line 106 function node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.986175537109375f (00000000 00000000 11111100 01110110)
+
+State 78 file original.h line 107 function node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[3] = 0.986175537109375f (00000000 00000000 11111100 01110110)
+
+State 79 file original.h line 122 function node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0.833892822265625f (00000000 00000000 11010101 01111010)
+
+State 80 file original.h line 122 function node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0f (00000000 00000000 00000000 00000000)
+
+State 81 file original.h line 122 function node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 1.9453887939453125f (00000000 00000001 11110010 00000101)
+
+State 82 file original.h line 122 function node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0.986175537109375f (00000000 00000000 11111100 01110110)
+
+State 83 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.0016326904296875f (11111111 11111111 11111111 10010101)
+
+State 84 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.0013580322265625f (11111111 11111111 11111111 10100111)
+
+State 85 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.1900787353515625f (11111111 11111111 11001111 01010111)
+
+State 86 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.001373291015625f (11111111 11111111 11111111 10100110)
+
+State 87 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.337127685546875f (11111111 11111111 10101001 10110010)
+
+State 88 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.6572113037109375f (11111111 11111111 01010111 11000001)
+
+State 89 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 0.5513763427734375f (00000000 00000000 10001101 00100111)
+
+State 90 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.1134796142578125f (11111111 11111111 11100010 11110011)
+
+State 91 file original.h line 151 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.1134796142578125f (11111111 11111111 11100010 11110011)
+
+State 92 file original.h line 152 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.1755218505859375f (11111111 11111111 11010011 00010001)
+
+State 93 file original.h line 153 function node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[0] = -0.1755218505859375f (11111111 11111111 11010011 00010001)
+
+State 94 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.5692901611328125f (11111111 11111111 01101110 01000011)
+
+State 95 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.4747314453125f (11111111 11111111 10000110 01111000)
+
+State 96 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.0765380859375f (11111111 11111111 11101100 01101000)
+
+State 97 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.4747314453125f (11111111 11111111 10000110 01111000)
+
+State 98 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -1.1808624267578125f (11111111 11111110 11010001 10110011)
+
+State 99 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -2.77197265625f (11111111 11111101 00111010 01100000)
+
+State 100 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 1.682891845703125f (00000000 00000001 10101110 11010010)
+
+State 101 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -1.1123504638671875f (11111111 11111110 11100011 00111101)
+
+State 102 file original.h line 151 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.1123504638671875f (11111111 11111110 11100011 00111101)
+
+State 103 file original.h line 152 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 1.1708831787109375f (00000000 00000001 00101011 10111111)
+
+State 104 file original.h line 153 function node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[1] = 1.1708831787109375f (00000000 00000001 00101011 10111111)
+
+State 105 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 0.8813934326171875f (00000000 00000000 11100001 10100011)
+
+State 106 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.7349853515625f (00000000 00000000 10111100 00101000)
+
+State 107 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 0.3955535888671875f (00000000 00000000 01100101 01000011)
+
+State 108 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.7349853515625f (00000000 00000000 10111100 00101000)
+
+State 109 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 1.9553985595703125f (00000000 00000001 11110100 10010101)
+
+State 110 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 4.53900146484375f (00000000 00000100 10001001 11111100)
+
+State 111 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.41937255859375f (11111111 11111111 10010100 10100100)
+
+State 112 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 4.1254119873046875f (00000000 00000100 00100000 00011011)
+
+State 113 file original.h line 151 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.125396728515625f (00000000 00000100 00100000 00011010)
+
+State 114 file original.h line 152 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.7195892333984375f (00000000 00000100 10111000 00110111)
+
+State 115 file original.h line 153 function node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[2] = 4.7195892333984375f (00000000 00000100 10111000 00110111)
+
+State 116 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.35455322265625f (11111111 11111111 10100101 00111100)
+
+State 117 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.295654296875f (11111111 11111111 10110100 01010000)
+
+State 118 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.44970703125f (11111111 11111111 10001100 11100000)
+
+State 119 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.2956695556640625f (11111111 11111111 10110100 01001111)
+
+State 120 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.298919677734375f (11111111 11111111 10110011 01111010)
+
+State 121 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.8771820068359375f (11111111 11111111 00011111 01110001)
+
+State 122 file original.h line 148 function node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.2737884521484375f (11111111 11111111 10111001 11101001)
+
+State 123 file original.h line 149 function node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -1.1472015380859375f (11111111 11111110 11011010 01010001)
+
+State 124 file original.h line 151 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.1472015380859375f (11111111 11111110 11011010 01010001)
+
+State 125 file original.h line 152 function node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.3005218505859375f (11111111 11111110 10110011 00010001)
+
+State 126 file original.h line 153 function node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[3] = -1.3005218505859375f (11111111 11111110 10110011 00010001)
+
+State 127 file original.h line 168 function node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0f (00000000 00000000 00000000 00000000)
+
+State 128 file original.h line 168 function node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 1.1708831787109375f (00000000 00000001 00101011 10111111)
+
+State 129 file original.h line 168 function node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 4.7195892333984375f (00000000 00000100 10111000 00110111)
+
+State 130 file original.h line 168 function node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0f (00000000 00000000 00000000 00000000)
+
+State 131 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.4292144775390625f (00000000 00000000 01101101 11100001)
+
+State 132 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 0f (00000000 00000000 00000000 00000000)
+
+State 133 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 1.9064178466796875f (00000000 00000001 11101000 00001011)
+
+State 134 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 2.2321929931640625f (00000000 00000010 00111011 01110001)
+
+State 135 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -1.7469024658203125f (11111111 11111110 01000000 11001011)
+
+State 136 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -6.012481689453125f (11111111 11111001 11111100 11001110)
+
+State 137 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.4925079345703125f (00000000 00000000 01111110 00010101)
+
+State 138 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -6.0124969482421875f (11111111 11111001 11111100 11001101)
+
+State 139 file original.h line 197 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -6.0124969482421875f (11111111 11111001 11111100 11001101)
+
+State 140 file original.h line 198 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -6.02838134765625f (11111111 11111001 11111000 10111100)
+
+State 141 file original.h line 199 function node_Gemm_5 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[0] = -6.02838134765625f (11111111 11111001 11111000 10111100)
+
+State 142 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -0.1558685302734375f (11111111 11111111 11011000 00011001)
+
+State 143 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 0f (00000000 00000000 00000000 00000000)
+
+State 144 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.9574432373046875f (00000000 00000000 11110101 00011011)
+
+State 145 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 1.1210479736328125f (00000000 00000001 00011110 11111101)
+
+State 146 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.477569580078125f (00000000 00000000 01111010 01000010)
+
+State 147 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 3.3749847412109375f (00000000 00000011 01011111 11111111)
+
+State 148 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.4304962158203125f (00000000 00000000 01101110 00110101)
+
+State 149 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 3.374969482421875f (00000000 00000011 01011111 11111110)
+
+State 150 file original.h line 197 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.374969482421875f (00000000 00000011 01011111 11111110)
+
+State 151 file original.h line 198 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.85711669921875f (00000000 00000011 11011011 01101100)
+
+State 152 file original.h line 199 function node_Gemm_5 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[1] = 3.85711669921875f (00000000 00000011 11011011 01101100)
+
+State 153 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -0.0798187255859375f (11111111 11111111 11101011 10010001)
+
+State 154 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 0f (00000000 00000000 00000000 00000000)
+
+State 155 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -2.2888031005859375f (11111111 11111101 10110110 00010001)
+
+State 156 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -2.6799163818359375f (11111111 11111101 01010001 11110001)
+
+State 157 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 1.4965057373046875f (00000000 00000001 01111111 00011011)
+
+State 158 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 4.382965087890625f (00000000 00000100 01100010 00001010)
+
+State 159 file original.h line 194 function node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -0.2468109130859375f (11111111 11111111 11000000 11010001)
+
+State 160 file original.h line 195 function node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 4.3829498291015625f (00000000 00000100 01100010 00001001)
+
+State 161 file original.h line 197 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 4.3829498291015625f (00000000 00000100 01100010 00001001)
+
+State 162 file original.h line 198 function node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.8568267822265625f (00000000 00000011 11011011 01011001)
+
+State 163 file original.h line 199 function node_Gemm_5 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[2] = 3.8568267822265625f (00000000 00000011 11011011 01011001)
+
+State 164 file quantized.h line 76 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.73931884765625f (00000000 00000000 10111101 01000100)
+
+State 165 file quantized.h line 76 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.2932891845703125f (00000000 00000000 01001011 00010101)
+
+State 166 file quantized.h line 76 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.692413330078125f (00000000 00000000 10110001 01000010)
+
+State 167 file quantized.h line 76 function quantized_node_Flatten_0 thread 0
+----------------------------------------------------
+  *(output_ + (signed long int)i) = 0.56402587890625f (00000000 00000000 10010000 01100100)
+
+State 168 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.4693603515625f (00000000 00000000 01111000 00101000)
+
+State 169 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3470001220703125f (00000000 00000000 01011000 11010101)
+
+State 170 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.102294921875f (00000000 00000000 00011010 00110000)
+
+State 171 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3769989013671875f (00000000 00000000 01100000 10000011)
+
+State 172 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.3028717041015625f (00000000 00000000 01001101 10001001)
+
+State 173 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.5867156982421875f (00000000 00000000 10010110 00110011)
+
+State 174 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 1.061065673828125f (00000000 00000001 00001111 10100010)
+
+State 175 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 1.1851654052734375f (00000000 00000001 00101111 01100111)
+
+State 176 file quantized.h line 105 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.1851654052734375f (00000000 00000001 00101111 01100111)
+
+State 177 file quantized.h line 106 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.8341522216796875f (00000000 00000000 11010101 10001011)
+
+State 178 file quantized.h line 107 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[0] = 0.8341522216796875f (00000000 00000000 11010101 10001011)
+
+State 179 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.33697509765625f (00000000 00000000 01010110 01000100)
+
+State 180 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.2491302490234375f (00000000 00000000 00111111 11000111)
+
+State 181 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.0160369873046875f (00000000 00000000 00000100 00011011)
+
+State 182 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.2538299560546875f (00000000 00000000 01000000 11111011)
+
+State 183 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.3630523681640625f (11111111 11111111 10100011 00001111)
+
+State 184 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.00244140625f (00000000 00000000 00000000 10100000)
+
+State 185 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.4934234619140625f (11111111 11111111 10000001 10101111)
+
+State 186 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = -0.2758636474609375f (11111111 11111111 10111001 01100001)
+
+State 187 file quantized.h line 105 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.2758636474609375f (11111111 11111111 10111001 01100001)
+
+State 188 file quantized.h line 106 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.3621063232421875f (11111111 11111111 10100011 01001101)
+
+State 189 file quantized.h line 107 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[1] = -0.3621063232421875f (11111111 11111111 10100011 01001101)
+
+State 190 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.7782440185546875f (00000000 00000000 11000111 00111011)
+
+State 191 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.5753631591796875f (00000000 00000000 10010011 01001011)
+
+State 192 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.5897064208984375f (11111111 11111111 01101001 00001001)
+
+State 193 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.40240478515625f (00000000 00000000 01100111 00000100)
+
+State 194 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.840423583984375f (00000000 00000000 11010111 00100110)
+
+State 195 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.9843292236328125f (00000000 00000000 11111011 11111101)
+
+State 196 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 2.05194091796875f (00000000 00000010 00001101 01001100)
+
+State 197 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 2.14166259765625f (00000000 00000010 00100100 01000100)
+
+State 198 file quantized.h line 105 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 2.1416473388671875f (00000000 00000010 00100100 01000011)
+
+State 199 file quantized.h line 106 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 1.9450836181640625f (00000000 00000001 11110001 11110001)
+
+State 200 file quantized.h line 107 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[2] = 1.9450836181640625f (00000000 00000001 11110001 11110001)
+
+State 201 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.1644744873046875f (00000000 00000000 00101010 00011011)
+
+State 202 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.1215972900390625f (00000000 00000000 00011111 00100001)
+
+State 203 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = 0.68798828125f (00000000 00000000 10110000 00100000)
+
+State 204 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.3233795166015625f (00000000 00000000 01010010 11001001)
+
+State 205 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -0.2747955322265625f (11111111 11111111 10111001 10100111)
+
+State 206 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = 0.133087158203125f (00000000 00000000 00100010 00010010)
+
+State 207 file quantized.h line 102 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  B_el = -1.0269775390625f (11111111 11111110 11111001 00011000)
+
+State 208 file quantized.h line 103 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  ABrc = -0.4461517333984375f (11111111 11111111 10001101 11001001)
+
+State 209 file quantized.h line 105 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = -0.4461669921875f (11111111 11111111 10001101 11001000)
+
+State 210 file quantized.h line 106 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  tmp = 0.9859771728515625f (00000000 00000000 11111100 01101001)
+
+State 211 file quantized.h line 107 function quantized_node_Gemm_1 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[3] = 0.9859771728515625f (00000000 00000000 11111100 01101001)
+
+State 212 file quantized.h line 122 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0.8341522216796875f (00000000 00000000 11010101 10001011)
+
+State 213 file quantized.h line 122 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0f (00000000 00000000 00000000 00000000)
+
+State 214 file quantized.h line 122 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 1.9450836181640625f (00000000 00000001 11110001 11110001)
+
+State 215 file quantized.h line 122 function quantized_node_Relu_2 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0.9859771728515625f (00000000 00000000 11111100 01101001)
+
+State 216 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.0016632080078125f (11111111 11111111 11111111 10010011)
+
+State 217 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.0013885498046875f (11111111 11111111 11111111 10100101)
+
+State 218 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.190093994140625f (11111111 11111111 11001111 01010110)
+
+State 219 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.0013885498046875f (11111111 11111111 11111111 10100101)
+
+State 220 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.3372650146484375f (11111111 11111111 10101001 10101001)
+
+State 221 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.6573944091796875f (11111111 11111111 01010111 10110101)
+
+State 222 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 0.55133056640625f (00000000 00000000 10001101 00100100)
+
+State 223 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.1138153076171875f (11111111 11111111 11100010 11011101)
+
+State 224 file quantized.h line 151 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.1138153076171875f (11111111 11111111 11100010 11011101)
+
+State 225 file quantized.h line 152 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -0.17596435546875f (11111111 11111111 11010010 11110100)
+
+State 226 file quantized.h line 153 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[0] = -0.17596435546875f (11111111 11111111 11010010 11110100)
+
+State 227 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.5691680908203125f (11111111 11111111 01101110 01001011)
+
+State 228 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.4747772216796875f (11111111 11111111 10000110 01110101)
+
+State 229 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.0766448974609375f (11111111 11111111 11101100 01100001)
+
+State 230 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.4747772216796875f (11111111 11111111 10000110 01110101)
+
+State 231 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -1.1809844970703125f (11111111 11111110 11010001 10101011)
+
+State 232 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -2.7718963623046875f (11111111 11111101 00111010 01100101)
+
+State 233 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 1.6829833984375f (00000000 00000001 10101110 11011000)
+
+State 234 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -1.112518310546875f (11111111 11111110 11100011 00110010)
+
+State 235 file quantized.h line 151 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.112518310546875f (11111111 11111110 11100011 00110010)
+
+State 236 file quantized.h line 152 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 1.1705780029296875f (00000000 00000001 00101011 10101011)
+
+State 237 file quantized.h line 153 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[1] = 1.1705780029296875f (00000000 00000001 00101011 10101011)
+
+State 238 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 0.88134765625f (00000000 00000000 11100001 10100000)
+
+State 239 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.7351837158203125f (00000000 00000000 10111100 00110101)
+
+State 240 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 0.3955078125f (00000000 00000000 01100101 01000000)
+
+State 241 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 0.73516845703125f (00000000 00000000 10111100 00110100)
+
+State 242 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = 1.9553070068359375f (00000000 00000001 11110100 10001111)
+
+State 243 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 4.5384063720703125f (00000000 00000100 10001001 11010101)
+
+State 244 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.4194793701171875f (11111111 11111111 10010100 10011101)
+
+State 245 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = 4.1248016357421875f (00000000 00000100 00011111 11110011)
+
+State 246 file quantized.h line 151 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.124786376953125f (00000000 00000100 00011111 11110010)
+
+State 247 file quantized.h line 152 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = 4.7190399169921875f (00000000 00000100 10111000 00010011)
+
+State 248 file quantized.h line 153 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[2] = 4.7190399169921875f (00000000 00000100 10111000 00010011)
+
+State 249 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.3545379638671875f (11111111 11111111 10100101 00111101)
+
+State 250 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.295745849609375f (11111111 11111111 10110100 01001010)
+
+State 251 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.4495849609375f (11111111 11111111 10001100 11101000)
+
+State 252 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.295745849609375f (11111111 11111111 10110100 01001010)
+
+State 253 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.298797607421875f (11111111 11111111 10110011 10000010)
+
+State 254 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -0.8769378662109375f (11111111 11111111 00011111 10000001)
+
+State 255 file quantized.h line 148 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  B_el = -0.273712158203125f (11111111 11111111 10111001 11101110)
+
+State 256 file quantized.h line 149 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  ABrc = -1.1468048095703125f (11111111 11111110 11011010 01101011)
+
+State 257 file quantized.h line 151 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.146820068359375f (11111111 11111110 11011010 01101010)
+
+State 258 file quantized.h line 152 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  tmp = -1.30010986328125f (11111111 11111110 10110011 00101100)
+
+State 259 file quantized.h line 153 function quantized_node_Gemm_3 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[3] = -1.30010986328125f (11111111 11111110 10110011 00101100)
+
+State 260 file quantized.h line 168 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0f (00000000 00000000 00000000 00000000)
+
+State 261 file quantized.h line 168 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 1.1705780029296875f (00000000 00000001 00101011 10101011)
+
+State 262 file quantized.h line 168 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 4.7190399169921875f (00000000 00000100 10111000 00010011)
+
+State 263 file quantized.h line 168 function quantized_node_Relu_4 thread 0
+----------------------------------------------------
+  *(Y_ptr + (signed long int)i) = 0f (00000000 00000000 00000000 00000000)
+
+State 264 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.429168701171875f (00000000 00000000 01101101 11011110)
+
+State 265 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 0f (00000000 00000000 00000000 00000000)
+
+State 266 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 1.9064178466796875f (00000000 00000001 11101000 00001011)
+
+State 267 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 2.2316131591796875f (00000000 00000010 00111011 01001011)
+
+State 268 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -1.7468719482421875f (11111111 11111110 01000000 11001101)
+
+State 269 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -6.011962890625f (11111111 11111001 11111100 11110000)
+
+State 270 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.4925994873046875f (00000000 00000000 01111110 00011011)
+
+State 271 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -6.011962890625f (11111111 11111001 11111100 11110000)
+
+State 272 file quantized.h line 197 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -6.011962890625f (11111111 11111001 11111100 11110000)
+
+State 273 file quantized.h line 198 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = -6.0278778076171875f (11111111 11111001 11111000 11011101)
+
+State 274 file quantized.h line 199 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[0] = -6.0278778076171875f (11111111 11111001 11111000 11011101)
+
+State 275 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -0.1558990478515625f (11111111 11111111 11011000 00010111)
+
+State 276 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 0f (00000000 00000000 00000000 00000000)
+
+State 277 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.9575347900390625f (00000000 00000000 11110101 00100001)
+
+State 278 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 1.1208648681640625f (00000000 00000001 00011110 11110001)
+
+State 279 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.477508544921875f (00000000 00000000 01111010 00111110)
+
+State 280 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 3.3742523193359375f (00000000 00000011 01011111 11001111)
+
+State 281 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 0.430572509765625f (00000000 00000000 01101110 00111010)
+
+State 282 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 3.374237060546875f (00000000 00000011 01011111 11001110)
+
+State 283 file quantized.h line 197 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.374237060546875f (00000000 00000011 01011111 11001110)
+
+State 284 file quantized.h line 198 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.8564910888671875f (00000000 00000011 11011011 01000011)
+
+State 285 file quantized.h line 199 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[1] = 3.8564910888671875f (00000000 00000011 11011011 01000011)
+
+State 286 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -0.0799102783203125f (11111111 11111111 11101011 10001011)
+
+State 287 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 0f (00000000 00000000 00000000 00000000)
+
+State 288 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -2.2889404296875f (11111111 11111101 10110110 00001000)
+
+State 289 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = -2.67938232421875f (11111111 11111101 01010010 00010100)
+
+State 290 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = 1.49652099609375f (00000000 00000001 01111111 00011100)
+
+State 291 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 4.38275146484375f (00000000 00000100 01100001 11111100)
+
+State 292 file quantized.h line 194 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  B_el = -0.2467193603515625f (11111111 11111111 11000000 11010111)
+
+State 293 file quantized.h line 195 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  ABrc = 4.3827362060546875f (00000000 00000100 01100001 11111011)
+
+State 294 file quantized.h line 197 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 4.3827362060546875f (00000000 00000100 01100001 11111011)
+
+State 295 file quantized.h line 198 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  tmp = 3.8566131591796875f (00000000 00000011 11011011 01001011)
+
+State 296 file quantized.h line 199 function quantized_node_Gemm_5 thread 0
+----------------------------------------------------
+  (*(Y + (signed long int)r))[2] = 3.8566131591796875f (00000000 00000011 11011011 01001011)
+
+State 297 file main_2_05-k1.c line 101 function check_top thread 0
+----------------------------------------------------
+  original_prediction = 1 (00000000 00000000 00000000 00000001)
+
+State 298 file main_2_05-k1.c line 102 function check_top thread 0
+----------------------------------------------------
+  quantized_prediction = 2 (00000000 00000000 00000000 00000010)
+
+State 299 file main_2_05-k1.c line 104 function check_top thread 0
+----------------------------------------------------
+  property_holds = 0 (00000000 00000000 00000000 00000000)
+
+State 300 file main_2_05-k1.c line 105 function check_top thread 0
+----------------------------------------------------
+Violated property:
+  file main_2_05-k1.c line 105 function check_top
+  Networks not equivalent.
+  (_Bool)property_holds
+
+
+VERIFICATION FAILED

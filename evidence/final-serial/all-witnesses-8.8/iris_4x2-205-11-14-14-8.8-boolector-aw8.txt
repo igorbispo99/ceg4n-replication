@@ -1,0 +1,47 @@
+Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing main_2_05.c
+Converting
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol signgam declared at file /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/math.h line 742 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.173s
+GOTO program processing time: 0.005s
+Starting Bounded Model Checking
+Symex completed in: 0.086s (996 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.002s (removed 537 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (459 assignments)
+Slicing time: 0.002s (removed 0 assignments)
+Solving claim 'Networks not equivalent. at file main_2_05.c line 105 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.011s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 88.974s
+ERROR: Boolector error encountered
+[boolector] boolector_eq: nodes must have equal sorts
+
+ESBMC version 8.8.0 64-bit aarch64 macos
+time: command terminated abnormally
+       89.31 real        89.11 user         0.19 sys
+           586121216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              231416  page reclaims
+                  81  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+                 364  involuntary context switches
+        845653263217  instructions retired
+        335698525634  cycles elapsed
+           523437616  peak memory footprint
+rc=134

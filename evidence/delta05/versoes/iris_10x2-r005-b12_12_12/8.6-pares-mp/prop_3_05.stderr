@@ -1,0 +1,67 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing pares_3_05.c
+Converting
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol signgam declared at file /usr/include/math.h line 991 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 13 column 1
+Generating GOTO Program
+GOTO program creation time: 0.401s
+GOTO program processing time: 0.013s
+Starting Bounded Model Checking
+Symex completed in: 0.512s (2062 assignments)
+Caching time: 0.001s (removed 0 assertions)
+Slicing time: 0.012s (removed 855 assignments)
+Generated 6 VCC(s), 6 remaining after simplification (1207 assignments)
+Slicing time: 0.010s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (0->1) at file pares_3_05.c line 104 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.106s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 104.990s
+Slicing time: 0.008s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (0->2) at file pares_3_05.c line 105 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.066s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 217.563s
+Slicing time: 0.019s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (1->0) at file pares_3_05.c line 106 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.117s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 185.406s
+Slicing time: 0.011s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (1->2) at file pares_3_05.c line 107 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.069s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 140.469s
+Slicing time: 0.018s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (2->0) at file pares_3_05.c line 108 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.078s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 107.013s
+Slicing time: 0.023s (removed 0 assignments)
+Solving claim 'Networks not equivalent. (2->1) at file pares_3_05.c line 109 column 5 function check_top' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.121s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 191.754s
+BMC program time: 949.079s
+
+** Results:
+pares_3_05.c, function check_top
+  PASSED       [check_top.assertion.1]  line 104  Networks not equivalent. (0->1)
+  PASSED       [check_top.assertion.2]  line 105  Networks not equivalent. (0->2)
+  PASSED       [check_top.assertion.3]  line 106  Networks not equivalent. (1->0)
+  PASSED       [check_top.assertion.4]  line 107  Networks not equivalent. (1->2)
+  PASSED       [check_top.assertion.5]  line 108  Networks not equivalent. (2->0)
+  PASSED       [check_top.assertion.6]  line 109  Networks not equivalent. (2->1)
+
+** 0 of 6 properties failed, 6 passed
+Solver: Boolector 3.2.4 • Decision procedure total time: 947.752s • Avg: 157.958s/property
+
+VERIFICATION SUCCESSFUL

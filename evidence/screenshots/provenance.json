@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-18",
+  "method": "Real screenshot from the Codex browser showing ttyd 1.7.7 PTY, bound to 127.0.0.1, readonly. The PTY launched bash scripts/visual_smoke.sh and ran a new CEG4N process. No terminal image was generated or reconstructed from a transcript. Full and clipped screenshots retained.",
+  "runs": [
+    "visual-nnequiv-1-v2",
+    "visual-nnequiv-3-v2"
+  ],
+  "images": [
+    {
+      "file": "evidence/screenshots/ceg4n-nnequiv-full.jpg",
+      "sha256": "a7f9173de7a09a9b5099746f07dd6130bce683de748f618cd986533e3cfb2c10"
+    },
+    {
+      "file": "evidence/screenshots/ceg4n-nnequiv.jpg",
+      "sha256": "24998ad2d423f6cdcf7dcf6352871763cf590abb140611825b5356449886a178"
+    },
+    {
+      "file": "evidence/screenshots/ceg4n-glpk-full.jpg",
+      "sha256": "2b00c9ec70402bc6270b72e0cc6498f87c4827f4c9bd5c7522ebcf2e66f29b41"
+    },
+    {
+      "file": "evidence/screenshots/ceg4n-glpk.jpg",
+      "sha256": "003e84a1155e9142610d1e09024271b8d9ce4b8a856f81d0a7436819f7c2f250"
+    }
+  ]
+}

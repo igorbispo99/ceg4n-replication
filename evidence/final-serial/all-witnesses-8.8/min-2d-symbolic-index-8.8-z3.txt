@@ -1,0 +1,33 @@
+Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing min-2d-symbolic-index.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.080s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (24 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 16 assignments)
+Generated 3 VCC(s), 3 remaining after simplification (8 assignments)
+Slicing time: 0.000s (removed 1 assignments)
+Solving claim 'array bounds violated: array `a'[] lower bound at file min-2d-symbolic-index.c line 9 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.000s
+Slicing time: 0.000s (removed 1 assignments)
+Solving claim 'array bounds violated: array `a'[] upper bound at file min-2d-symbolic-index.c line 9 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.000s
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'a[0][k] != 5 at file min-2d-symbolic-index.c line 9 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.001s
+ERROR: Z3 error Sorts (Array (_ BitVec 2) (_ BitVec 32)) and (_ BitVec 32) are incompatible encountered
+ESBMC version 8.8.0 64-bit aarch64 macos
+rc=134

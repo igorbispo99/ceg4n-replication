@@ -1,0 +1,423 @@
+Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing control-1d-symbolic-index.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.079s
+Summarised 1 array loop(s)
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (31 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 18 assignments)
+Generated 5 VCC(s), 5 remaining after simplification (13 assignments)
+Slicing time: 0.000s (removed 2 assignments)
+Solving claim 'array bounds violated: array `a' lower bound at file control-1d-symbolic-index.c line 4 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.000s
+Slicing time: 0.000s (removed 2 assignments)
+Solving claim 'array bounds violated: array `a' upper bound at file control-1d-symbolic-index.c line 4 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.001s
+Slicing time: 0.000s (removed 4 assignments)
+Solving claim 'array bounds violated: array `a' lower bound at file control-1d-symbolic-index.c line 7 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.001s
+Slicing time: 0.000s (removed 4 assignments)
+Solving claim 'array bounds violated: array `a' upper bound at file control-1d-symbolic-index.c line 7 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.001s
+Slicing time: 0.000s (removed 2 assignments)
+Solving claim 'a[k] != 5 at file control-1d-symbolic-index.c line 7 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+[Counterexamples - 16 witnesses]
+
+  NOTE: --max-witnesses cap reached; more witnesses may exist.
+
+  Inputs by witness:
+    #1 : [0] = { 0, 0, 0 }, [1] = { 5, 5, 5 }, [2] = 0
+    #2 : [0] = { 1, 1, 1 }, [1] = { 0, 5, 0 }, [2] = 1
+    #3 : [0] = { 0, 2, 2 }, [1] = { 5, 0, 1 }, [2] = 0
+    #4 : [0] = { 2, 3, 3 }, [1] = { 1, 1, 5 }, [2] = 2
+    #5 : [0] = { 0, 1073741824, 4 }, [1] = { 5, 33554432, 1073741824 }, [2] = 0
+    #6 : [0] = { 0, 128, 6 }, [1] = { 5, 2, 2 }, [2] = 0
+    #7 : [0] = { 3, 4, 5 }, [1] = { 5, 3, 3 }, [2] = 0
+    #8 : [0] = { 0, 6, 64 }, [1] = { 5, 64, 4 }, [2] = 0
+    #9 : [0] = { 0, 5, 536870912 }, [1] = { 5, 4, 6 }, [2] = 0
+    #10 : [0] = { 0, 7, 7 }, [1] = { 5, 6, 7 }, [2] = 0
+    #11 : [0] = { 4, 8, 8 }, [1] = { 5, 7, 8 }, [2] = 0
+    #12 : [0] = { 6, 12, 12 }, [1] = { 5, 8, 12 }, [2] = 0
+    #13 : [0] = { 5, 9, 9 }, [1] = { 5, 12, 9 }, [2] = 0
+    #14 : [0] = { 7, 13, 13 }, [1] = { 5, 9, 13 }, [2] = 0
+    #15 : [0] = { 8, 10, 10 }, [1] = { 5, 13, 10 }, [2] = 0
+    #16 : [0] = { 12, 11, 11 }, [1] = { 5, 10, 11 }, [2] = 0
+
+  ┌─ Witness 1 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 0, 0, 0 }, [1] = { 5, 5, 5 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 0, 0, 0 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 2 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 1, 1, 1 }, [1] = { 0, 5, 0 }, [2] = 1
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 1, 1, 1 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 1 (00000000 00000000 00000000 00000001)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 3 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 0, 2, 2 }, [1] = { 5, 0, 1 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 0, 2, 2 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 4 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 2, 3, 3 }, [1] = { 1, 1, 5 }, [2] = 2
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 2, 3, 3 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 2 (00000000 00000000 00000000 00000010)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 5 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 0, 1073741824, 4 }, [1] = { 5, 33554432, 1073741824 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 0, 1073741824, 4 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 6 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 0, 128, 6 }, [1] = { 5, 2, 2 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 0, 128, 6 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 7 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 3, 4, 5 }, [1] = { 5, 3, 3 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 3, 4, 5 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 8 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 0, 6, 64 }, [1] = { 5, 64, 4 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 0, 6, 64 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 9 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 0, 5, 536870912 }, [1] = { 5, 4, 6 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 0, 5, 536870912 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 10 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 0, 7, 7 }, [1] = { 5, 6, 7 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 0, 7, 7 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 11 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 4, 8, 8 }, [1] = { 5, 7, 8 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 4, 8, 8 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 12 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 6, 12, 12 }, [1] = { 5, 8, 12 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 6, 12, 12 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 13 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 5, 9, 9 }, [1] = { 5, 12, 9 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 5, 9, 9 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 14 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 7, 13, 13 }, [1] = { 5, 9, 13 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 7, 13, 13 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 15 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 8, 10, 10 }, [1] = { 5, 13, 10 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 8, 10, 10 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 16 of 16 ─────────────────────────────
+  │  Inputs : [0] = { 12, 11, 11 }, [1] = { 5, 10, 11 }, [2] = 0
+  │  Trace  :
+  │    
+  │    State 1 file control-1d-symbolic-index.c line 3 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      a = { 12, 11, 11 }
+  │    
+  │    State 2 file control-1d-symbolic-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      k = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file control-1d-symbolic-index.c line 7 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-1d-symbolic-index.c line 7 column 3 function main
+  │      a[k] != 5
+  │      a[(signed long int)k] != 5
+  │    
+  └──────────────────────────────────────────────
+
+Summary: 16 distinct input tuples violate this property (enumeration stopped: --max-witnesses cap reached)
+
+BMC program time: 0.025s
+
+** Results:
+control-1d-symbolic-index.c, function main
+  PASSED       [main.array-bounds-violated.1]  line 4  array bounds violated: array `a' lower bound
+  PASSED       [main.array-bounds-violated.2]  line 4  array bounds violated: array `a' upper bound
+  FAILED       [main.assertion.1]              line 7  a[k] != 5
+  PASSED       [main.array-bounds-violated.3]  line 7  array bounds violated: array `a' lower bound
+  PASSED       [main.array-bounds-violated.4]  line 7  array bounds violated: array `a' upper bound
+
+** 1 of 5 properties failed, 4 passed
+Solver: Z3 v5.4.1 • Decision procedure total time: 0.004s • Avg: 0.000s/property
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit aarch64 macos
+rc=1

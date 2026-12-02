@@ -1,0 +1,29 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing main_2_01.c
+Converting
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol signgam declared at file /usr/include/math.h line 854 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 13 column 1
+Generating GOTO Program
+GOTO program creation time: 0.859s
+GOTO program processing time: 0.034s
+Starting Bounded Model Checking
+Symex completed in: 0.731s (2058 assignments)
+Caching time: 0.001s (removed 0 assertions)
+Slicing time: 0.032s (removed 855 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (1203 assignments)
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.149s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 198.218s
+BMC program time: 199.134s
+
+** Results:
+main_2_01.c, function check_top
+  PASSED       [check_top.assertion.1]  line 105  Networks not equivalent.
+
+** 0 of 1 properties failed, 1 passed
+
+VERIFICATION SUCCESSFUL

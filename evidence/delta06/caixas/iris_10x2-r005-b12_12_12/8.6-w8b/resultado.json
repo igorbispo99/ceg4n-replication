@@ -1,0 +1,17 @@
+{
+ "case": "iris_10x2-r005-b12_12_12",
+ "model": "iris_10x2",
+ "bits": [
+  12,
+  12,
+  12
+ ],
+ "version": "8.6",
+ "mode": "w8b",
+ "resultado": "limite",
+ "falha": 1,
+ "validos": 0,
+ "espurios": 0,
+ "chamadas": 1,
+ "duracao_s": 1200.0
+}

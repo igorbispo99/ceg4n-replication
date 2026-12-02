@@ -1,0 +1,96 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing b2.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.882s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.002s (17 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.002s (removed 12 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (5 assignments)
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'sum != 3 at file b2.c line 6 column 3 function main' with solver Z3 v4.13.3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.016s
+✗ FAILED: 'sum != 3 at file b2.c line 6 column 3 function main'
+
+[Counterexample]
+
+
+[Counterexamples - 3 witnesses]
+
+  ┌─ Witness 1 of 3 ─────────────────────────────
+  │  Inputs : [0] = 3, [1] = 0
+  │  Trace  :
+  │    
+  │    State 1 file b2.c line 4 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      g[0] = 3 (00000000 00000000 00000000 00000011)
+  │    
+  │    State 2 file b2.c line 4 column 24 function main thread 0
+  │    ----------------------------------------------------
+  │      g[1] = 0 (00000000 00000000 00000000 00000000)
+  │    
+  │    State 4 file b2.c line 6 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file b2.c line 6 column 3 function main
+  │      sum != 3
+  │      g[0] + g[1] != 3
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 2 of 3 ─────────────────────────────
+  │  Inputs : [0] = 2, [1] = 1
+  │  Trace  :
+  │    
+  │    State 1 file b2.c line 4 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      g[0] = 2 (00000000 00000000 00000000 00000010)
+  │    
+  │    State 2 file b2.c line 4 column 24 function main thread 0
+  │    ----------------------------------------------------
+  │      g[1] = 1 (00000000 00000000 00000000 00000001)
+  │    
+  │    State 4 file b2.c line 6 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file b2.c line 6 column 3 function main
+  │      sum != 3
+  │      g[0] + g[1] != 3
+  │    
+  └──────────────────────────────────────────────
+
+  ┌─ Witness 3 of 3 ─────────────────────────────
+  │  Inputs : [0] = 1, [1] = 2
+  │  Trace  :
+  │    
+  │    State 1 file b2.c line 4 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │      g[0] = 1 (00000000 00000000 00000000 00000001)
+  │    
+  │    State 2 file b2.c line 4 column 24 function main thread 0
+  │    ----------------------------------------------------
+  │      g[1] = 2 (00000000 00000000 00000000 00000010)
+  │    
+  │    State 4 file b2.c line 6 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file b2.c line 6 column 3 function main
+  │      sum != 3
+  │      g[0] + g[1] != 3
+  │    
+  └──────────────────────────────────────────────
+
+Summary: 3 distinct input tuples violate this property (enumeration stopped: --max-witnesses cap reached)
+
+Properties: 1 verified, ✗ 1 failed
+Solver: Z3 v4.13.3 • Decision procedure total time: 0.016s • Avg: 0.016s/property
+
+VERIFICATION FAILED
+ESBMC version 8.4.0 64-bit x86_64 linux
+rc=1

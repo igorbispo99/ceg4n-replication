@@ -1,0 +1,59 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_3x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.01
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_3x2', strategy='DONT', objective='single', size=0.01)
+
+Bits found: [5, 5, 5]
+
+[iris_3x2]:
+Verifying property: 1.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 1 | Total: 1 | Total Zonos Considered: 1 | Expected 1 (100.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 1 | Total: 1 | Total Zonos Considered: 1 | Expected 1 (100.0%)
+[iris_3x2]:
+Verifying property: 2.01
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 1 | Total: 1 | Total Zonos Considered: 1 | Expected 1 (100.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 4 | Total: 4 | Total Zonos Considered: 4 | Expected 2 (200.0%)
+[iris_3x2]:
+Verifying property: 3.01
+Skipping 0 row
+Skipping 0 row
+Skipping 0 row
+Skipping 0 row
+glp_exact: problem has no rows/columns
+GLPK timed out / failed (5) after 0.0 sec with primary settings with 0 rows and 4 cols
+Retrying with reset
+glp_exact: problem has no rows/columns
+result with reset  (5) 0.0 sec
+Retrying with reset + alternate GLPK settings
+glp_exact: problem has no rows/columns
+result with reset & alternate settings (5) 0.0 sec
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", line 39, in <module>
+    run(config)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 537, in run
+    runner.run(run_instance=run_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 359, in run
+    (valid_ces, invalid_ces), bits_sequence, failure = iteration.run()
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 178, in run
+    (valid_ces, invalid_ces), bits_sequence, failure = self.loop(
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/ceg4n.py", line 195, in loop
+    verification_status = self.verifier.verify(equivalence_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/base.py", line 89, in verify
+    raise ex
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/base.py", line 83, in verify
+    counterexample = self.verify_inner(equivalence_instance)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/nnequiv.py", line 174, in verify_inner
+    equivalence_output = checker(
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/nnequiv.py", line 125, in __call__
+    checker_output = main_loop()
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/nnequiv.py", line 50, in __call__
+    self._main_loop()
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n/src/ceg4n/verifier/nnequiv.py", line 65, in _main_loop
+    if not self.manager.check(self.cur_state):
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/libs/nnequiv/src/nnequiv/state_manager.py", line 108, in check
+    equiv, data = self.eq_property.check(el.state, use_exact=True)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/libs/nnequiv/src/nnequiv/equivalence_properties/top1.py", line 48, in check
+    max_vec = lp.minimize(
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/libs/nnenum/src/nnenum/lpinstance.py", line 753, in minimize
+    rv = self._process_simplex_result(simplex_res)
+  File "<PROJECT_ROOT>/vendor/ceg4n-experiments/libs/nnenum/src/nnenum/lpinstance.py", line 858, in _process_simplex_result
+    raise RuntimeError(
+RuntimeError: glp_simplex returned nonzero status (5): The search was prematurely terminated due to the solver failure.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_3x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.01"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "single", "seed": 7777, "benchmark": "iris_3x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.01, "property_id": null, "properties": 3, "external_timeout_seconds": 180, "started_utc": "2026-10-18T20:55:04.152711+00:00", "status": "falha", "exit_code": 1, "process_return_code": 1, "duration_seconds": 1.871, "ended_utc": "2026-10-18T20:55:06.023886+00:00"}

@@ -1,0 +1,19 @@
+{
+    "iteration": 0,
+    "benchmark": "iris_15x2",
+    "bits_sequences": [
+        [
+            2,
+            2,
+            3
+        ]
+    ],
+    "counter_examples": [],
+    "original_model_accuracy": 0.9,
+    "original_model_loss": 0.15474604575429113,
+    "quantized_model_accuracy": 0.8666666666666667,
+    "quantized_model_loss": 0.40149858966469765,
+    "failure": 0,
+    "start_date": "26-10-25, 19:50:39",
+    "end_date": "26-10-25, 19:50:43"
+}

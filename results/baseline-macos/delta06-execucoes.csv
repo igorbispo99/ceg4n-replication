@@ -1,0 +1,7 @@
+rede,versao,modo,rotulo,status,bits,bits_ultimos,iteracoes,duracao_s,chamadas_esbmc,tempo_esbmc_s,testemunhas,genuinas,espurias,buscas,buscas_com_ponto,inconclusivas,verificadas_fora_das_exclusoes,inconclusivas_ultima,refutadas
+iris_4x2,8.6,w1,d06-esbmc-iris_4x2-r005-v86-w1,QF,,,6,148.331,10,126.1,5,5,0,0,0,0,0,,
+iris_4x2,8.6,w8,d06-esbmc-iris_4x2-r005-v86-w8,QF,,,6,148.095,10,125.9,5,5,0,0,0,0,0,,
+iris_4x2,8.6,w8b,d06-esbmc-iris_4x2-r005-v86-w8b,QF,,,6,148.433,10,126.1,5,5,0,0,0,0,0,,
+iris_4x2,6.10,w1,d06-esbmc-iris_4x2-r005-v610-w1,QF,,,6,262.536,10,240.3,5,5,0,0,0,0,0,,
+iris_4x2,6.10,w8,d06-esbmc-iris_4x2-r005-v610-w8,QF,,,6,262.551,10,240.3,5,5,0,0,0,0,0,,
+iris_4x2,6.10,w8b,d06-esbmc-iris_4x2-r005-v610-w8b,QF,,,6,262.271,10,239.9,5,5,0,0,0,0,0,,

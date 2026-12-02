@@ -1,0 +1,9 @@
+caso,rede,bits,versao,modo,resultado,chamadas,espurias,genuinas,busca_achou,tempo_esbmc_s,duracao_s,mem_max_mib
+iris_4x2-r005-b11_14_14,iris_4x2,11 14 14,8.6,w8,contraexemplo,7,6,1,0,622.2,622.2,605
+iris_4x2-r005-b11_14_14,iris_4x2,11 14 14,8.6,w8b,contraexemplo,1,1,0,1,115.3,115.3,567
+iris_4x2-r005-b11_14_14,iris_4x2,11 14 14,6.10,w8,contraexemplo,4,3,1,0,483.9,483.9,581
+iris_4x2-r005-b11_14_14,iris_4x2,11 14 14,6.10,w8b,contraexemplo,1,1,0,1,96.7,96.7,502
+iris_4x2-r005-b12_10_10,iris_4x2,12 10 10,8.6,w8,contraexemplo,4,3,1,0,400.0,400.0,578
+iris_4x2-r005-b12_10_10,iris_4x2,12 10 10,8.6,w8b,contraexemplo,1,1,0,1,55.8,55.9,576
+iris_4x2-r005-b12_10_10,iris_4x2,12 10 10,6.10,w8,inconclusiva,8,8,0,0,952.5,952.5,555
+iris_4x2-r005-b12_10_10,iris_4x2,12 10 10,6.10,w8b,contraexemplo,1,1,0,1,128.4,128.4,542

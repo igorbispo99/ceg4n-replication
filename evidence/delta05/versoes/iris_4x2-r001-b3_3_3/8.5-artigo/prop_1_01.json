@@ -1,0 +1,12 @@
+{
+ "case": "iris_4x2-r001-b3_3_3",
+ "config": "8.5-artigo",
+ "version": "8.5",
+ "harness": "main_1_01.c",
+ "command": "<PROJECT_ROOT>/.tools/bin/esbmc main_1_01.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --interval-analysis --fixedbv -I<PROJECT_ROOT>/runs/d05-versoes/harness/iris_4x2-r001-b3_3_3",
+ "returncode": 70,
+ "timed_out": false,
+ "wall_s": 0.488,
+ "time_s": 0.43,
+ "max_rss_kb": 106576
+}

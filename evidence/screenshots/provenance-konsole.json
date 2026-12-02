@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-18",
+  "method": "Real screenshots of a Konsole window (KDE Plasma, Wayland) taken with Spectacle (spectacle -b -n -a). The window ran scripts/visual_smoke.sh or scripts/visual_esbmc_output.sh live (Konsole profile: Monospace 16). No image was generated or reconstructed from logs. Cropped copies used in the PDF are in output/latex/figuras/.",
+  "runs": [
+    "visual-esbmc-1-konsole",
+    "visual-esbmc-3-konsole"
+  ],
+  "images": [
+    {
+      "file": "evidence/screenshots/ceg4n-esbmc-konsole-full.png",
+      "sha256": "b028772578fd9ee69c2cb8e79042a0ae7ae274d349aeafded72cd42eb1fd6a9d"
+    },
+    {
+      "file": "evidence/screenshots/ceg4n-esbmc-verdict-konsole-full.png",
+      "sha256": "f3f744a8c7d7e1e7d0609b41f933025cb5f3266240e24ffd78dd7adbdb407527"
+    },
+    {
+      "file": "evidence/screenshots/ceg4n-esbmc3-konsole-full.png",
+      "sha256": "115210d7770c9408c4c03a8dc3bc4e6a513c9b4975be999583bfed3af0557709"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "case": "iris_10x2-r001-b3_3_2",
+ "config": "8.5-d03",
+ "version": "8.5",
+ "harness": "main_1_01.c",
+ "command": "<PROJECT_ROOT>/.tools/bin/esbmc main_1_01.c --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv --boolector -I<PROJECT_ROOT>/runs/d05-versoes/harness/iris_10x2-r001-b3_3_2",
+ "returncode": 0,
+ "timed_out": false,
+ "wall_s": 83.599,
+ "time_s": 83.53,
+ "max_rss_kb": 337660,
+ "cpu": null
+}

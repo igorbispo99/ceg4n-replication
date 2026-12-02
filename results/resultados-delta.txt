@@ -1,0 +1,5 @@
+O teste mínimo executou busca, quantização estática, exportação ONNX, verificação com NNEquiv e encerramento do framework. A propriedade 1.01 terminou em uma iteração (índice 0), com zero contraexemplos e failure=0. Não houve rodada adicional de refinamento. O resultado limita-se à região selecionada e à semântica do backend; não estabelece equivalência nas demais regiões de Iris.
+
+A tentativa completa terminou na propriedade 3.01 com exceção GLPK de código 5, em um problema sem linhas. Foi falha, sem esgotar o limite externo. Restringir o teste a 1.01 altera também as restrições iniciais da busca. A via ESBMC encontrou [5,5,5] e exportou modelos, mas parou antes de invocar o verificador por falta de onnx2c.
+
+PyTorch e ONNX Runtime exigiram a remoção da flag de pilha executável nos ELF do ambiente virtual; hashes antes e depois foram registrados. Próximo passo: obter e fixar onnx2c, validar ESBMC 8.5.0 e investigar GLPK antes do experimento principal com refinamento por contraexemplos.

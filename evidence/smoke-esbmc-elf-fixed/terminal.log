@@ -1,0 +1,5 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n.py --benchmark iris_3x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.01
+<PROJECT_ROOT>/.venv/lib/python3.9/site-packages/platypus/algorithms.py:1065: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if indicator is "hypervolume":
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n.py", "--benchmark", "iris_3x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.01"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "seed": 7777, "benchmark": "iris_3x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.01, "properties": 3, "external_timeout_seconds": 180, "started_utc": "2026-10-18T20:45:59.074085+00:00", "status": "interrompida_por_limite_de_tempo", "exit_code": 124, "process_return_code": -9, "duration_seconds": 180.912, "ended_utc": "2026-10-18T20:48:59.986491+00:00"}

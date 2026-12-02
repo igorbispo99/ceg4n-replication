@@ -1,0 +1,59 @@
+Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing control-2d-constant-index.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.078s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Unwinding loop 3 iteration 1   file control-2d-constant-index.c line 4 column 3 function main
+Unwinding loop 3 iteration 2   file control-2d-constant-index.c line 4 column 3 function main
+Unwinding loop 3 iteration 3   file control-2d-constant-index.c line 4 column 3 function main
+Symex completed in: 0.000s (23 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 21 assignments)
+Generated 7 VCC(s), 1 remaining after simplification (2 assignments)
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'out at file control-2d-constant-index.c line 5 column 3 function main' with solver Z3 v5.4.1
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v5.4.1
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+[Counterexamples - 1 witnesses]
+
+  Inputs by witness:
+    #1 : [0] = 5
+
+  ┌─ Witness 1 of 1 ─────────────────────────────
+  │  Inputs : [0] = 5
+  │  Trace  :
+  │    
+  │    State 1 file control-2d-constant-index.c line 5 column 3 function main thread 0
+  │    ----------------------------------------------------
+  │    Violated property:
+  │      file control-2d-constant-index.c line 5 column 3 function main
+  │      out
+  │      out[0][0] != 5
+  │    
+  └──────────────────────────────────────────────
+
+Summary: 1 distinct input tuples violate this property (enumeration stopped: UNSAT after 1 witnesses)
+
+BMC program time: 0.004s
+
+** Results:
+control-2d-constant-index.c, function main
+  PASSED       [main.array-bounds-violated.1]  line 4  array bounds violated: array `out'[] lower bound
+  PASSED       [main.array-bounds-violated.2]  line 4  array bounds violated: array `out'[] upper bound
+  FAILED       [main.assertion.1]              line 5  out
+
+** 1 of 3 properties failed, 2 passed
+Solver: Z3 v5.4.1 • Decision procedure total time: 0.000s • Avg: 0.000s/property
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit aarch64 macos
+rc=1

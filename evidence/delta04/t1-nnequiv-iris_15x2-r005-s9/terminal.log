@@ -1,0 +1,34 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_15x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding floatbv --search nsgaii --seed 9
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_15x2', strategy='DONT', objective='weighted', size=0.05)
+Busca nsgaii: [2, 2, 3] em 3.943 s, 3 pontos
+
+Bits found: [2, 2, 3]
+
+[iris_15x2]:
+Verifying property: 1.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 28 | Total: 28 | Total Zonos Considered: 28 | Expected 28 (100.0%)
+[iris_15x2]:
+Verifying property: 2.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 28 | Total: 28 | Total Zonos Considered: 28 | Expected 28 (100.0%)
+[NEQUIV] 1
+
+[-7.41213018  1.89297394  1.89297395]
+[-5.28075034  1.07624786  0.5204545 ]
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 30 | Total: 30 | Total Zonos Considered: 30 | Expected 21 (142.85714285714286%)
+[Invalid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (1, 1)
+
+
+[iris_15x2]:
+Verifying property: 3.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 30 | Total: 30 | Total Zonos Considered: 30 | Expected 21 (142.85714285714286%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 33 | Total: 33 | Total Zonos Considered: 33 | Expected 13 (253.84615384615384%)
+[iris_15x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [2, 2, 3]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_15x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "floatbv", "--search", "nsgaii", "--seed", "9"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "nsgaii", "seed": 9, "benchmark": "iris_15x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "floatbv", "esbmc_solver": "bitwuzla (padrão)", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:27:53.866868+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 5.39, "ended_utc": "2026-11-02T22:27:59.256947+00:00"}

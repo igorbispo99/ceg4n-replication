@@ -1,0 +1,16 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing main_1_01.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.302s
+Interval Analysis time: 0.013s
+GOTO program processing time: 0.023s
+Starting Bounded Model Checking
+Symex completed in: 0.165s (944 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.005s (removed 467 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (477 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector arithmetic
+Encoding to solver time: 0.011s
+Solving with solver Bitwuzla 0.9.0

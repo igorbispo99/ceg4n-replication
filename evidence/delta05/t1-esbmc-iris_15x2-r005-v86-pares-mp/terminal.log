@@ -1,0 +1,47 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_15x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding fixedbv --search nsgaii --seed 7777 --esbmc-solver boolector --esbmc-bin <PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc --multi-property --pairwise
+<PROJECT_ROOT>/.venv/lib/python3.9/site-packages/platypus/algorithms.py:1065: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if indicator is "hypervolume":
+Ajuste de compatibilidade ESBMC: template = <PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --fixedbv @HEADERS --boolector --multi-property 2>&1 | pares: True
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_15x2', strategy='DONT', objective='weighted', size=0.05)
+Busca nsgaii: [2, 2, 3] em 7.861 s, 3 pontos
+
+Bits found: [2, 2, 3]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/quantized.h
+Contraexemplos devolvidos pelo ESBMC: 1
+
+[Valid counterexample]: Label: [[-6.198790073394775, 2.230884075164795, 0.7502219676971436]], Sanity Check: (2, 1)
+
+
+[iris_15x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca nsgaii: [4, 3, 2] em 4.798 s, 4 pontos
+
+Bits found: [4, 3, 2]
+
+[iris_15x2]:
+Verifying property: 1.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Verifying property: 2.05
+<PROJECT_ROOT>/runs/t1-esbmc-iris_15x2-r005-v86-pares-mp/abstractions/esbmc/iris_15x2/quantized.h
+
+[iris_15x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [4, 3, 2]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_15x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "fixedbv", "--search", "nsgaii", "--seed", "7777", "--esbmc-solver", "boolector", "--esbmc-bin", "<PROJECT_ROOT>/.tools/esbmc-8.6/bin/esbmc", "--multi-property", "--pairwise"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "nsgaii", "seed": 7777, "benchmark": "iris_15x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "fixedbv", "esbmc_solver": "boolector", "esbmc_version": "8.6", "multi_property": true, "pairwise": true, "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-08T15:15:54.267179+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 3416.384, "ended_utc": "2026-11-08T16:12:50.650956+00:00"}

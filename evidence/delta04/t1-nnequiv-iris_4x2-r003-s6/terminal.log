@@ -1,0 +1,26 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.03 --objective weighted --esbmc-encoding floatbv --search nsgaii --seed 6
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.03)
+Busca nsgaii: [3, 3, 3] em 4.189 s, 3 pontos
+
+Bits found: [3, 3, 3]
+
+[iris_4x2]:
+Verifying property: 1.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 7 | Total: 7 | Total Zonos Considered: 7 | Expected 7 (100.0%)
+[iris_4x2]:
+Verifying property: 2.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 8 | Total: 8 | Total Zonos Considered: 8 | Expected 4 (200.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 8 | Total: 8 | Total Zonos Considered: 8 | Expected 4 (200.0%)
+[iris_4x2]:
+Verifying property: 3.03
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 8 | Total: 8 | Total Zonos Considered: 8 | Expected 4 (200.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 10 | Total: 10 | Total Zonos Considered: 10 | Expected 3 (333.33333333333337%)
+[iris_4x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [3, 3, 3]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_4x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.03", "--objective", "weighted", "--esbmc-encoding", "floatbv", "--search", "nsgaii", "--seed", "6"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "nsgaii", "seed": 6, "benchmark": "iris_4x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.03, "property_id": null, "esbmc_encoding": "floatbv", "esbmc_solver": "bitwuzla (padrão)", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:23:45.417809+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 5.639, "ended_utc": "2026-11-02T22:23:51.054850+00:00"}

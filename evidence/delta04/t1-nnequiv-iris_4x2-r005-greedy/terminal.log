@@ -1,0 +1,49 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_4x2 --optimizer NSGAII --verifier NNEQUIV --equivalence TOP --size 0.05 --objective weighted --esbmc-encoding floatbv --search greedy --seed 7777
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('NNEQUIV').NNEQUIV, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_4x2', strategy='DONT', objective='weighted', size=0.05)
+Busca greedy: [4, 2, 3] em 0.023 s, 3 pontos, 10 avaliações
+
+Bits found: [4, 2, 3]
+
+[iris_4x2]:
+Verifying property: 1.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 9 | Total: 9 | Total Zonos Considered: 9 | Expected 9 (100.0%)
+[iris_4x2]:
+Verifying property: 2.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 9 | Total: 9 | Total Zonos Considered: 9 | Expected 9 (100.0%)
+[NEQUIV] 2
+
+[-5.95585954  3.80781791  3.80781791]
+[-7.54609081  3.49760882  4.04848221]
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 11 | Total: 11 | Total Zonos Considered: 11 | Expected 5 (220.00000000000003%)
+[Valid counterexample]: Label: [[-4.8389129638671875, 3.972186803817749, 2.6426920890808105]], Sanity Check: (1, 2)
+
+
+[iris_4x2]:
+Valid counterexamples: 1
+Invalid counterexamples: 0
+Busca greedy: [4, 3, 3] em 0.013 s, 4 pontos, 4 avaliações
+
+Bits found: [4, 3, 3]
+
+[iris_4x2]:
+Verifying property: 1.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 11 | Total: 11 | Total Zonos Considered: 11 | Expected 5 (220.00000000000003%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 19 | Total: 19 | Total Zonos Considered: 19 | Expected 6 (316.66666666666663%)
+[iris_4x2]:
+Verifying property: 2.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 19 | Total: 19 | Total Zonos Considered: 19 | Expected 6 (316.66666666666663%)CONTAINS POINT:
+Warning: called lpi.contains_point() (slow, used for testing)
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 20 | Total: 20 | Total Zonos Considered: 20 | Expected 5 (400.0%)
+[iris_4x2]:
+Verifying property: 3.05
+Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 20 | Total: 20 | Total Zonos Considered: 20 | Expected 5 (400.0%)Refined: 0 | Refine Limit: 0 | Wrong: 0 | Right: 22 | Total: 22 | Total Zonos Considered: 22 | Expected 4 (550.0%)
+[iris_4x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [4, 3, 3]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_4x2", "--optimizer", "NSGAII", "--verifier", "NNEQUIV", "--equivalence", "TOP", "--size", "0.05", "--objective", "weighted", "--esbmc-encoding", "floatbv", "--search", "greedy", "--seed", "7777"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "weighted", "search": "greedy", "seed": 7777, "benchmark": "iris_4x2", "verifier": "NNEQUIV", "equivalence": "TOP", "size": 0.05, "property_id": null, "esbmc_encoding": "floatbv", "esbmc_solver": "bitwuzla (padrão)", "properties": 3, "external_timeout_seconds": 28800, "started_utc": "2026-11-02T22:32:16.731559+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 1.471, "ended_utc": "2026-11-02T22:32:18.200699+00:00"}

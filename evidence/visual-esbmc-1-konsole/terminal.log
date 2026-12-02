@@ -1,0 +1,22 @@
+$ <PROJECT_ROOT>/.venv/bin/python -u <PROJECT_ROOT>/scripts/launch_ceg4n_api.py --benchmark iris_3x2 --optimizer NSGAII --verifier ESBMC --equivalence TOP --size 0.01 --property-id 1.01
+Ajuste de compatibilidade ESBMC 8.5.0: template = @esbmc @benchmark --quiet --force-malloc-success --no-bounds-check --no-div-by-zero-check --no-pointer-check --interval-analysis @HEADERS 2>&1
+Propriedade fornecida selecionada: 1.01
+Configuração nativa: ExperimentInstance(optimizer=OptimizationType('NSGAII').NSGAII, verifier=VerifierType('ESBMC').ESBMC, equivalence=EquivalenceType('TOP').TOP, benchmark='iris_3x2', strategy='DONT', objective='single', size=0.01)
+
+Bits found: [2, 2, 2]
+
+[iris_3x2]:
+Verifying property: 1.01
+<PROJECT_ROOT>/runs/visual-esbmc-1-konsole/abstractions/esbmc/iris_3x2/quantized.h
+
+[iris_3x2]:
+Valid counterexamples: 0
+Invalid counterexamples: 0
+
+Quantization bits sequence: [2, 2, 2]
+
+Unnable to find any new counter-examples.
+
+Stopping.
+
+RESULTADO {"command": ["<PROJECT_ROOT>/.venv/bin/python", "-u", "<PROJECT_ROOT>/scripts/launch_ceg4n_api.py", "--benchmark", "iris_3x2", "--optimizer", "NSGAII", "--verifier", "ESBMC", "--equivalence", "TOP", "--size", "0.01", "--property-id", "1.01"], "cwd": "<PROJECT_ROOT>/vendor/ceg4n-experiments/ceg4n", "entry": "api", "objective": "single", "seed": 7777, "benchmark": "iris_3x2", "verifier": "ESBMC", "equivalence": "TOP", "size": 0.01, "property_id": "1.01", "properties": 1, "external_timeout_seconds": 900, "started_utc": "2026-10-18T21:34:57.118221+00:00", "status": "concluida", "exit_code": 0, "process_return_code": 0, "duration_seconds": 15.967, "ended_utc": "2026-10-18T21:35:13.084845+00:00"}

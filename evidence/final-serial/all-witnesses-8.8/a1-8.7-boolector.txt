@@ -1,0 +1,23 @@
+Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
+--all-witnesses: auto-enabling --multi-property
+Parsing evidence/delta06/all-witnesses/minimos/a1.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.081s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (18 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 13 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (5 assignments)
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'x != 5 at file evidence/delta06/all-witnesses/minimos/a1.c line 5 column 3 function main' with solver Boolector 3.2.4
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Boolector 3.2.4
+Runtime decision procedure: 0.000s
+ERROR: Boolector error encountered
+[boolector] boolector_push: incremental usage has not been enabled
+
+ESBMC version 8.7.0 64-bit aarch64 macos
+rc=134
