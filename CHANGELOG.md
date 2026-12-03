@@ -2,6 +2,12 @@
 
 Dates are the days the work was recorded. "Delta" = weekly stage of the seminar.
 
+## 0.1.2 (2026-12-02)
+
+- Added `docs/RELATION_TO_CEG4N.md` with four diagrams (who did what; the original CEG4N cycle; the same cycle with our additions marked; from runs to reported numbers) and an overview diagram in the README. Mermaid syntax validated with Mermaid's parser.
+- Reworded the README, results and limitations so that observations beyond Table I are presented as observations from our setting, not verdicts; the study is now described as a replication and extension. No result changed.
+- Normalised all text files to LF (`.gitattributes`: `* text=auto eol=lf`); the artifact's own files in `evidence/upstream-instructions/` are restored byte for byte from the Zenodo archive and excluded from conversion.
+
 ## 0.1.1 (2026-12-02)
 
 - CI found that 6 replay tests (`iris_4x2`, r = 0.05, NNEquiv, margin about 1.3e-6) give the opposite class on a GitHub runner CPU. They are now reported as `xfail` when the original's margin is below 1e-5 and both runtimes tie with the quantized network; every other replay stays strict. Documented in `docs/LIMITATIONS.md`. No code under `scripts/` changed.

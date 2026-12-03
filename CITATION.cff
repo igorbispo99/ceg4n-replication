@@ -3,7 +3,7 @@ message: >-
   If you use this repository, please cite it together with the original CEG4N
   paper and artifact listed under "references". This repository is a replication
   study of that work and does not claim its method or implementation.
-title: "CEG4N replication study: reproducing and re-examining counterexample guided neural network quantization refinement"
+title: "CEG4N replication and extension study: reproducing counterexample guided neural network quantization refinement"
 type: software
 authors:
   - family-names: Bispo
@@ -11,7 +11,7 @@ authors:
 license: MIT
 repository-code: "https://github.com/igorbispo99/ceg4n-replication"
 url: "https://github.com/igorbispo99/ceg4n-replication"
-version: 0.1.1
+version: 0.1.2
 date-released: "2026-12-02"
 # An archival DOI (Zenodo) can be added after the first release is archived.
 abstract: >-

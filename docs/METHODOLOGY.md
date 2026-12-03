@@ -6,7 +6,7 @@ Post-training quantization of a feed-forward classifier reduces the bit-width of
 
 ## Replication design
 
-**Goal.** Check whether the authors' public artifact reproduces Table I for the Iris benchmarks, and examine how robust the outcomes are to the verifier version, the numeric encoding and the search.
+**Goal.** Check, as a replication, whether the authors' public artifact reproduces Table I for the Iris benchmarks, and examine how robust the outcomes are to the verifier version, the numeric encoding and the search.
 
 **Subjects.** Networks `iris_4x2`, `iris_10x2`, `iris_15x2`; radii r ∈ {0.01, 0.03, 0.05}; verifiers ESBMC and NNEquiv: 18 runs. Properties are the artifact's `data/properties/*.json`.
 

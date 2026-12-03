@@ -36,16 +36,16 @@ Source rows: `results/tabela1-artigo.csv` (transcribed from the paper by the pro
 - Bit-widths differ in 6 rows. For context on seed sensitivity: with NNEquiv, 11 seeds gave the same final status in every configuration and at most 2 distinct bit-vectors per configuration (storage within 2 %). We have not studied seed sensitivity with ESBMC beyond the serial repetition in section 3.
 - Times are on our hardware and are not comparable with the paper's.
 
-## 2. Claims we tested beyond Table I (our analysis)
+## 2. Observations beyond Table I (our analysis, offered for discussion)
 
-All below concern Iris, the artifact's quantization mapping and the configurations stated; none has been confirmed by the original authors. A technical note for them is in `seminar/latex/nota-tecnica-caixa-205.tex` (draft, English).
+All below concern Iris, the artifact's quantization mapping and the configurations stated. They are observations from our setting and our float32 reference, they may not carry over to the authors' exact environment, and none has been reviewed by the original authors. A technical note for them is in `seminar/latex/nota-tecnica-caixa-205.tex` (draft, English).
 
 | Finding | Evidence |
 |---|---|
-| For r = 0.05 the box of property 2.05 contains points of classes 1 and 2 of the original network in all three models (the only one of 27 boxes with this property). Every success at r = 0.05 is refuted by float32 counterexamples: ours, the greedy search's, and 5 of the paper's ([12,10,10], [4,2,3], [8,7,9], [3,2,4], [2,2,3]). No counterexample was found at r = 0.01 and 0.03. | `scripts/falsify.py`, `results/delta04-*.csv`, `tests/test_final_bits.py` |
-| Two mechanisms yield false successes: (a) NNEquiv with strategy `DONT` accepts a region whenever the LP's proposed point does not change class; (b) ESBMC returns a point on the decision boundary (margin below 1e-3 on the original), the artifact discards it as spurious and moves to the next property. | `evidence/delta04`, `evidence/delta05` |
+| For r = 0.05 the box of property 2.05 contains points of classes 1 and 2 of the original network in all three models (the only one of 27 boxes with this property). For every success at r = 0.05 our float32 search found counterexamples to the final bit-widths: ours, the greedy search's, and 5 of the paper's ([12,10,10], [4,2,3], [8,7,9], [3,2,4], [2,2,3]). No counterexample was found at r = 0.01 and 0.03. | `scripts/falsify.py`, `results/delta04-*.csv`, `tests/test_final_bits.py` |
+| Two mechanisms can lead to a reported success that float32 testing does not confirm: (a) NNEquiv with strategy `DONT` accepts a region whenever the LP's proposed point does not change class; (b) ESBMC returns a point on the decision boundary (margin below 1e-3 on the original), the artifact discards it as spurious and moves to the next property. | `evidence/delta04`, `evidence/delta05` |
 | Spurious witnesses come from fixed point (`--fixedbv`, 16 fractional bits) versus float32: outputs differ by 1.6e-4 to 6.5e-4; the 18 spurious points of the grid have original margin < 3.3e-4. Across 51 complete runs, 7 of 280 witnesses are spurious, all in 2.05 at r = 0.05. | `results/delta08-*.csv` |
-| A multi-witness loop with float32 local search finds a genuine counterexample in all 4 boundary boxes tested and, for `iris_10x2` under ESBMC 8.7 (seeds 7777 and 2; seed 1 never meets a spurious witness), turns a false S\* into QF. | `results/final-serial.csv`, `results/delta06-*.csv`, `results/delta07-*.csv` |
+| A multi-witness loop with float32 local search finds a genuine counterexample in all 4 boundary boxes tested and, for `iris_10x2` under ESBMC 8.7 (seeds 7777 and 2; seed 1 never meets a spurious witness), turns an S\* that float32 testing does not confirm into QF. | `results/final-serial.csv`, `results/delta06-*.csv`, `results/delta07-*.csv` |
 | Greedy search finds equal-or-smaller storage than NSGA-II in 17 of 18 configurations when given the same counterexample points, but in full runs its advantage vanishes (storage tied in 7, lower in 2, higher in 7 of the 16 configurations where both succeed) because tight bit-widths trigger new counterexamples. | `results/delta04-*.csv` |
 | ESBMC 6.10, 7.0, 8.5 and 8.6 prove the same 31 properties with equal options; times and memory (< 0.6 GiB) are of the same order. Differences appear only in 2.05 at r = 0.05. With equal options 8.6 was 11 % faster on one fixed core. | `results/delta05-*.csv`, `results/delta06-*.csv` |
 
@@ -55,7 +55,7 @@ All below concern Iris, the artifact's quantization mapping and the configuratio
 |---|---|---|
 | 7777 | S\* with [12,12,12] | QF |
 | 1 | QF, no spurious witness | QF, no spurious witness |
-| 2 | S\* with [12,12,12] | QF (2 spurious, both refuted by the search) |
+| 2 | S\* with [12,12,12] | QF (2 spurious witnesses, both identified as such by the float32 search) |
 
 No call reached its limit (longest 826 s of 1200 s). Do not generalise beyond `iris_10x2` and these seeds.
 

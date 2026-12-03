@@ -1,9 +1,15 @@
+# Canonical line endings: LF in the repository and in checkouts.
+* text=auto eol=lf
+*.gz binary
+*.mp4 binary
+*.png binary
+
 *.pdf binary
 *.docx binary
 *.jpg binary
 *.onnx binary
 # Preserve upstream reference files byte for byte.
-evidence/upstream-instructions/** -whitespace
+evidence/upstream-instructions/** -text -whitespace
 
 # Shell scripts and hooks must keep LF (CRLF breaks them on Linux/WSL).
 *.sh text eol=lf
