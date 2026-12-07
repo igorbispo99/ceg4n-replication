@@ -1,5 +1,7 @@
 # Limitations and scope
 
+RefineEquiv's user-facing CLI currently supports original-versus-quantized top-1 checks on the three Iris networks and the artifact's input boxes. It depends on the downloaded CEG4N artifact and external verifier tooling. General verification of two user-supplied networks is not exposed by this interface. Process completion and a loop-reported success must be interpreted as described in [USAGE.md](USAGE.md#reading-results).
+
 1. **Scope.** Only the Iris benchmarks of Table I (3 networks, 3 radii) were replicated. The other benchmarks of the paper (Seeds, MNIST, ACAS Xu and others) were not run.
 2. **Artifact vs paper.** The Zenodo deposit predates the TCAD paper and is not a Git checkout; it may not contain everything behind every number of the published version. See [PROVENANCE](PROVENANCE.md).
 3. **Environment.** Modern ESBMC (8.x), pinned modern wheels and different hardware replace the authors' environment. Wall-clock results, especially timeouts, are not comparable with the paper.

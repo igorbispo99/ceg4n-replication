@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff cffconvert
-      - run: ruff check scripts tests
+      - run: ruff check refineequiv.py scripts tests
       - run: for f in scripts/*.sh .githooks/commit-msg; do bash -n "$f"; done
       - run: cffconvert --validate
   tests:

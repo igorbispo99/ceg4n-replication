@@ -1,6 +1,8 @@
 # Third-party notices
 
-This repository's original code is MIT-licensed (see `LICENSE`) and its original documentation and data are CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`). It builds on, and in places contains derivatives of, the third-party work below. Licenses were read from the sources named; items marked *unverified* were not confirmed from the primary source.
+RefineEquiv is an extension of CEG4N, the work of João Batista P. Matos Jr., Iury Bessa, Edoardo Manino, Xidan Song and Lucas C. Cordeiro. The new project name identifies this repository's tooling and extensions; it does not change ownership or attribution of the original method, implementation or data.
+
+Code contributed to this repository is MIT-licensed (see `LICENSE`) and documentation and data contributed here are CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`). It builds on, and in places contains derivatives of, the third-party work below. Licenses were read from the sources named; items marked *unverified* were not confirmed from the primary source.
 
 ## 1. CEG4N experiments artifact (authors' implementation and data)
 

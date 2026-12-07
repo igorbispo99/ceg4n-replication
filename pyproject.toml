@@ -1,4 +1,4 @@
-# Tooling configuration only. The project is a collection of scripts, not an installable package.
+# RefineEquiv runs from a source checkout via refineequiv.py; this file configures development tools.
 [tool.ruff]
 line-length = 140
 extend-exclude = ["vendor", "evidence", "runs", ".venv", ".tools"]

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: >-
-  If you use this repository, please cite it together with the original CEG4N
-  paper and artifact listed under "references". This repository is a replication
-  study of that work and does not claim its method or implementation.
-title: "CEG4N replication and extension study: reproducing counterexample guided neural network quantization refinement"
+  If you use RefineEquiv, please cite it together with the original CEG4N
+  paper and artifact listed under "references". RefineEquiv extends CEG4N;
+  credit for the original method and implementation belongs to their authors.
+title: "RefineEquiv: neural network equivalence workflows built on CEG4N"
 type: software
 authors:
   - family-names: Bispo
@@ -11,17 +11,20 @@ authors:
 license: MIT
 repository-code: "https://github.com/igorbispo99/ceg4n-replication"
 url: "https://github.com/igorbispo99/ceg4n-replication"
-version: 0.1.2
-date-released: "2026-12-02"
+version: 0.2.0-dev
+# Development version; date-released will be set when this version is released.
 # An archival DOI (Zenodo) can be added after the first release is archived.
 abstract: >-
-  Replication of Table I (Iris) of the CEG4N paper using the authors'
-  public artifact, with documented compatibility adjustments for ESBMC 8.x, plus
-  clearly labelled extensions: a greedy bit-width search, a comparison of ESBMC
-  versions, an analysis of spurious counterexamples and a multi-witness variant of
-  the refinement loop.
+  A practical tool extending CEG4N's neural network quantization and equivalence
+  verification workflow. Provides a source-checkout command-line interface,
+  reproducible setup, ESBMC compatibility adjustments, an alternative greedy
+  bit-width search, and optional multi-witness refinement with local float32
+  search. Preserves the original method's attribution and the Table I Iris
+  replication evidence. Validated scope is original-versus-quantized top-1
+  checks on the Iris networks; extensions remain exploratory.
 keywords:
   - replication study
+  - neural network equivalence
   - neural network quantization
   - formal verification
   - ESBMC
@@ -29,7 +32,7 @@ keywords:
 references:
   - type: article
     title: "Counterexample Guided Neural Network Quantization Refinement"
-    # Author list copied from the arXiv preprint; confirm against the published version.
+    # Author names as listed on the arXiv preprint linked below.
     authors:
       - family-names: Matos Jr.
         given-names: João Batista P.
@@ -48,7 +51,7 @@ references:
     end: 1134
     year: 2024
     doi: 10.1109/TCAD.2023.3335313
-    notes: "The paper being replicated."
+    notes: "Original CEG4N method on which RefineEquiv builds; also the source of the replicated Table I."
   - type: software
     title: "ceg4n-experiments (artifact of the CEG4N paper), version v2"
     authors:
@@ -57,7 +60,7 @@ references:
     year: 2022
     doi: 10.5281/zenodo.7126601
     url: "https://zenodo.org/records/7126601"
-    notes: "Original implementation used unmodified by this study."
+    notes: "Original implementation and data. Downloaded with a pinned checksum; source preserved on disk, with documented runtime adaptations."
   - type: article
     title: "CEG4N: Counter-Example Guided Neural Network Quantization Refinement"
     authors:

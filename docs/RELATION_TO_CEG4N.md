@@ -1,6 +1,8 @@
-# How this work relates to CEG4N
+# How RefineEquiv relates to CEG4N
 
-CEG4N is the work of Matos Jr., Bessa, Manino, Song and Cordeiro, and the authors made their implementation and data public. Everything in this repository exists because they did. Our contribution is deliberately modest: we re-ran their artifact, wrote down what we saw, and explored a few questions that came up along the way. Where our results differ from the paper, the cause may well be our setting (a newer ESBMC, other hardware, a different environment) rather than the original work; we could not rule that out, and we say so wherever it matters.
+CEG4N is the work of Matos Jr., Bessa, Manino, Song and Cordeiro, who made their implementation and data public. RefineEquiv builds on that foundation with a practical command-line workflow, compatibility adjustments, alternative search and witness-handling options, and reproducible evidence analysis. It grew from the replication study preserved in this repository. The diagrams below describe the original research cycle and the extensions evaluated during that study; the public CLI is documented in [USAGE.md](USAGE.md).
+
+Differences from the paper's results can reflect our setting (a newer ESBMC, other hardware or a different environment). The evidence does not establish that the extensions outperform the original method across benchmarks. The RefineEquiv name identifies the extension while preserving credit for CEG4N and its authors.
 
 Colour code in all diagrams: **blue** = original work, used as published; **amber** = our adaptation so that the original runs in a newer environment; **green** = our additions (exploratory extensions).
 
@@ -12,7 +14,7 @@ flowchart TB
         P["CEG4N method and paper<br/>IEEE TCAD 2024"]
         A["Public artifact (Zenodo)<br/>CEG4N, NNEquiv, nnenum,<br/>networks, properties"]
     end
-    subgraph REPL["Replication (this repository)"]
+    subgraph REPL["RefineEquiv: execution and replication"]
         C["Compatibility layer<br/>in-memory adjustments for ESBMC 8.x,<br/>pinned solver, output parsing"]
         T["Table I, Iris<br/>18 runs compared row by row<br/>with the paper"]
     end
@@ -116,5 +118,5 @@ flowchart LR
 
 - **Replication first.** The Table I comparison (18 runs) is the core result; see [REPLICATION_RESULTS.md](REPLICATION_RESULTS.md). Sixteen of eighteen final statuses and twelve of eighteen bit-vectors agree with the paper, which we consider a reasonable reproduction given the environment differences listed in [METHODOLOGY.md](METHODOLOGY.md#deviations-from-the-original-setup).
 - **Observations, not verdicts.** The remarks about spurious witnesses and about the box of property 2.05 at r = 0.05 are observations from our setting and our float32 reference. They may not hold for the authors' exact environment, and they say nothing about the other benchmarks of the paper. We offer them in case they are useful, and we would be glad to be corrected.
-- **Extensions are exploratory.** The greedy search and the multi-witness loop were tried on the same small benchmark that motivated them. They are ideas to discuss, not improvements we claim over CEG4N.
+- **Extensions add capabilities with bounded evidence.** Greedy search and multi-witness refinement add alternative workflows to CEG4N. They were evaluated on the Iris benchmark that motivated them and remain exploratory; wider performance or correctness claims need further validation.
 - **Thanks.** To the authors for releasing their artifact and for a method that was interesting enough to study closely.

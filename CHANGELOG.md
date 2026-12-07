@@ -2,6 +2,14 @@
 
 Dates are the days the work was recorded. "Delta" = weekly stage of the seminar.
 
+## 0.2.0-dev (unreleased)
+
+- Rebranded the project as **RefineEquiv**, a practical neural network equivalence tool extending CEG4N. Retained explicit credit for Matos Jr., Bessa, Manino, Song and Cordeiro, the original paper, implementation and artifact. Updated citation metadata, contribution guidance and provenance; repository URLs and historical filenames remain unchanged.
+- Added `refineequiv.py` with `doctor`, `run`, `inspect` and `cite` commands. It wraps the existing harness with explicit configuration, command previews, input validation and preservation of existing run directories. The default ESBMC configuration uses the weighted objective, NSGA-II, seed 7777, fixed-point encoding and Boolector.
+- Added `docs/USAGE.md` covering setup, supported Iris workflows, our optional extensions, saved outputs and numerical/verification limitations. The README now leads with tool usage and a clear division between the CEG4N foundation and RefineEquiv additions.
+- Historical computational scripts, upstream source, committed execution evidence and recorded research results are preserved.
+- Validated on 2026-12-07 in the existing Linux environment: `pytest tests -q` (**386 passed, 13 optional re-execution tests skipped**), Ruff, CFF schema validation and local documentation links. Three new CLI runs completed: NNEquiv/NSGA-II on `iris_4x2` property 1.01, NNEquiv/greedy on its three radius-0.01 boxes, and ESBMC/NSGA-II on property 1.01 under a 3 GiB memory cap. Records are retained under ignored `runs/refineequiv-validation-*`; these are workflow checks, not broader equivalence or performance claims.
+
 ## 0.1.2 (2026-12-02)
 
 - Added `docs/RELATION_TO_CEG4N.md` with four diagrams (who did what; the original CEG4N cycle; the same cycle with our additions marked; from runs to reported numbers) and an overview diagram in the README. Mermaid syntax validated with Mermaid's parser.

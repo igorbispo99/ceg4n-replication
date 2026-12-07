@@ -1,6 +1,10 @@
 # Provenance and attribution
 
-This page separates what is the original authors' work from what we reused, adapted or added. Where provenance could not be established, it says so.
+RefineEquiv builds on CEG4N. This page separates what is the original authors' work from what we reused, adapted or added. Where provenance could not be established, it says so.
+
+## Project identity
+
+The project began as `ceg4n-replication` and is now presented as **RefineEquiv**, an extension of CEG4N for practical neural network equivalence workflows. The name combines refinement and equivalence. The existing repository URL, upstream module names, historical reports and execution evidence retain their names for traceability. The rebranding adds a user-facing CLI and usage documentation; it does not change the original method's attribution, the recorded experiments or third-party licenses. RefineEquiv's additions are maintained by Igor Bispo. The new identity implies no endorsement by the CEG4N authors.
 
 ## 1. Original work being replicated
 
@@ -41,6 +45,8 @@ Facts about the artifact that affect how far it can stand for the TCAD paper:
 | Harness `launch_ceg4n_api.py` with objective `weighted`, seed 7777 | The artifact's CLI hard-codes the `gpfq` objective and `/tmp` paths | The paper's weighted objective is used. The CLI path was run only for the smoke test. |
 
 **C. Newly written by us (extensions beyond the paper, not part of the replicated study):** the greedy bit-width search (`scripts/greedy_search.py`); independent falsification by sampling and bisection (`scripts/falsify.py`); ESBMC version comparison and bisection (`compare_esbmc_versions.py`, `bisect_esbmc.py`, `side_by_side_esbmc.py`); the multi-witness refinement loop that excludes the neighbourhood of a spurious witness, with optional float32 local search (`witness_loop` in `ceg4n_compat.py`); summaries, table generators, evidence archivers; the test suite; the Portuguese reports.
+
+**User-facing tooling added for RefineEquiv:** `refineequiv.py` provides dependency checks, explicit run configuration, command previews, citation display and read-only inspection of saved runs. It delegates numerical execution to `scripts/run_smoke.py` and `scripts/launch_ceg4n_api.py`. Its defaults explicitly select the weighted objective, NSGA-II, seed 7777 and (for ESBMC) fixed-point encoding with Boolector; historical script defaults are preserved. Its supported input choices reflect the Iris validation scope. This wrapper contributes usability without replacing the CEG4N algorithm or establishing a new equivalence guarantee.
 
 **D. Provenance not established:** the exact ESBMC version and solver of the paper's experiments; the upstream commit of the artifact; whether the Zenodo v2 code equals the code behind every number in the TCAD version. We did not guess.
 

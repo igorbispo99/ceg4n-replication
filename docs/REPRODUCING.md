@@ -1,5 +1,7 @@
 # Reproducing the results
 
+This is the historical research workflow preserved by **RefineEquiv**, an extension of CEG4N. For everyday command-line usage, start with [USAGE.md](USAGE.md). The commands below retain their original script names and defaults for traceability.
+
 Three levels, from cheap to expensive. Level 1 needs no verifier run.
 
 | Level | What it shows | Time | Needs |
