@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Final seminar: serial repetition of iris_10x2, r=0.05, ESBMC 8.7, seeds 7777/1/2, modes w1 and w8b.
+"""Final stage: serial repetition of iris_10x2, r=0.05, ESBMC 8.7, seeds 7777/1/2, modes w1 and w8b.
 
 Reads runs/dfin-* (or the compact copy in evidence/final-serial/) and writes results/final-serial.csv with one row
 per run: status, iterations, ESBMC witnesses, spurious ones (bits and seconds of the call), float32 search

@@ -31,7 +31,7 @@ HARNESSES = {
 # encoding, solver (None: ESBMC 8.5.0 default, Bitwuzla). floatbv keeps --interval-analysis.
 CONFIGS = {
     'fixedbv-boolector': ('fixedbv', 'boolector'),  # delta 03
-    'floatbv-bitwuzla': ('floatbv', None),          # delta 02; next step 2 of docs/pt/retomada.md
+    'floatbv-bitwuzla': ('floatbv', None),          # delta 02
     'floatbv-boolector': ('floatbv', 'boolector'),
     'fixedbv-bitwuzla': ('fixedbv', 'bitwuzla'),
     'floatbv-cvc5': ('floatbv', 'cvc5'),

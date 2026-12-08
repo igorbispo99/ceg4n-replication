@@ -12,7 +12,7 @@ Three levels, from cheap to expensive. Level 1 needs no verifier run.
 
 ## Requirements
 
-- Linux x86-64 (tested on Fedora and Ubuntu 24.04 under WSL2); macOS arm64 was used for some deltas (notes in `docs/pt/macos.md`). Windows without WSL is not supported.
+- Linux x86-64 (tested on Fedora and Ubuntu 24.04 under WSL2); macOS arm64 was used for some stages. Windows without WSL is not supported.
 - `git`, `curl`, `unzip`, `cmake`, a C++ compiler, `python3`, [uv](https://docs.astral.sh/uv/) 0.13.1. No `sudo`: everything installs into `.venv`, `.runtime`, `.cache`, `.tools`, `vendor` (all git-ignored).
 - Disk: about 2 GB for the environment and tools, 1.5 GB more for the ESBMC version collection.
 - Memory: with `--fixedbv --boolector` no verification exceeded 0.6 GiB and complete runs stayed under 0.7 GiB. Other solvers (Bitwuzla, Z3, CVC5) exceeded 26 GB within minutes on these programs; **always run ESBMC under a memory limit** (see below). GPU is not used (`CUDA_VISIBLE_DEVICES=''`).
@@ -22,7 +22,7 @@ Three levels, from cheap to expensive. Level 1 needs no verifier run.
 
 ```bash
 bash scripts/bootstrap.sh        # uv env (Python 3.9.25), pinned deps, artifact download + MD5/SHA-256 check
-bash scripts/install_tools.sh    # ESBMC 8.5.0, Tectonic; SHA-256 checked
+bash scripts/install_tools.sh    # ESBMC 8.5.0; SHA-256 checked
 bash scripts/build_onnx2c.sh     # Protobuf 21.12 + onnx2c 271d0e5 (~10 min)
 ```
 
@@ -47,7 +47,7 @@ systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 \
 .venv/bin/python scripts/summarize_table1.py
 ```
 
-Runs land in `runs/<label>/` (git-ignored); finished labels are skipped, so interrupted grids can be resumed. Extensions: the commands per stage are kept in the Portuguese seminar README (`docs/pt/README-seminario.md`, sections "Delta 04" to "Delta 06"), with every script documented in its docstring. The final serial repetition is `bash scripts/run_final_serial.sh`.
+Runs land in `runs/<label>/` (git-ignored); finished labels are skipped, so interrupted grids can be resumed. Extensions: every script documents its usage and outputs in its docstring. The final serial repetition is `bash scripts/run_final_serial.sh`.
 
 ## Checking you reproduced the same thing
 

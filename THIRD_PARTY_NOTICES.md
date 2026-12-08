@@ -52,12 +52,8 @@ Built from source (commit `271d0e5`), not redistributed. Its `LICENSE.txt` is a 
 
 ## 6. Python dependencies and tools
 
-PyTorch, ONNX Runtime, NumPy, SciPy, pandas, scikit-learn, Platypus-Opt, swiglpk, psutil, pytest and others are installed from PyPI/PyTorch indexes, not redistributed; see `evidence/requirements-freeze.txt` for exact versions and consult each project for its license. Tectonic 0.17.0 and ttyd 1.7.7 are optional documentation tools downloaded with checksums.
+PyTorch, ONNX Runtime, NumPy, SciPy, pandas, scikit-learn, Platypus-Opt, swiglpk, psutil, pytest and others are installed from PyPI/PyTorch indexes, not redistributed; see `evidence/requirements-freeze.txt` for exact versions and consult each project for its license.
 
 ## 7. Papers
 
 The papers cited in `docs/` and `CITATION.cff` are not included in this repository (copyright remains with their publishers/authors). Use the DOI or arXiv links.
-
-## 8. Slide theme
-
-`seminar/latex/seminario-final.tex` uses a university colour palette and the logo file `figuras/ufam-brasao.png` of the Universidade Federal do Amazonas (UFAM). The logo is kept at the maintainer's decision; it remains UFAM's trademark and is **not** covered by this repository's licenses. Remove it before reusing the slides elsewhere.

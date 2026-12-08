@@ -41,7 +41,7 @@ The launcher uses only the Python standard library and selects `.venv/bin/python
 For ESBMC:
 
 ```bash
-bash scripts/install_tools.sh    # pinned ESBMC binary (also installs the report tool Tectonic)
+bash scripts/install_tools.sh    # pinned ESBMC binary
 bash scripts/build_onnx2c.sh     # ONNX-to-C converter and Protobuf (~10 min)
 python3 refineequiv.py doctor
 python3 refineequiv.py run --benchmark iris_4x2 --label esbmc-check
@@ -72,7 +72,7 @@ The original authors contributed the CEG4N method and algorithm, reference imple
 
 The original artifact is downloaded with a pinned SHA-256. Runtime adjustments are applied in memory; upstream files and license notices are preserved. Derived networks, generated programs and run outputs in `evidence/` retain their upstream provenance. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records the applicable third-party notices.
 
-This project began in a seminar taught by Lucas C. Cordeiro, a CEG4N author, whose suggestions informed parts of the extensions. The original authors have not reviewed this repository. The full relationship and acknowledgements are disclosed in [docs/PROVENANCE.md](docs/PROVENANCE.md#5-independence-and-acknowledgements). The new name identifies this extension; it does not imply authorship of the original method or endorsement by its authors.
+This project began as a graduate course project; the course instructor, Lucas C. Cordeiro, is a CEG4N author, and his suggestions informed parts of the extensions. The original authors have not reviewed this repository. The full relationship and acknowledgements are disclosed in [docs/PROVENANCE.md](docs/PROVENANCE.md#5-independence-and-acknowledgements). The new name identifies this extension; it does not imply authorship of the original method or endorsement by its authors.
 
 ## Validation and research history
 
@@ -93,10 +93,9 @@ The repository preserves a replication of the Iris portion of Table I: 18 runs, 
 | `tests/` | CLI checks, counterexample replay, evidence consistency and refinement-loop tests |
 | `evidence/`, `results/` | Preserved execution records and derived research tables; [evidence guide](docs/EVIDENCE.md) |
 | `docs/` | Usage, provenance, methodology, results and reproduction guides |
-| `docs/pt/`, `seminar/` | Historical Portuguese notes, weekly reports, slides and LaTeX sources |
 | `LICENSES/`, `THIRD_PARTY_NOTICES.md` | Licensing and third-party attribution |
 
-“Delta” in historical filenames means a weekly seminar increment. Those names and the original Portuguese table headers remain traceable through the [evidence glossary](docs/EVIDENCE.md).
+“Delta” in historical filenames means a numbered stage of the work. Those names and the original Portuguese table headers remain traceable through the [evidence glossary](docs/EVIDENCE.md).
 
 ## Citation, license and contributions
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Seminário final: iris_10x2, r=0,05, ESBMC 8.7, uma execução por vez (sem disputa de CPU),
+# Final stage: iris_10x2, r=0,05, ESBMC 8.7, uma execução por vez (sem disputa de CPU),
 # modos w1 e w8b, sementes 7777, 1 e 2. Pedido da avaliação da semana 12.
 set -u
 cd "$(dirname "$0")/.."

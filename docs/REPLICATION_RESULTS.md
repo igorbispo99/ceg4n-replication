@@ -38,7 +38,7 @@ Source rows: `results/tabela1-artigo.csv` (transcribed from the paper by the pro
 
 ## 2. Observations beyond Table I (our analysis, offered for discussion)
 
-All below concern Iris, the artifact's quantization mapping and the configurations stated. They are observations from our setting and our float32 reference, they may not carry over to the authors' exact environment, and none has been reviewed by the original authors. A technical note for them is in `seminar/latex/nota-tecnica-caixa-205.tex` (draft, English).
+All below concern Iris, the artifact's quantization mapping and the configurations stated. They are observations from our setting and our float32 reference, they may not carry over to the authors' exact environment, and none has been reviewed by the original authors. A technical note addressed to them is in preparation.
 
 | Finding | Evidence |
 |---|---|

@@ -28,7 +28,6 @@ Facts about the artifact that affect how far it can stand for the TCAD paper:
 | ESBMC 8.5.0 (main), 6.10, 7.0, 8.3–8.8 (comparisons) | C bounded model checker used as verifier | Official release binaries downloaded by `scripts/install_tools.sh` and `scripts/install_esbmc_versions.sh`; SHA-256 checked for the main version. Not redistributed. The ESBMC version used by the paper's experiments was not confirmed; we did not assume it. |
 | onnx2c (commit `271d0e5`) and Protobuf 21.12 | ONNX to C conversion needed by the ESBMC path | Built from source by `scripts/build_onnx2c.sh`. Not redistributed. |
 | Python 3.9.25, pinned wheels (`evidence/requirements-freeze.txt`), CPU builds of PyTorch | Runtime | Resolved by `uv`. This is not the authors' historical environment. |
-| Tectonic 0.17.0, ttyd 1.7.7 | Building the Portuguese reports and terminal screenshots | Optional; downloaded with checksums. |
 
 ## 3. Our contributions, by category
 
@@ -56,6 +55,6 @@ See [METHODOLOGY.md](METHODOLOGY.md#deviations-from-the-original-setup).
 
 ## 5. Independence and acknowledgements
 
-**Relationship to the original authors (disclosure).** The seminar in which this work was presented was taught by Prof. Lucas C. Cordeiro, who is also the last author of the replicated paper and a lead developer of ESBMC, the verifier used here. He is not an author of this repository. The seminar reports credit to him three suggestions that shaped the extensions: compare ESBMC versions, try `--multi-property`, and report the `irep2_cast_error` to the ESBMC developers. Consequently **this replication was not independent of the original research group**: the replicator was a student in the course taught by one of the original authors, who also guided parts of the analysis. Readers should weigh the results accordingly. The core replication (Table I with the unmodified artifact) followed the authors' public artifact and was not tuned.
+**Relationship to the original authors (disclosure).** This work began as a project in a graduate course taught by Prof. Lucas C. Cordeiro, who is also the last author of the replicated paper and a lead developer of ESBMC, the verifier used here. He is not an author of this repository. The project records credit him with three suggestions that shaped the extensions: compare ESBMC versions, try `--multi-property`, and report the `irep2_cast_error` to the ESBMC developers. Consequently **this replication was not independent of the original research group**: the replicator was a student in the course taught by one of the original authors, who also guided parts of the analysis. Readers should weigh the results accordingly. The core replication (Table I with the unmodified artifact) followed the authors' public artifact and was not tuned.
 
 The original authors have not reviewed this repository.

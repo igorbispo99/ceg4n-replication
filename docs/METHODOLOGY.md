@@ -20,7 +20,7 @@ Post-training quantization of a feed-forward classifier reduces the bit-width of
 - `scripts/falsify.py` searches the final bit-widths of every run, ours and the paper's, for float32 counterexamples by sampling and bisection, without using either verifier.
 - The C program given to ESBMC is checked against the networks and against each property's box (`tests/test_esbmc_abstraction.py`).
 
-**Extensions** (each documented in its report under `seminar/` and in the CSVs in `results/`):
+**Extensions** (results in the CSVs under `results/`):
 
 | Extension | Question | Entry point |
 |---|---|---|

@@ -21,22 +21,22 @@ Inside a run folder: `result.json` (command, configuration, status, exit code, d
 
 | Term | Meaning |
 |---|---|
-| `delta NN` | Weekly deliverable NN of the seminar; a stage of the work |
+| `delta NN` | Numbered stage NN of the work |
 | `rede`, `execucoes`, `testemunhas` | network, runs, witnesses (counterexamples) |
 | `espuria(s)` | spurious (a verifier witness that is not a counterexample in float32) |
 | `caixa(s)` | input box of a property |
 | `bits`, `bits_finais` | final per-layer bit-widths |
-| `semente`, `modo` | seed, loop mode (`w1`, `w8`, `w8b`, see `docs/pt/delta06-propriedades.md`) |
+| `semente`, `modo` | seed, loop mode (`w1`, `w8`, `w8b`: `w1` = one witness per property, `w8` = up to 8, `w8b` = up to 8 plus a float32 local search) |
 | `Concluídas`, `status igual`, `bits iguais` | completed, status equal, bits equal (output of `summarize_table1.py`) |
 
 ## Path normalization
 
-The original runs recorded the absolute paths of the machines they ran on (user home directories, project folders). Before publication these were rewritten mechanically, in every text file and inside the gzipped files under `evidence/`, `tests/fixtures/` and `logs/`:
+The original runs recorded the absolute paths of the machines they ran on (user home directories, project folders). Before publication these were rewritten mechanically, in every text file and inside the gzipped files under `evidence/` and `tests/fixtures/`:
 
 - any project checkout directory, e.g. `/home/<user>/.../<project>` or `/Users/<user>/.../<project>` → `<PROJECT_ROOT>`
 - any other occurrence of a home directory → `<HOME>`
 
-Nothing else in these files was changed (no numbers, timings, verdicts, counterexamples or program text); the transformation is a plain string substitution and can be audited against the original private archive. Consequences: absolute paths in logs are placeholders, not real locations, and byte-level checksums of those files differ from the original private archive. The host name in `logs/host-environment.log` became `<HOSTNAME>`; operating-system and hardware descriptions remain as recorded (they are needed to interpret timings). A scan for keys, tokens and URLs with credentials found none.
+Nothing else in these files was changed (no numbers, timings, verdicts, counterexamples or program text); the transformation is a plain string substitution and can be audited against the original private archive. Consequences: absolute paths in logs are placeholders, not real locations, and byte-level checksums of those files differ from the original private archive. Host names became `<HOSTNAME>`; operating-system and hardware descriptions remain as recorded (they are needed to interpret timings). A scan for keys, tokens and URLs with credentials found none.
 
 ## Size
 

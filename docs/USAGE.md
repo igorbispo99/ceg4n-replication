@@ -81,4 +81,4 @@ For scientific use, retain the configuration, generated programs, verifier outpu
 
 ## Reproducing the historical study
 
-The [reproduction guide](REPRODUCING.md) preserves the original grid commands, evidence replays and extension experiments. Files in `evidence/`, `results/`, `seminar/` and the Portuguese notes retain their historical names. New CLI runs go into ignored `runs/` and do not replace the committed evidence.
+The [reproduction guide](REPRODUCING.md) preserves the original grid commands, evidence replays and extension experiments. Files in `evidence/` and `results/` retain their historical names. New CLI runs go into ignored `runs/` and do not replace the committed evidence.
